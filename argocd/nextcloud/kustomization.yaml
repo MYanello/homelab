@@ -21,7 +21,7 @@ replicas:
 helmCharts:
   - name: nextcloud
     repo: https://nextcloud.github.io/helm/
-    version: 9.4.5
+    version: 9.4.6
     releaseName: nextcloud
     namespace: nextcloud
     valuesFile: ./values.yaml
