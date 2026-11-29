@@ -1,0 +1,33 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mock-exchange
+  namespace: apps
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: mock-exchange
+  template:
+    metadata:
+      labels:
+        app: mock-exchange
+    spec:
+      containers:
+        - name: go-httpbin
+          image: ghcr.io/mccutchen/go-httpbin:v2.26.0
+          ports:
+            - containerPort: 8080
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: mock-exchange
+  namespace: apps
+spec:
+  selector:
+    app: mock-exchange
+  ports:
+    - port: 8080
+      targetPort: 8080
