@@ -16,9 +16,9 @@ spec:
   parentRefs:
     - name: cilium-private-gateway
       namespace: cilium
-      sectionName: https
+      sectionName: k8s-https
   hostnames:
-    - tools.yanello.net
+    - tools.k8s
   rules:
     - backendRefs:
         - name: it-tools
