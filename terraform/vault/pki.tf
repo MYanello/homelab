@@ -115,6 +115,7 @@ resource "vault_kubernetes_auth_backend_role" "cert_manager" {
   role_name                        = "${var.name}-cert-manager"
   bound_service_account_names      = ["vault-issuer"]
   bound_service_account_namespaces = ["cert-manager"]
+  audience                         = "vault://vault-pki-issuer"
   token_ttl                        = 3600
   token_max_ttl                    = 86400
   token_policies                   = [vault_policy.cert_manager.name]
