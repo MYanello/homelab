@@ -51,6 +51,26 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
+    - name: k8s-http
+      protocol: HTTP
+      hostname: "*.k8s"
+      port: 80
+      allowedRoutes:
+        namespaces:
+          from: All
+    - name: k8s-https
+      protocol: HTTPS
+      hostname: "*.k8s"
+      port: 443
+      tls:
+        mode: Terminate
+        certificateRefs:
+          - name: cilium-public
+            group: ""
+            kind: Secret
+      allowedRoutes:
+        namespaces:
+          from: All
 ---
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
@@ -81,3 +101,19 @@ spec:
         - path:
             type: PathPrefix
             value: /
+---
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  name: k8s
+spec:
+  commonName: k8s
+  duration: 8760h
+  renewBefore: 720h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
+  issuerRef:
+    name: vault-pki-issuer
+    kind: ClusterIssuer
+  secretName: k8s-tls
