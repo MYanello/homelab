@@ -65,7 +65,7 @@ spec:
       tls:
         mode: Terminate
         certificateRefs:
-          - name: cilium-public
+          - name: k8s-tls
             group: ""
             kind: Secret
       allowedRoutes:
@@ -101,19 +101,3 @@ spec:
         - path:
             type: PathPrefix
             value: /
----
-apiVersion: cert-manager.io/v1
-kind: Certificate
-metadata:
-  name: k8s
-spec:
-  commonName: k8s
-  duration: 8760h
-  renewBefore: 720h
-  privateKey:
-    algorithm: ECDSA
-    size: 256
-  issuerRef:
-    name: vault-pki-issuer
-    kind: ClusterIssuer
-  secretName: k8s-tls

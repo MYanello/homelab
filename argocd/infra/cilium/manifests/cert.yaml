@@ -17,21 +17,18 @@ spec:
 apiVersion: cert-manager.io/v1
 kind: Certificate
 metadata:
-  name: cilium-ingress-cert
+  name: k8s
 spec:
-  commonName: yanello.internal
+  commonName: k8s
   dnsNames:
-    - "*.yanello.internal"
-    - yanello.internal
-  secretName: cilium-ingress-cert
+    - k8s
+    - "*.k8s"
+  duration: 8760h
+  renewBefore: 720h
+  privateKey:
+    algorithm: ECDSA
+    size: 256
   issuerRef:
-    name: cilium-issuer
+    name: vault-pki-issuer
     kind: ClusterIssuer
-    group: cert-manager.io
----
-apiVersion: cert-manager.io/v1
-kind: ClusterIssuer
-metadata:
-  name: cilium-issuer
-spec:
-  selfSigned: {}
+  secretName: k8s-tls
