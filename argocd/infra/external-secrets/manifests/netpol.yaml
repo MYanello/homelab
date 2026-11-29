@@ -23,3 +23,11 @@ spec:
     - toEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: external-secrets
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: token-exchange-test
+            app: mock-exchange
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
