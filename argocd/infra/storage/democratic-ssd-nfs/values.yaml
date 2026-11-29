@@ -72,6 +72,9 @@ controller:
       limits:
         memory: 32Mi
   externalResizer:
+    image:
+      registry: registry.k8s.io/sig-storage/csi-resizer
+      tag: v2.3.1
     resources:
       requests:
         cpu: 10m
