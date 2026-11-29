@@ -24,6 +24,10 @@ resources:
   limits:
     memory: 96Mi
 certController:
+  image:
+    repository: harbor.yanello.net/library/external-secrets
+    pullPolicy: Always
+    tag: "latest"
   affinity:
     nodeAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:
