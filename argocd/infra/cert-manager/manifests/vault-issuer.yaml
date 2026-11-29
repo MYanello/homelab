@@ -35,7 +35,7 @@ metadata:
 spec:
   vault:
     server: https://vault.yanello.net
-    path: pki_int/sign/cert-manager
+    path: pki_int/sign/home-cert-manager
     auth:
       kubernetes:
         mountPath: /v1/auth/kubernetes

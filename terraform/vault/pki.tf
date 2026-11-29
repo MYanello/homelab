@@ -101,7 +101,7 @@ resource "vault_pki_secret_backend_role" "cert_manager" {
 resource "vault_policy" "cert_manager" {
   name   = "${var.name}-cert-manager"
   policy = <<-POL
-    path "${vault_mount.pki_int.path}/sign/cert-manager" {
+    path "${vault_mount.pki_int.path}/sign/${var.name}-cert-manager" {
       capabilities = ["create", "update"]
     }
     path "${vault_mount.pki_int.path}/cert/ca" {
