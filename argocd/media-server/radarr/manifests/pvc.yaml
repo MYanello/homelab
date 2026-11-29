@@ -9,4 +9,4 @@ spec:
   storageClassName: truenas-ssd-nfs
   resources:
     requests:
-      storage: 1Gi
+      storage: 5Gi
