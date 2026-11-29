@@ -30,7 +30,7 @@ txtOwnerId: agh
 
 domainFilters:
   - yanello.net
-  - k8s
+  - k8s.lan
 
 provider:
   name: webhook

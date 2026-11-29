@@ -18,7 +18,7 @@ spec:
       namespace: cilium
       sectionName: k8s-https
   hostnames:
-    - tools.k8s
+    - tools.k8s.lan
   rules:
     - backendRefs:
         - name: it-tools

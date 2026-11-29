@@ -53,14 +53,14 @@ spec:
           from: All
     - name: k8s-http
       protocol: HTTP
-      hostname: "*.k8s"
+      hostname: "*.k8s.lan"
       port: 80
       allowedRoutes:
         namespaces:
           from: All
     - name: k8s-https
       protocol: HTTPS
-      hostname: "*.k8s"
+      hostname: "*.k8s.lan"
       port: 443
       tls:
         mode: Terminate
