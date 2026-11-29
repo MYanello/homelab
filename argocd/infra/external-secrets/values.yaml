@@ -2,8 +2,7 @@
 installCRDs: true
 image:
   repository: harbor.yanello.net/library/external-secrets
-  pullPolicy: IfNotPresent
-  # -- The image tag to use. The default is the chart appVersion.
+  pullPolicy: Always
   tag: "latest"
 
 affinity:
@@ -44,6 +43,10 @@ certController:
     limits:
       memory: 250Mi
 webhook:
+  image:
+    repository: harbor.yanello.net/library/external-secrets
+    pullPolicy: Always
+    tag: "latest"
   affinity:
     nodeAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:
