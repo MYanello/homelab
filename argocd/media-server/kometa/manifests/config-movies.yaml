@@ -204,11 +204,11 @@ data:
           image:
             default: universe/<<key>>
           radarr_tag:
-            oscars_23: oscars_23
-            oscars_24: oscars_24
-            oscars_25: oscars_25
-            imdb_250: imdb_250
-            boxd_500: boxd_500
+            oscars_23: oscars-23
+            oscars_24: oscars-24
+            oscars_25: oscars-25
+            imdb_250: imdb-250
+            boxd_500: boxd-500
           radarr_quality:
             oscars_23: Ultra-HD
             oscars_24: Ultra-HD
