@@ -106,7 +106,7 @@ data:
             dark_knight: https://letterboxd.com/gruenberger/list/dark-knight/
             bttf: https://letterboxd.com/marvelous7/list/back-to-the-future/
             resident_evil: https://letterboxd.com/fantic/list/resident-evil/
-            hobbit: https://letterboxd.com/lpmaster1996/list/hobbit/
+            hobbit: https://letterboxd.com/rachles/list/the-hobbit/
             evil_dead: https://letterboxd.com/fantic/list/evil-dead/
             guardians: https://letterboxd.com/fantic/list/guardians-of-the-galaxy/
             dune: https://letterboxd.com/fantic/list/dune/
@@ -173,7 +173,7 @@ data:
           oscars_23: Oscars 2023
           oscars_24: Oscars 2024
           imdb_250: IMDb Top 250
-          boxd_250: Letterboxd Top 250
+          boxd_500: Letterboxd Top 500
           tarantino: Quentin Tarantino
           nolan: Christopher Nolan
           dupieux: Quentin Dupiuex
@@ -192,14 +192,14 @@ data:
             oscars_24: https://letterboxd.com/oscars/list/the-96th-academy-award-nominees-for-best/
             oscars_25: https://letterboxd.com/oscars/list/the-97th-academy-award-feature-film-nominees/
             imdb_250: https://letterboxd.com/dave/list/imdb-top-250
-            boxd_250: https://letterboxd.com/dave/list/official-top-250-narrative-feature-films/
+            boxd_500: https://letterboxd.com/official/list/letterboxds-top-500-films/
             tarantino: https://letterboxd.com/ooah02/list/tarantino/
             nolan: https://letterboxd.com/jaywill/list/nolan/
             dupieux: https://letterboxd.com/benjabel/list/quentin-dupieux/
             baker: https://letterboxd.com/jhuang98/list/sean-baker/
             yorgos: https://letterboxd.com/jaywill/list/yorgos/
             kaufman: https://letterboxd.com/blexinfinity/list/charlie-kaufman/
-            aster: https://letterboxd.com/wetty_yammer/list/aster/
+            aster: https://letterboxd.com/brandonhabes/list/ari-aster/
             fast_furious: https://letterboxd.com/davidlsims/list/fast-and-furious/
           image:
             default: universe/<<key>>
@@ -208,13 +208,13 @@ data:
             oscars_24: oscars_24
             oscars_25: oscars_25
             imdb_250: imdb_250
-            boxd_250: boxd_250
+            boxd_500: boxd_500
           radarr_quality:
             oscars_23: Ultra-HD
             oscars_24: Ultra-HD
             oscars_25: Ultra-HD
             imdb_250: Ultra-HD
-            boxd_250: Ultra-HD
+            boxd_500: Ultra-HD
             nolan: Ultra-HD
             tarantino: Ultra-HD
             dupieux: HD-1080P
@@ -229,7 +229,7 @@ data:
             oscars_24: 05
             oscars_25: 05
             imdb_250: 05
-            boxd_250: 05
+            boxd_500: 05
             tarantino: 07
             nolan: 07
             dupieux: 07
