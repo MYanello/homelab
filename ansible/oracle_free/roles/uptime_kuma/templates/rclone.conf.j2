@@ -1,8 +1,8 @@
 [backblaze]
 type = s3
 provider = Other
-access_key_id = {{ b2_key_id }}
-secret_access_key = {{ b2_app_key }}
+access_key_id = {{ oracle_free_secrets.b2_key_id }}
+secret_access_key = {{ oracle_free_secrets.b2_app_key }}
 endpoint = {{ b2_endpoint }}
 region = {{ b2_region }}
 upload_cutoff = 5M

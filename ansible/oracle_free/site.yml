@@ -7,3 +7,16 @@
     - base
     - uptime_kuma
     - ntfy
+  pre_tasks:
+    - name: Read Oracle secrets
+      ansible.builtin.set_fact:
+        oracle_free_secrets: >-
+          {{
+            lookup(
+              'community.ashi_vault.vault_kv2_get',
+              'oracle-free',
+              engine_mount_point='ansible',
+              url='https://vault.yanello.net'
+            ).secret
+          }}
+      no_log: true

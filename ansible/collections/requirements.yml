@@ -2,5 +2,6 @@
 collections:
   - name: kubernetes.core
   - name: community.sops
-  - name: community.general.ini_file
+  - name: community.general
   - name: ansible.posix
+  - name: community.hashi_vault
