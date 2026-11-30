@@ -4,8 +4,8 @@ image:
   repository: harbor.yanello.net/library/external-secrets
   pullPolicy: Always
   tag: "latest"
-# extraArgs:
-  # unsafe-allow-webhook-service-account-token-fetching: "true"
+extraArgs:
+  unsafe-allow-webhook-service-account-token-fetching: "true"
 affinity:
   nodeAffinity:
     requiredDuringSchedulingIgnoredDuringExecution:
