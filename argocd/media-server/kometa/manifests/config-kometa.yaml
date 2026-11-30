@@ -80,7 +80,6 @@ data:
 
       TV Shows:
         overlay_files:
-        - folder: /config/TV
         - pmm: ratings
           template_variables:
             rating1: critic
@@ -97,6 +96,7 @@ data:
             use_576p: false
             use_480p: false
         collection_files:
+        - folder: /config/TV
         - pmm: audio_language
           template_variables:
             include:

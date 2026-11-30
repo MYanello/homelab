@@ -36,7 +36,8 @@ spec:
                 - sh
                 - -c
                 - |
-                  cp -r /tmp/* /config/
+                  rm -rf /config/Movies /config/TV
+                  cp -rL /tmp/* /config/
                   rm -f /config/logs/*
               volumeMounts:
                 - name: config-kometa
@@ -50,9 +51,10 @@ spec:
                   mountPath: /config
               resources:
                 requests:
-                  memory: 64Mi
+                  memory: 50Mi
+                  cpu: 25m
                 limits:
-                  memory: 128Mi
+                  memory: 125Mi
           containers:
             - name: kometa
               image: harbor.yanello.net/docker/kometateam/kometa:v2.5.5@sha256:864cec57d099c71a26a5a5ce2784d34d9b53874c91269c3a12df3949eab96562
