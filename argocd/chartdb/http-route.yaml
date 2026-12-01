@@ -2,12 +2,13 @@
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
-  # annotations:
-  #   gethomepage.dev/enabled: 'true'
-  #   gethomepage.dev/name: chartdb
-  #   gethomepage.dev/icon: chartdb
-  #   gethomepage.dev/description: 'chartdb is the inventory and organization system built for the Home User!'
-  #   gethomepage.dev/pod-selector: app=chartdb
+  annotations:
+    gethomepage.dev/enabled: 'true'
+    gethomepage.dev/name: chartdb
+    gethomepage.dev/icon: chartdb
+    gethomepage.dev/description: 'chartdb is the inventory and organization system
+      built for the Home User!'
+    gethomepage.dev/pod-selector: app=chartdb
   labels:
     app.kubernetes.io/instance: chartdb-app
   name: chartdb-http-route
@@ -15,9 +16,9 @@ spec:
   parentRefs:
     - name: cilium-private-gateway
       namespace: cilium
-      sectionName: https
+      sectionName: k8s-https
   hostnames:
-    - chartdb.yanello.net
+    - chartdb.k8s.lan
   rules:
     - backendRefs:
         - name: chartdb

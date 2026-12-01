@@ -15,9 +15,9 @@ spec:
   parentRefs:
     - name: cilium-private-gateway
       namespace: cilium
-      sectionName: https
+      sectionName: k8s-https
   hostnames:
-    - airtrail.yanello.net
+    - airtrail.k8s.lan
   rules:
     - backendRefs:
         - name: airtrail

@@ -9,9 +9,9 @@ spec:
   parentRefs:
     - name: cilium-private-gateway
       namespace: cilium
-      sectionName: https
+      sectionName: k8s-https
   hostnames:
-    - crd.yanello.net
+    - crd.k8s.lan
   rules:
     - backendRefs:
         - name: crd-wizard

@@ -7,9 +7,9 @@ spec:
   parentRefs:
     - name: cilium-private-gateway
       namespace: cilium
-      sectionName: https
+      sectionName: k8s-https
   hostnames:
-    - actual.yanello.net
+    - actual.k8s.lan
   rules:
     - backendRefs:
         - name: actual-budget

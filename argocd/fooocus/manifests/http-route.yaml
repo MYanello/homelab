@@ -13,10 +13,9 @@ spec:
   parentRefs:
     - name: cilium-private-gateway
       namespace: cilium
-      sectionName: https
+      sectionName: k8s-https
   hostnames:
-    - focus.yanello.net
-    - fooocus.yanello.net
+    - focus.k8s.lan
   rules:
     - backendRefs:
         - name: fooocus

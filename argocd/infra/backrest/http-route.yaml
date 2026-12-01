@@ -19,9 +19,9 @@ spec:
       kind: Gateway
       name: cilium-private-gateway
       namespace: cilium
-      sectionName: https
+      sectionName: k8s-https
   hostnames:
-    - backrest.yanello.net
+    - backrest.k8s.lan
   rules:
     - backendRefs:
         - group: ""
