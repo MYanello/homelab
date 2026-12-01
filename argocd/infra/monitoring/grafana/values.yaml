@@ -44,7 +44,7 @@ env:
   GF_AUTH_GENERIC_OAUTH_ROLE_ATTRIBUTE_PATH: "contains(groups, 'admin') && 'Admin'\
     \ || contains(groups, 'Grafana Admins') && 'Admin' || contains(groups, 'Grafana\
     \ Editors') && 'Editor' || 'Viewer'"
-  GF_SERVER_ROOT_URL: "https://grafana.yanello.net"
+  GF_SERVER_ROOT_URL: "https://grafana.k8s.lan"
 plugins:
   - victoriametrics-logs-datasource
   - marcusolsson-hourly-heatmap-panel

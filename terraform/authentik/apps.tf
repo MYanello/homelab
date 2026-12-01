@@ -32,9 +32,9 @@ module "grafana" {
   invalidation_flow  = data.authentik_flow.default-invalidation-flow.id
   property_mappings  = local.oidc_mappings
   redirect_uris = [{
-    url = "https://grafana.yanello.net/login/generic_oauth"
+    url = "https://grafana.k8s.lan/login/generic_oauth"
   }]
-  meta_launch_url = "https://grafana.yanello.net"
+  meta_launch_url = "https://grafana.k8s.lan"
 }
 
 module "argo-workflows" {
