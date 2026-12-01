@@ -90,7 +90,8 @@ spec:
     - fromEndpoints:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: authentik
-            k8s:cnpg.io/podRole: instance
+            k8s:cnpg.io/cluster: authentik-db
+            k8s:app.kubernetes.io/managed-by: cloudnative-pg
       toPorts:
         - ports:
             - port: "5432"
