@@ -9,14 +9,20 @@ sops:
   age:
     - enc: |
         -----BEGIN AGE ENCRYPTED FILE-----
-        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IDdoWkNkQSBRUzBk
-        S3pXRVJQQ2dUcXcvdmlHeStUQWhMZVZ6RXowbGVaUTdwRTRLQ2hZCmFnSWJSSkV2
-        SVZQL3F1Nmh1TGVZUC9LYjRxa3pVZ3duTzdXZ2RWcVU1TGMKLS0tIHlWMG96Vm04
-        bStkazAyV2toRnVkZ0hGQmN5Z1dpVGdwbXNhQXFNby9ub3cKRw9EGPthTAbR0q8b
-        3oYyVJELLLAAst5IP/UGC3m8xGyxtUpR7PPhZLdQWHSjOFgqtLjcF//Og314yqlK
-        Kz2WNQ==
+        YWdlLWVuY3J5cHRpb24ub3JnL3YxCi0+IHNzaC1lZDI1NTE5IDdoWkNkQSA4dncz
+        YnpKRjQwK0ZycGx5UkVaengxSTZmaGJ6V2hTaHQ3QTB0alZ2cUFBCk9FNUFWekli
+        MzhWN0dXSFVzbmZhT01YT3cyM1FLbnNsUzYxQUxRTTk5ak0KLS0tIEtNVEJ0dDIz
+        Y3QzSSs1ckRuM3JiK0ltVUgzaGxJSldKM08yd2xrNVRJdHcKhF/pg2jnfJd59LjB
+        SGiOmBAL1p5OnCkG92iFZhAVXSxCYamXv9IvDXPjVQb76yPYTFeU+gKTLxbag6IL
+        5x2r0w==
         -----END AGE ENCRYPTED FILE-----
       recipient: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGEgJzLY6B+fmKph4L77nnxFOYCqMYuQM8+Gl5R3Tvd7
+  hc_vault:
+    - created_at: "2026-12-01T15:47:19Z"
+      enc: vault:v1:1uWGGfhAPavhJtT5IlTlIsUTLeT8Htv6JaeCilIsaVwj+g3wyRENz+6SQjArB7i4jSLxCgJpCFgt6igl
+      engine_path: sops
+      key_name: sops-default-key
+      vault_address: https://vault.yanello.net
   lastmodified: "2026-10-10T20:31:34Z"
   mac: ENC[AES256_GCM,data:+r+oHO/qLaRZPI9K2WRdnCGqZ4AXlY2CfT9ZnLRj/CczpHXhvEzCmY3JOHcRMZVTW4VAlFqvEobxEVWbcbY9damZOQE2/FHfwfKnWr67ZQokgEUumqfcGtSY0Z2U+cXmKieyHCcQ+QT5CNiiPZ66drn5JBBwuRIcOc0knxiVOOw=,iv:QKKlzVTsU0/k2hVU5OMla9Ye3v8BAzFQ3IoVPn1gkxQ=,tag:U1Jc3+mqS2gwusY5ojPL0g==,type:str]
   unencrypted_regex: ^(apiVersion|metadata|kind|type)$

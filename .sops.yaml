@@ -4,3 +4,4 @@ creation_rules:
     unencrypted_regex: "^(apiVersion|metadata|kind|type)$"
     age:
       - "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIGEgJzLY6B+fmKph4L77nnxFOYCqMYuQM8+Gl5R3Tvd7"
+    hc_vault_transit_uri: https://vault.yanello.net/v1/sops/keys/sops-default-key
