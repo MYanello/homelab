@@ -13,7 +13,7 @@
         oracle_free_secrets: >-
           {{
             lookup(
-              'community.ashi_vault.vault_kv2_get',
+              'community.hashi_vault.vault_kv2_get',
               'oracle-free',
               engine_mount_point='ansible',
               url='https://vault.yanello.net'
