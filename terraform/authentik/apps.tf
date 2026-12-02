@@ -217,6 +217,24 @@ module "qbittorrent" {
   meta_launch_url    = "https://qbit.yanello.net"
 }
 
+module "qui" {
+  source = "./modules/oauth2-app"
+
+  name               = "Qui"
+  slug               = "qui"
+  client_id          = "ca8970590d115993b24fdcd644a9b64ed2dd13b3"
+  authorization_flow = data.authentik_flow.default-authorization-implicit-consent.id
+  invalidation_flow  = data.authentik_flow.default-invalidation-flow.id
+  property_mappings  = local.oidc_mappings
+  redirect_uris = [{
+    matching_mode     = "strict"
+    url               = "https://qui.k8s.lan/api/auth/oidc/callback"
+    redirect_uri_type = "authorization"
+  }]
+  refresh_token_threshold = "hours=1"
+  meta_launch_url         = "https://qui.k8s.lan"
+}
+
 module "radarr" {
   source = "./modules/proxy-app"
 
