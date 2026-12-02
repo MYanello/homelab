@@ -41,7 +41,7 @@ spec:
               done
               echo "InfluxDB is ready!"
       containers:
-        - image: harbor.yanello.net/ghcr/arpanghosh8453/garmin-fetch-data:latest@sha256:2f140064f774845ee765759a95312b2a7ded61bb8a81df36e4af1f0c4575a532
+        - image: harbor.yanello.net/ghcr/arpanghosh8453/garmin-fetch-data:latest@sha256:991b3ad33574c182d27a74f7cd0e90d7e2c9c2127ead4ecba449b778058b7ad3
           imagePullPolicy: IfNotPresent
           name: garmin-fetch
           securityContext:
