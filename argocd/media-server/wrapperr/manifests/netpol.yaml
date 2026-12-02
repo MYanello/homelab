@@ -17,9 +17,23 @@ spec:
   egress:
     - toEndpoints:
         - matchLabels:
+            k8s:io.kubernetes.pod.namespace: tautulli
+            app: tautulli
+      toPorts:
+        - ports:
+            - port: "8181"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
             k8s:io.kubernetes.pod.namespace: plex
             app: plex
       toPorts:
         - ports:
             - port: "32400"
+              protocol: TCP
+    - toEntities:
+        - world
+      toPorts:
+        - ports:
+            - port: "443"
               protocol: TCP
