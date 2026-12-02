@@ -27,6 +27,9 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: qbittorrent
             app: cross-seed
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: qbittorrent
+            app: qui
       toPorts:
         - ports:
             - port: "8080"

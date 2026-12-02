@@ -9,4 +9,5 @@ resources:
   - manifests/service.yaml
   - manifests/pvc.yaml
   - manifests/cross-seed.yaml
+  - manifests/qui.yaml
   - manifests/http-route.yaml
