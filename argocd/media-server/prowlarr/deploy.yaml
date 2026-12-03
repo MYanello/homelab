@@ -47,7 +47,7 @@ spec:
               value: "3000"
             - name: TZ
               value: America/Chicago
-          image: harbor.yanello.net/ghcr/hotio/prowlarr:release-3.1.0.5799@sha256:8cd3b8fd58dafd9e0c57cbd11becb4401fdc3973a08442ddb15d06a6a2ad204b
+          image: harbor.yanello.net/ghcr/hotio/prowlarr:release-3.1.0.5799@sha256:862d1bd93b7a8bc1ceaa63dccc01c4eaa27c7e32a3824f94be2c240d4ef523ae
           imagePullPolicy: IfNotPresent
           name: prowlarr
           ports:
