@@ -6,12 +6,12 @@ metadata:
   namespace: k8s-jwks-proxy
 spec:
   parentRefs:
-    - name: cilium-private-gateway
+    - name: cilium-public-gateway
       group: gateway.networking.k8s.io
       kind: Gateway
       namespace: cilium
       sectionName: https
-    - name: cilium-public-gateway
+    - name: cilium-private-gateway
       group: gateway.networking.k8s.io
       kind: Gateway
       namespace: cilium
@@ -19,16 +19,26 @@ spec:
   hostnames:
     - k8s.yanello.net
   rules:
-    - backendRefs:
+    - matches:
+        - path:
+            type: Exact
+            value: /openid/v1/jwks
+          method: GET
+        - path:
+            type: Exact
+            value: /openid/v1/jwks
+          method: HEAD
+        - path:
+            type: Exact
+            value: /.well-known/openid-configuration
+          method: GET
+        - path:
+            type: Exact
+            value: /.well-known/openid-configuration
+          method: HEAD
+      backendRefs:
         - name: k8s-jwks-proxy
           group: ""
           kind: Service
           port: 8080
           weight: 1
-      matches:
-        - path:
-            type: Exact
-            value: /openid/v1/jwks
-        - path:
-            type: Exact
-            value: /.well-known/openid-configuration

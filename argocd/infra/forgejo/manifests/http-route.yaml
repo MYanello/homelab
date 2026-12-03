@@ -12,11 +12,6 @@ metadata:
   name: forgejo-httproute
 spec:
   parentRefs:
-    - name: cilium-public-gateway
-      group: gateway.networking.k8s.io
-      kind: Gateway
-      namespace: cilium
-      sectionName: https
     - name: cilium-private-gateway
       group: gateway.networking.k8s.io
       kind: Gateway
@@ -35,3 +30,40 @@ spec:
         - path:
             type: PathPrefix
             value: /
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  labels:
+    app.kubernetes.io/instance: forgejo-app
+  name: forgejo-public-httproute
+spec:
+  parentRefs:
+    - name: cilium-public-gateway
+      group: gateway.networking.k8s.io
+      kind: Gateway
+      namespace: cilium
+      sectionName: https
+  hostnames:
+    - forgejo.yanello.net
+  rules:
+    - matches:
+        - path:
+            type: PathPrefix
+            value: /admin
+        - path:
+            type: PathPrefix
+            value: /api/v1/admin
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /
+            statusCode: 302
+    - backendRefs:
+        - name: forgejo-http
+          group: ""
+          kind: Service
+          port: 3000
+          weight: 1

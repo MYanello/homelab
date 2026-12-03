@@ -17,17 +17,15 @@ spec:
     - iocaine.yanello.net
     - yanello.net
   rules:
-    # - matches:
-    #     - path:
-    #         type: PathPrefix
-    #         value: /metrics
-    #   backendRefs:
-    #     - name: metrics
-    #       port: 8181
     - matches:
         - path:
             type: PathPrefix
             value: /
+          method: GET
+        - path:
+            type: PathPrefix
+            value: /
+          method: HEAD
       backendRefs:
         - name: iocaine
           port: 8080

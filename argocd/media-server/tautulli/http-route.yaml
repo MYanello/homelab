@@ -41,7 +41,12 @@ spec:
     - matches:
         - path:
             type: PathPrefix
-            value: "/image"
+            value: /image
+          method: GET
+        - path:
+            type: PathPrefix
+            value: /image
+          method: HEAD
       backendRefs:
         - name: tautulli
           port: 8181

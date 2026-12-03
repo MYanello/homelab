@@ -289,11 +289,6 @@ spec:
       sectionName: https
       kind: Gateway
       group: gateway.networking.k8s.io
-    - name: cilium-public-gateway
-      namespace: cilium
-      sectionName: https
-      kind: Gateway
-      group: gateway.networking.k8s.io
   hostnames:
     - paperless.yanello.net
   rules:
@@ -304,10 +299,41 @@ spec:
           kind: Service
           port: 8000
           weight: 1
-      matches:
+---
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  labels:
+    app.kubernetes.io/instance: paperless-app
+  name: paperless-public-httproute
+spec:
+  parentRefs:
+    - name: cilium-public-gateway
+      namespace: cilium
+      sectionName: https
+      kind: Gateway
+      group: gateway.networking.k8s.io
+  hostnames:
+    - paperless.yanello.net
+  rules:
+    - matches:
         - path:
             type: PathPrefix
-            value: /
+            value: /admin
+      filters:
+        - type: RequestRedirect
+          requestRedirect:
+            path:
+              type: ReplaceFullPath
+              replaceFullPath: /
+            statusCode: 302
+    - backendRefs:
+        - name: paperless
+          namespace: paperless
+          group: ""
+          kind: Service
+          port: 8000
+          weight: 1
 ---
 apiVersion: v1
 kind: PersistentVolumeClaim
