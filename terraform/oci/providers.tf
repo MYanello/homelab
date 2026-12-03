@@ -13,14 +13,6 @@ terraform {
       source  = "oracle/oci"
       version = ">= 4.0"
     }
-    sops = {
-      source  = "carlpett/sops"
-      version = "~> 1.0"
-    }
-    tls = {
-      source  = "hashicorp/tls"
-      version = "~> 4.0"
-    }
   }
 
   backend "s3" {
