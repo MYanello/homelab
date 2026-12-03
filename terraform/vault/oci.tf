@@ -1,5 +1,6 @@
 locals {
-  admin_user_id = "ocid1.user.oc1..aaaaaaaakfe6mukfk43qlbvnwsajk2qpatdxihiipbb67556ur3ei2c2nv7a"
+  admin_user_id    = "ocid1.user.oc1..aaaaaaaakfe6mukfk43qlbvnwsajk2qpatdxihiipbb67556ur3ei2c2nv7a"
+  tenancy_ocid     = "ocid1.tenancy.oc1..aaaaaaaa5aldbivmebhqotrzcy6gdh54cwrdyoc2httxcnxetpvsqic7rvtq"
 }
 
 resource "oci_kms_vault" "hcl_vault" {
@@ -20,20 +21,20 @@ resource "oci_kms_key" "vault_autounseal" {
 }
 
 resource "oci_identity_compartment" "vault_autounseal" {
-  compartment_id = data.sops_file.oci.data["tenancy_ocid"]
+  compartment_id = local.tenancy_ocid
   name           = "vault-autounseal"
   description    = "Compartment for Vault auto-unseal resources"
 }
 
 resource "oci_identity_user" "vault_autounseal" {
-  compartment_id = data.sops_file.oci.data["tenancy_ocid"]
+  compartment_id = local.tenancy_ocid
   name           = "vault-autounseal-user"
   description    = "Service user for Vault auto-unseal operations"
   email          = "vault-autounseal@yanello.net"
 }
 
 resource "oci_identity_group" "vault_autounseal" {
-  compartment_id = data.sops_file.oci.data["tenancy_ocid"]
+  compartment_id = local.tenancy_ocid
   name           = "vault-autounseal-group"
   description    = "Group with permissions for Vault auto-unseal"
 }
@@ -49,7 +50,7 @@ resource "oci_identity_user_group_membership" "vault_autounseal_admin_user" {
 }
 
 resource "oci_identity_policy" "vault_autounseal" {
-  compartment_id = data.sops_file.oci.data["tenancy_ocid"]
+  compartment_id = local.tenancy_ocid
   name           = "vault-autounseal-policy"
   description    = "Policy for Vault auto-unseal KMS operations"
 
@@ -61,14 +62,9 @@ resource "oci_identity_policy" "vault_autounseal" {
   ]
 }
 
-data "sops_file" "vault-autounseal-public" {
-  source_file = "sops/vault-autounseal-public.enc.pem"
-  input_type  = "raw"
-}
-
 resource "oci_identity_api_key" "vault_autounseal" {
   user_id   = oci_identity_user.vault_autounseal.id
-  key_value = data.sops_file.vault-autounseal-public.raw
+  key_value = file("${path.module}/vault-autounseal-public.pem")
 }
 
 output "vault_autounseal_user_ocid" {

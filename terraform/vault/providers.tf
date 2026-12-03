@@ -52,15 +52,10 @@ provider "kubernetes" {
   config_context = "homecontext"
 }
 
-data "sops_file" "oci" {
-  source_file = "sops/oci.enc.yaml"
-  input_type  = "yaml"
-}
-
 provider "oci" {
-  tenancy_ocid     = data.sops_file.oci.data["tenancy_ocid"]
-  user_ocid        = data.sops_file.oci.data["user_ocid"]
-  fingerprint      = data.sops_file.oci.data["fingerprint"]
-  private_key_path = data.sops_file.oci.data["private_key_path"]
-  region           = data.sops_file.oci.data["region"]
+  tenancy_ocid     = "ocid1.tenancy.oc1..aaaaaaaa5aldbivmebhqotrzcy6gdh54cwrdyoc2httxcnxetpvsqic7rvtq"
+  user_ocid        = "ocid1.user.oc1..aaaaaaaakfe6mukfk43qlbvnwsajk2qpatdxihiipbb67556ur3ei2c2nv7a"
+  fingerprint      = "07:8e:07:f2:d2:a9:7e:f9:e5:25:fb:a1:b6:0b:6d:46"
+  private_key_path = "~/.oci/private.pem"
+  region           = "us-ashburn-1"
 }
