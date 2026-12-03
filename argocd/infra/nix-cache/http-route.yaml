@@ -5,9 +5,6 @@ metadata:
   name: nix-cache
 spec:
   parentRefs:
-    - name: cilium-public-gateway
-      namespace: cilium
-      sectionName: https
     - name: cilium-private-gateway
       namespace: cilium
       sectionName: https
