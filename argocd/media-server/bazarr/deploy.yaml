@@ -40,7 +40,7 @@ spec:
               value: America/Chicago
             - name: DOCKER_MODS
               value: harbor.yanello.net/docker/wayller/bazarr-mod-subsync:latest
-          image: harbor.yanello.net/lscr/linuxserver/bazarr:1.6.1@sha256:762f802274598da27255b2e5778f262b2b71b355a23e3812d9ee1520f8dbe37c
+          image: harbor.yanello.net/lscr/linuxserver/bazarr:1.6.2@sha256:77e30b8d0b2c2c5e23b011bb14b37ca590f17627bf2f0b4852323a3e6acd3ec6
           imagePullPolicy: IfNotPresent
           name: bazarr
           resources:
