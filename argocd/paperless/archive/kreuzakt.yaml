@@ -27,7 +27,7 @@ spec:
         runAsUser: 1000
         runAsGroup: 1000
       containers:
-        - image: harbor.yanello.net/ghcr/anaisbetts/kreuzakt:v1.0.0@sha256:4a0109d03d663338fd967662aa0151ec7684d2ba31cdfd12f1bf4f3901b1cd8d
+        - image: harbor.yanello.net/ghcr/anaisbetts/kreuzakt:v1.1.0@sha256:25501a95130a7aa28e764cee0830b5a058df1316a9f4258b267ab5bbf4f15c6c
           imagePullPolicy: IfNotPresent
           name: kreuzakt
           resources:
