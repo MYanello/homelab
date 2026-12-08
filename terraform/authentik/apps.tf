@@ -282,7 +282,10 @@ module "homecontext" {
   client_id          = "Akhdo9JGmiOd5ewTIsEqPhcYsHW9v9WmIknoTkWZ"
   authorization_flow = data.authentik_flow.default-authorization-implicit-consent.id
   invalidation_flow  = data.authentik_flow.default-invalidation-flow.id
-  property_mappings  = concat(local.oidc_mappings, [authentik_property_mapping_provider_scope.groups.id])
+  property_mappings = concat(local.oidc_mappings, [
+    authentik_property_mapping_provider_scope.groups.id,
+    data.authentik_property_mapping_provider_scope.offline_access.id,
+  ])
   redirect_uris = [
     {
       url = "http://localhost:8000"

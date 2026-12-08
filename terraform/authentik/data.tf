@@ -22,6 +22,10 @@ data "authentik_group" "admin" {
   name = "admin"
 }
 
+data "authentik_property_mapping_provider_scope" "offline_access" {
+  managed = "goauthentik.io/providers/oauth2/scope-offline_access"
+}
+
 resource "authentik_property_mapping_provider_scope" "email" {
   name        = "email"
   scope_name  = "email"
