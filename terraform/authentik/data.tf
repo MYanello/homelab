@@ -1,3 +1,13 @@
+locals {
+  proxy_property_mappings = [
+    data.authentik_property_mapping_provider_scope.ak_proxy.id,
+    data.authentik_property_mapping_provider_scope.openid.id,
+    data.authentik_property_mapping_provider_scope.profile.id,
+    authentik_property_mapping_provider_scope.email.id,
+    data.authentik_property_mapping_provider_scope.entitlements.id,
+  ]
+}
+
 data "authentik_flow" "default-authorization-implicit-consent" {
   slug = "default-provider-authorization-implicit-consent"
 }
@@ -63,16 +73,6 @@ data "authentik_property_mapping_provider_scope" "entitlements" {
 
 data "authentik_outpost" "embedded" {
   name = "authentik Embedded Outpost"
-}
-
-locals {
-  proxy_property_mappings = [
-    data.authentik_property_mapping_provider_scope.ak_proxy.id,
-    data.authentik_property_mapping_provider_scope.openid.id,
-    data.authentik_property_mapping_provider_scope.profile.id,
-    authentik_property_mapping_provider_scope.email.id,
-    data.authentik_property_mapping_provider_scope.entitlements.id,
-  ]
 }
 
 data "authentik_user" "marcus" {
