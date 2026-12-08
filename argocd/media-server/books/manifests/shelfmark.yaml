@@ -33,7 +33,7 @@ spec:
                 secretKeyRef:
                   name: bookorbit-secrets
                   key: AA_KEY
-          image: harbor.yanello.net/ghcr/calibrain/shelfmark:v1.7.2@sha256:c7d2e085e1828334653bee22fbcb2a8728bb2e2503a5c7d72601966c79510629
+          image: harbor.yanello.net/ghcr/calibrain/shelfmark:v1.8.0@sha256:651adb415c529b5e0764522a28fcae0f1a4f41c1ae3ef7df1052a97b9762a733
           imagePullPolicy: IfNotPresent
           name: shelfmark
           resources:
