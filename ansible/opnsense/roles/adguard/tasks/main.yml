@@ -18,8 +18,8 @@
   ansible.builtin.replace:
     path: /usr/local/AdGuardHome/AdGuardHome.yaml
     regexp: '(?ms)^[ ]{0,2}bind_hosts:\n(?:[ ]{2,4}- [^\n]+\n)+'
-    replace: "{{★'★★bind_hosts:\n★★★★-★'★~★(adguard_bind_addresses★|★join('\n★★★★-★'))★~★'\n\
-      '★}}"
+    replace: >-
+      {{ '  bind_hosts:\n    - ' ~ (adguard_bind_addresses | join('\n    - ')) ~ '\n' }}
     backup: true
     validate: /usr/local/AdGuardHome/AdGuardHome --check-config --no-permcheck -c
       %s -w /usr/local/AdGuardHome
