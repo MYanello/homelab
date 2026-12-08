@@ -2,6 +2,7 @@
 gitea:
   admin:
     existingSecret: forgejo-secrets
+    passwordMode: keepUpdated
   oauth:
     - name: "Authentik"
       provider: openidConnect
@@ -71,6 +72,6 @@ affinity:
 resources:
   requests:
     cpu: 10m
-    memory: 128Mi
+    memory: 125Mi
   limits:
     memory: 1Gi

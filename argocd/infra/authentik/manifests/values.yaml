@@ -1,5 +1,21 @@
 ---
 global:
+  affinity:
+    podAntiAffinity: hard
+    nodeAffinity:
+      type: hard
+      matchExpressions:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+  tolerations:
+    - key: "node-role.kubernetes.io/control-plane"
+      operator: "Exists"
+      effect: "NoSchedule"
+  deploymentStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
   envFrom:
     - secretRef:
         name: authentik-secrets
@@ -26,17 +42,6 @@ global:
           key: dbname
     - name: AUTHENTIK_WEB__BASE_URL
       value: https://authentik.yanello.net
-  affinity:
-    podAntiAffinity: soft
-    nodeAffinity:
-      type: hard
-      matchExpressions:
-        - key: node-role.kubernetes.io/control-plane
-          operator: Exists
-  tolerations:
-    - key: "node-role.kubernetes.io/control-plane"
-      operator: "Exists"
-      effect: "NoSchedule"
   volumes:
     - name: oidc-signing
       secret:
@@ -68,6 +73,9 @@ authentik:
     enabled: true
 server:
   replicas: 2
+  pdp:
+    enabled: true
+    maxUnavailable: 1
   resources:
     limits:
       memory: 2Gi
@@ -82,6 +90,9 @@ server:
     timeoutSeconds: 10
 worker:
   replicas: 2
+  pdp:
+    enabled: true
+    maxUnavailable: 1
   resources:
     limits:
       memory: 2Gi
@@ -94,32 +105,3 @@ worker:
     timeoutSeconds: 5
   readinessProbe:
     timeoutSeconds: 5
-redis:
-  enabled: true
-  master:
-    persistence:
-      enabled: false
-    resources:
-      requests:
-        cpu: 300m
-        memory: 50Mi
-      limits:
-        memory: 250Mi
-  replica:
-    persistence:
-      enabled: false
-    resources:
-      requests:
-        cpu: 300m
-        memory: 50Mi
-      limits:
-        memory: 250Mi
-  sentinel:
-    persistence:
-      enabled: false
-    resources:
-      requests:
-        cpu: 300m
-        memory: 50Mi
-      limits:
-        memory: 100Mi

@@ -22,16 +22,18 @@ spec:
       database: authentik
       owner: authentik
   affinity:
+    topologyKey: kubernetes.io/hostname
+    podAntiAffinityType: required
     nodeAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:
         nodeSelectorTerms:
           - matchExpressions:
               - key: node-role.kubernetes.io/control-plane
                 operator: Exists
-    tolerations:
-      - key: "node-role.kubernetes.io/control-plane"
-        operator: "Exists"
-        effect: "NoSchedule"
+  tolerations:
+    - key: "node-role.kubernetes.io/control-plane"
+      operator: "Exists"
+      effect: "NoSchedule"
   plugins:
     - name: barman-cloud.cloudnative-pg.io
       enabled: true

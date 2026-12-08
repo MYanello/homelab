@@ -21,9 +21,9 @@ tolerations:
 resources:
   requests:
     cpu: 10m
-    memory: 64Mi
+    memory: 50Mi
   limits:
-    memory: 96Mi
+    memory: 100Mi
 certController:
   image:
     repository: harbor.yanello.net/library/external-secrets
