@@ -39,7 +39,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: ca-server
-          image: harbor.yanello.net/docker/nginx/nginx-unprivileged:1.31@sha256:7927738224266bab96cffa83e8dd1c97c9a31322195671c3654323dd240a8f77
+          image: harbor.yanello.net/docker/nginx/nginx-unprivileged:1.31@sha256:f30fa1c708f5fda1e0b0c273494ba5d9112deb63b9986c100eb2eb5f9a44cfdc
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
