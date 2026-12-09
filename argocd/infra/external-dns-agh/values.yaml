@@ -31,6 +31,7 @@ txtOwnerId: agh
 domainFilters:
   - yanello.net
   - k8s.lan
+  - coreweave.app
 
 provider:
   name: webhook
