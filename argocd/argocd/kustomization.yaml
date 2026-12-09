@@ -6,7 +6,6 @@ resources:
   - https://raw.githubusercontent.com/argoproj/argo-cd/v3.6.4/manifests/install.yaml
   - ./manifests/http-route.yaml
   - ./manifests/netpol.yaml
-  - ./manifests/cks-webhook.yaml
   - ./manifests/ext-secrets.yaml
 
 patches:
