@@ -6,12 +6,9 @@ uptime_kuma_host: "0.0.0.0"
 uptime_kuma_port: 3001
 uptime_kuma_pull: false
 
-backup_enabled: true
-restore_enabled: true
-restore_force: false
-backup_staging_dir: /var/lib/uptime-kuma-backup
-backup_rclone_config: /etc/rclone/rclone.conf
-backup_script: /usr/local/bin/uptime-kuma-backup.sh
-b2_endpoint: https://s3.us-west-004.backblazeb2.com
-b2_region: us-west-004
-backup_remote: backblaze:myanello-backups/oracle-free
+uptime_kuma_backup_enabled: true
+uptime_kuma_restore_enabled: true
+uptime_kuma_restore_force: false
+uptime_kuma_backup_staging_dir: /var/lib/uptime-kuma-backup
+uptime_kuma_backup_rclone_config: /etc/rclone/rclone.conf
+uptime_kuma_backup_script: /usr/local/bin/uptime-kuma-backup.sh

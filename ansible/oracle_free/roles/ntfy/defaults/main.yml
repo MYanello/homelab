@@ -5,3 +5,8 @@ ntfy_pull: false
 ntfy_port: 8080
 ntfy_data_dir: /opt/ntfy-data
 ntfy_host: 0.0.0.0
+
+ntfy_auth_default_access: "deny-all"
+ntfy_user: "ntfy"
+ntfy_user_role: "admin"
+ntfy_password_hash: "{{ oracle_free_secrets.ntfy_password_hash }}" # htpasswd -bnBC 10 '' 'password'

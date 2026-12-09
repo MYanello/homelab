@@ -8,14 +8,14 @@
   ansible.builtin.set_fact:
     uptime_kuma_should_restore: >-
       {{
-        (restore_force | bool)
+        (uptime_kuma_restore_force | bool)
         or (not uptime_kuma_db_stat.stat.exists)
       }}
 
 - name: List available backups
   ansible.builtin.command:
     cmd: >-
-      rclone --config {{ backup_rclone_config }} lsf
+      rclone --config {{ uptime_kuma_backup_rclone_config }} lsf
       --files-only {{ backup_remote }}
   register: uptime_kuma_backup_list
   changed_when: false
@@ -59,9 +59,10 @@
 - name: Download the selected backup
   ansible.builtin.command:
     cmd: >-
-      rclone --config {{ backup_rclone_config }} copyto
+      rclone --config {{ uptime_kuma_backup_rclone_config }} copyto
       {{ backup_remote }}/{{ uptime_kuma_restore_object }}
       {{ uptime_kuma_data_dir }}/kuma.db
+  changed_when: true
   when: uptime_kuma_should_restore
 
 - name: Verify the restored database

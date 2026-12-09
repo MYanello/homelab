@@ -2,7 +2,7 @@
 - name: Write backup script
   ansible.builtin.template:
     src: uptime-kuma-backup.sh.j2
-    dest: "{{ backup_script }}"
+    dest: "{{ uptime_kuma_backup_script }}"
     owner: root
     group: root
     mode: "0700"
@@ -14,7 +14,7 @@
     owner: root
     group: root
     mode: "0644"
-  register: backup_service
+  register: uptime_kuma_backup_service
 
 - name: Write backup timer unit
   ansible.builtin.template:
@@ -28,7 +28,7 @@
 - name: Reload systemd
   ansible.builtin.systemd_service:
     daemon_reload: true
-  when: backup_service.changed or uptime_kuma_backup_timer.changed
+  when: uptime_kuma_backup_service.changed or uptime_kuma_backup_timer.changed
 
 - name: Enable backup timer
   ansible.builtin.systemd_service:

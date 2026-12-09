@@ -29,6 +29,10 @@
       - "{{ ntfy_data_dir }}:/var/cache/ntfy"
     env:
       TZ: America/Toronto
+      NTFY_AUTH_FILE: "{{ ntfy_data_dir }}/auth.db"
+      NTFY_AUTH_DEFAULT_ACCESS: "{{ ntfy_auth_default_access }}"
+      NTFY_AUTH_USERS: "{{ ntfy_user }}{{ nfty_password_hash }}:{{ ntfy_user_role\
+        \ }}"
     command:
       - serve
       - --base-url
@@ -46,9 +50,10 @@
     timeout: 120
 
 - name: Check for existing ntfy firewall rule
-  ansible.builtin.shell:
-    cmd: iptables -C INPUT -p tcp --dport {{ ntfy_port }} -m state --state NEW -j
-      ACCEPT
+  ansible.builtin.command:
+    cmd: >-
+      iptables -C INPUT -p tcp --dport {{ ntfy_port }}
+      -m state --state NEW -j ACCEPT
   register: ntfy_fw_check
   changed_when: false
   failed_when: false

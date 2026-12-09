@@ -1,0 +1,4 @@
+---
+b2_endpoint: https://s3.us-west-004.backblazeb2.com
+b2_region: us-west-004
+backup_remote: backblaze:myanello-backups/oracle-free
