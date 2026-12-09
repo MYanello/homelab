@@ -1,16 +1,4 @@
 ---
-apiVersion: externaldns.k8s.io/v1alpha1
-kind: DNSEndpoint
-metadata:
-  name: cks
-spec:
-  endpoints:
-    - dnsName: cks.yanello.net
-      recordType: A
-      recordTTL: 300
-      targets:
-        - 192.168.10.78
----
 apiVersion: gateway.networking.k8s.io/v1
 kind: HTTPRoute
 metadata:
@@ -84,5 +72,15 @@ spec:
       - group: ""
         kind: ConfigMap
         name: yanello-ca
---- null
-...
+---
+apiVersion: externaldns.k8s.io/v1alpha1
+kind: DNSEndpoint
+metadata:
+  name: traefik-cks
+spec:
+  endpoints:
+    - dnsName: "*.cw623e-test-cluster.coreweave.app"
+      recordType: A
+      recordTTL: 300
+      targets:
+        - 10.20.4.0

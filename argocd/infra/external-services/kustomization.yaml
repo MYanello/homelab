@@ -20,3 +20,4 @@ resources:
   - rustfs.yaml
   - bell.yaml
   - ntfy.yaml
+  - cks.yaml
