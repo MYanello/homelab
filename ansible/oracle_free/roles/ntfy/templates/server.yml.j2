@@ -1,0 +1,8 @@
+# {{ ansible_managed }}
+base-url: "{{ ntfy_base_url }}"
+cache-file: "{{ ntfy_container_data_dir }}/cache.db"
+auth-file: "{{ ntfy_container_data_dir }}/auth.db"
+auth-default-access: "{{ ntfy_auth_default_access }}"
+auth-users:
+  - "{{ ntfy_user }}:{{ ntfy_password_hash }}:{{ ntfy_user_role }}"
+behind-proxy: {{ 'true' if (ntfy_behind_proxy | bool) else 'false' }}

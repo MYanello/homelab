@@ -7,6 +7,16 @@
     group: root
     mode: "0755"
 
+- name: Write ntfy server config
+  ansible.builtin.template:
+    src: server.yml.j2
+    dest: "{{ ntfy_data_dir }}/server.yml"
+    owner: root
+    group: root
+    mode: "0644"
+  no_log: true
+  notify: Restart ntfy
+
 - name: Pull ntfy image
   community.docker.docker_image:
     name: "{{ ntfy_image }}"
@@ -29,17 +39,10 @@
       - "{{ ntfy_data_dir }}:{{ntfy_container_dir}}"
     env:
       TZ: America/Toronto
-      NTFY_AUTH_FILE: "{{ ntfy_container_dir }}/auth.db"
-      NTFY_AUTH_DEFAULT_ACCESS: "{{ ntfy_auth_default_access }}"
-      NTFY_AUTH_USERS: "{{ ntfy_user }}{{ ntfy_password_hash }}:{{ ntfy_user_role\
-        \ }}"
-      NTFY_BEHIND_PROXY: "{{ ntfy_behind_proxy }}"
     command:
       - serve
-      - --base-url
-      - "https://ntfy.yanello.net"
-      - --cache-file
-      - /var/cache/ntfy/cache.db
+      - --config
+      - "{{ ntfy_container_config_file }}"
     comparisons:
       image: strict
   register: ntfy_container

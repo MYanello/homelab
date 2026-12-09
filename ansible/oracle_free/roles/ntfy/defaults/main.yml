@@ -1,10 +1,11 @@
 ---
 ntfy_image: binwiederhier/ntfy
 ntfy_tag: v2.9.0
+ntfy_base_url: "https://ntfy.yanello.net"
 ntfy_pull: false
 ntfy_port: 8080
 ntfy_data_dir: /opt/ntfy-data
-ntfy_container_dir: /var/cache/ntfy
+ntfy_container_dir: /var/ntfy
 ntfy_host: 0.0.0.0
 ntfy_behind_proxy: "true"
 
