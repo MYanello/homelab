@@ -36,13 +36,13 @@
     published_ports:
       - "{{ ntfy_port }}:80"
     volumes:
-      - "{{ ntfy_data_dir }}:{{ ntfy_container_dir }}"
+      - "{{ ntfy_data_dir }}:{{ ntfy_container_data_dir }}"
     env:
       TZ: America/Toronto
     command:
       - serve
       - --config
-      - "{{ ntfy_container_config_file }}"
+      - "{{ ntfy_container_data_dir }}/server.yml"
     comparisons:
       image: strict
   register: ntfy_container

@@ -1,31 +1,34 @@
 ---
-- name: Create swap file
+- name: Get active swap devices
   ansible.builtin.command:
-    cmd: fallocate -l {{ base_swap_size }} {{ base_swap_file }}
-    creates: "{{ base_swap_file }}"
-  register: uptime_kuma_swap_created
+    cmd: swapon --show=NAME --noheadings
+  register: base_swap_active
+  changed_when: false
 
-- name: Set swap file permissions
-  ansible.builtin.file:
-    path: "{{ base_swap_file }}"
-    owner: root
-    group: root
-    mode: "0600"
+- name: Set up swap file
+  when: base_swap_file not in base_swap_active.stdout.split()
+  block:
+    - name: Create swap file
+      ansible.builtin.command:
+        cmd: fallocate -l {{ base_swap_size }} {{ base_swap_file }}
+        creates: "{{ base_swap_file }}"
 
-- name: Format swap file
-  ansible.builtin.command:
-    cmd: mkswap {{ base_swap_file }}
-  when: uptime_kuma_swap_created.changed
-  changed_when: uptime_kuma_swap_created.changed
+    - name: Set swap file permissions
+      ansible.builtin.file:
+        path: "{{ base_swap_file }}"
+        owner: root
+        group: root
+        mode: "0600"
 
-- name: Enable swap file
-  ansible.builtin.command:
-    cmd: swapon {{ base_swap_file }}
-  register: uptime_kuma_swapon_result
-  failed_when: false
-  changed_when:
-    - uptime_kuma_swapon_result.rc == 0
-    - "'already active' not in uptime_kuma_swapon_result.stderr"
+    - name: Format swap file
+      ansible.builtin.command:
+        cmd: mkswap {{ base_swap_file }}
+      changed_when: true
+
+    - name: Enable swap file
+      ansible.builtin.command:
+        cmd: swapon {{ base_swap_file }}
+      changed_when: true
 
 - name: Persist swap file in fstab
   ansible.posix.mount:
