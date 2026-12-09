@@ -18,7 +18,7 @@ spec:
     spec:
       restartPolicy: Always
       containers:
-        - image: harbor.yanello.net/ghcr/aunefyren/wrapperr:v3.3.1@sha256:2b2021392ae9b1a6c54a98330bdfe62ec0348d4dcba21a71ddf6b46b8b525653
+        - image: harbor.yanello.net/ghcr/aunefyren/wrapperr:v3.4.0@sha256:08a4c1048ad3af187ec4a78cba107b46af287e33d32f7a4f8db0cf38fbd7909f
           imagePullPolicy: IfNotPresent
           name: wrapperr
           ports:
