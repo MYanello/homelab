@@ -37,7 +37,7 @@
 
 - name: Add user to docker group
   ansible.builtin.user:
-    name: "{{ docker_user }}"
+    name: "{{ base_docker_user }}"
     groups: docker
     append: true
 

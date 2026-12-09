@@ -1,14 +1,14 @@
 ---
-- name: daemon reload
+- name: Daemon reload
   ansible.builtin.systemd:
     daemon_reload: true
 
-- name: restart vault
+- name: Restart vault
   ansible.builtin.systemd:
     name: vault
     state: restarted
 
-- name: restart vector
+- name: Restart vector
   ansible.builtin.systemd:
     name: vector
     state: restarted

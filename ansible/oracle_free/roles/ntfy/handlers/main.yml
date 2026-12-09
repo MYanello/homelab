@@ -1,0 +1,8 @@
+---
+- name: Restart ntfy
+  community.docker.docker_container:
+    name: ntfy
+    state: started
+    restart: true
+    comparisons:
+      "*": ignore

@@ -36,7 +36,7 @@
     published_ports:
       - "{{ ntfy_port }}:80"
     volumes:
-      - "{{ ntfy_data_dir }}:{{ntfy_container_dir}}"
+      - "{{ ntfy_data_dir }}:{{ ntfy_container_dir }}"
     env:
       TZ: America/Toronto
     command:

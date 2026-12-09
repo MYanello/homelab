@@ -1,6 +1,5 @@
 ---
-docker_user: ubuntu
-swap_file: /swapfile
-
-swap_size: 2G
-swappiness: "10"
+base_docker_user: ubuntu
+base_swap_file: /swapfile
+base_swap_size: 2G
+base_swappiness: "10"

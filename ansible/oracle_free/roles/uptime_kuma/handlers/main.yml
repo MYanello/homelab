@@ -1,0 +1,8 @@
+---
+- name: Restart uptime-kuma
+  community.docker.docker_container:
+    name: uptime-kuma
+    state: started
+    restart: true
+    comparisons:
+      "*": ignore
