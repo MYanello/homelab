@@ -84,3 +84,15 @@ spec:
       recordTTL: 300
       targets:
         - 10.20.4.0
+---
+apiVersion: externaldns.k8s.io/v1alpha1
+kind: DNSEndpoint
+metadata:
+  name: argocd-cks
+spec:
+  endpoints:
+    - dnsName: "argocd.cw623e-test-cluster.coreweave.app"
+      recordType: A
+      recordTTL: 300
+      targets:
+        - 10.20.4.5
