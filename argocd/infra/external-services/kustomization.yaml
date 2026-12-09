@@ -19,3 +19,4 @@ resources:
   # - hermes.yaml
   - rustfs.yaml
   - bell.yaml
+  - ntfy.yaml
