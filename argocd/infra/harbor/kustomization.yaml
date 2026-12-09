@@ -13,5 +13,5 @@ helmCharts:
     namespace: harbor
     releaseName: harbor
     repo: https://helm.goharbor.io
-    version: "1.19.5"
+    version: "1.20.0"
     valuesFile: ./values.yaml
