@@ -33,6 +33,7 @@
       NTFY_AUTH_DEFAULT_ACCESS: "{{ ntfy_auth_default_access }}"
       NTFY_AUTH_USERS: "{{ ntfy_user }}{{ nfty_password_hash }}:{{ ntfy_user_role\
         \ }}"
+      NTFY_BEHIND_PROXY: "{{ ntfy_behind_proxy }}"
     command:
       - serve
       - --base-url
