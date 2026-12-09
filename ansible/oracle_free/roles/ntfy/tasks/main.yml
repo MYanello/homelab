@@ -31,7 +31,7 @@
       TZ: America/Toronto
       NTFY_AUTH_FILE: "{{ ntfy_data_dir }}/auth.db"
       NTFY_AUTH_DEFAULT_ACCESS: "{{ ntfy_auth_default_access }}"
-      NTFY_AUTH_USERS: "{{ ntfy_user }}{{ nfty_password_hash }}:{{ ntfy_user_role\
+      NTFY_AUTH_USERS: "{{ ntfy_user }}{{ ntfy_password_hash }}:{{ ntfy_user_role\
         \ }}"
       NTFY_BEHIND_PROXY: "{{ ntfy_behind_proxy }}"
     command:
