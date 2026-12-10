@@ -36,30 +36,9 @@ configMapGenerator:
   - name: victoria-metrics-k8s-stack-dashboard-k8s-resources-nodes-overview
     files:
       - ./dashboards/k8s-resources-nodes-overview.json
-  - name: victoria-metrics-k8s-stack-dashboard-k8s-resources-pod
-    files:
-      - ./dashboards/k8s-resources-pod.json
-  - name: victoria-metrics-k8s-stack-dashboard-k8s-resources-windows-cluster
-    files:
-      - ./dashboards/k8s-resources-windows-cluster.json
-  - name: victoria-metrics-k8s-stack-dashboard-k8s-resources-windows-namespace
-    files:
-      - ./dashboards/k8s-resources-windows-namespace.json
-  - name: victoria-metrics-k8s-stack-dashboard-k8s-resources-windows-pod
-    files:
-      - ./dashboards/k8s-resources-windows-pod.json
-  - name: victoria-metrics-k8s-stack-dashboard-k8s-resources-workload
-    files:
-      - ./dashboards/k8s-resources-workload.json
   - name: victoria-metrics-k8s-stack-dashboard-k8s-resources-workloads-namespace
     files:
       - ./dashboards/k8s-resources-workloads-namespace.json
-  - name: victoria-metrics-k8s-stack-dashboard-k8s-windows-cluster-rsrc-use
-    files:
-      - ./dashboards/k8s-windows-cluster-rsrc-use.json
-  - name: victoria-metrics-k8s-stack-dashboard-k8s-windows-node-rsrc-use
-    files:
-      - ./dashboards/k8s-windows-node-rsrc-use.json
   - name: victoria-metrics-k8s-stack-dashboard-kubelet
     files:
       - ./dashboards/kubelet.json
@@ -99,9 +78,6 @@ configMapGenerator:
   - name: victoria-metrics-k8s-stack-dashboard-nodes-aix
     files:
       - ./dashboards/nodes-aix.json
-  - name: victoria-metrics-k8s-stack-dashboard-nodes-darwin
-    files:
-      - ./dashboards/nodes-darwin.json
   - name: victoria-metrics-k8s-stack-dashboard-nodes
     files:
       - ./dashboards/nodes.json

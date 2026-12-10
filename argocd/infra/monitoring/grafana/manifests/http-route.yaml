@@ -16,9 +16,9 @@ spec:
       kind: Gateway
       name: cilium-private-gateway
       namespace: cilium
-      sectionName: k8s-https
+      sectionName: https
   hostnames:
-    - grafana.k8s.lan
+    - grafana.yanello.net
   rules:
     - backendRefs:
         - group: ""
