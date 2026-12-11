@@ -8,6 +8,7 @@ resources:
   - ./netpol.yaml
   - ./http-route.yaml
   - ./packer-rbac.yaml
+  - ./packer-upload-check.yaml
 
 helmCharts:
   - name: argo-workflows

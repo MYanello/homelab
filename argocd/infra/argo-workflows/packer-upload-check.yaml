@@ -1,0 +1,54 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: packer-upload-check
+spec:
+  entrypoint: upload
+  serviceAccountName: packer-build
+  artifactRepositoryRef:
+    configMap: artifact-repositories
+    key: packer
+  volumes:
+    - name: output
+      emptyDir: {}
+  podSpecPatch: |
+    volumes:
+      - name: rustfs-identity
+        projected:
+          sources:
+            - serviceAccountToken:
+                audience: rustfs
+                path: token
+    containers:
+      - name: wait
+        env:
+          - name: AWS_WEB_IDENTITY_TOKEN_FILE
+            value: /var/run/secrets/rustfs/token
+          - name: AWS_ROLE_ARN
+            value: arn:aws:iam::000000000000:role/packer-build
+          - name: AWS_ENDPOINT_URL_STS
+            value: https://rustfs.yanello.net
+          - name: AWS_EC2_METADATA_DISABLED
+            value: "true"
+        volumeMounts:
+          - name: rustfs-identity
+            mountPath: /var/run/secrets/rustfs
+            readOnly: true
+  templates:
+    - name: upload
+      container:
+        image: harbor.yanello.net/docker/busybox:1.38.0@sha256:a46257e06c82ad85242d0d38077d0a52d9896389ca60a1a59d3463db586e5fa4
+        command: [sh, -ec]
+        args: ['echo "{{workflow.uid}}" > /output/upload-check.txt']
+        volumeMounts:
+          - name: output
+            mountPath: /output
+      outputs:
+        artifacts:
+          - name: upload-check
+            path: /output/upload-check.txt
+            archive:
+              none: {}
+            s3:
+              key: "packer/checks/{{workflow.uid}}/upload-check.txt"
