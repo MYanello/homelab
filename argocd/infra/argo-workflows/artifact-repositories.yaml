@@ -1,0 +1,14 @@
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: artifact-repositories
+data:
+  packer: |-
+    s3:
+      endpoint: rustfs.yanello.net
+      bucket: vm-images
+      region: us-east-1
+      insecure: false
+      useSDKCreds: true
+      keyFormat: "packer/{{workflow.uid}}/{{pod.name}}"
