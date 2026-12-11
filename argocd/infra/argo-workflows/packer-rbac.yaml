@@ -1,0 +1,27 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: packer-build
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: packer-build
+rules:
+  - apiGroups: [argoproj.io]
+    resources: [workflowtaskresults]
+    verbs: [create, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: packer-build
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: packer-build
+subjects:
+  - kind: ServiceAccount
+    name: packer-build
+    namespace: argo-workflows

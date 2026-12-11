@@ -6,6 +6,7 @@ resources:
   - ./ext-secrets.yaml
   - ./netpol.yaml
   - ./http-route.yaml
+  - ./packer-rbac.yaml
 
 helmCharts:
   - name: argo-workflows
