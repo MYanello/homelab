@@ -7,7 +7,6 @@ namespace: renovate
 resources:
   - ./manifests/ext-secrets.yaml
   - ./manifests/netpol.yaml
-  - ./manifests/http-route.yaml
 
 configMapGenerator:
   - name: renovate-config-js
