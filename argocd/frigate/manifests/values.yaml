@@ -1,6 +1,5 @@
 ---
 nodeSelector:
-  accelerator: coral-tpu
   nvidia.com/gpu.present: "true"
 image:
   repository: harbor.yanello.net/ghcr/blakeblackshear/frigate
@@ -22,18 +21,19 @@ envFromSecrets:
 env:
   OPENAI_BASE_URL: https://openrouter.ai/api/v1
 coral:
-  enabled: true
-  hostPath: /dev/apex_0
+  enabled: false
 gpu:
   nvidia:
     enabled: true
     runtimeClassName: nvidia
 resources:
   requests:
+    devic.es/coral-tpu: "1"
     nvidia.com/gpu: "1"
     memory: "4Gi"
     cpu: "200m"
   limits:
+    devic.es/coral-tpu: "1"
     nvidia.com/gpu: "1"
     memory: "16Gi"
 service:

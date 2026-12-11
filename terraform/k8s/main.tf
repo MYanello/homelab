@@ -7,7 +7,7 @@ terraform {
   backend "s3" {
     profile = "backblaze"
     bucket  = "myanello-tf"
-    key     = "terraform/k8s.tfstate"
+    key     = "terraform/k8s/tf.tfstate"
     endpoints = {
       s3 = "https://s3.us-west-004.backblazeb2.com"
     }
@@ -20,142 +20,41 @@ terraform {
   }
 }
 
-resource "kubernetes_labels" "server" {
-  api_version = "v1"
-  kind        = "Node"
-  metadata {
-    name = "marcus-server"
+locals {
+  control_plane_nodes = toset(["pc3", "pc4", "pc5"])
+  worker_nodes        = toset(["ubuntu-k3s", "marcus-server"])
+
+  kvm_labels = {
+    "yanello.net/kvm" = "true"
   }
-  labels = {
-    "accelerator"      = "coral-tpu"
-    "storage.type/ssd" = "true"
-    "storage.type/hdd" = "true"
-    "storage.kubernetes.io/performance" : "fast"
-    "cpu.performance" : "high"
+
+  node_specific_labels = {
+    marcus-server = {
+      "yanello.net/coral-tpu" = "true"
+    }
   }
 }
 
-resource "kubernetes_labels" "pi1" {
+resource "kubernetes_labels" "node" {
+  for_each = local.worker_nodes
+
   api_version = "v1"
   kind        = "Node"
   metadata {
-    name = "pi0"
+    name = each.key
   }
-  labels = {
-    "storage.type/ssd" = "false",
-    "storage.kubernetes.io/performance" : "slow",
-    "cpu.performance" : "low"
-  }
+  labels = merge(local.kvm_labels, lookup(local.node_specific_labels, each.key, {}))
 }
 
-resource "kubernetes_labels" "pi1" {
-  api_version = "v1"
-  kind        = "Node"
-  metadata {
-    name = "pi0"
-  }
-  labels = {
-    "storage.type/ssd" = "false",
-    "storage.kubernetes.io/performance" : "slow",
-    "cpu.performance" : "low"
-  }
-}
+resource "kubernetes_node_taint" "control_plane" {
+  for_each = local.control_plane_nodes
 
-resource "kubernetes_labels" "pi2" {
-  api_version = "v1"
-  kind        = "Node"
   metadata {
-    name = "pi2"
-  }
-  labels = {
-    "storage.type/ssd" = "false",
-    "storage.kubernetes.io/performance" : "slow",
-    "cpu.performance" : "low"
-  }
-}
-
-resource "kubernetes_node_taint" "pc3" {
-  metadata {
-    name = "pc3"
+    name = each.key
   }
   taint {
     key    = "node-role.kubernetes.io/control-plane"
     value  = "true"
     effect = "NoSchedule"
-  }
-}
-
-resource "kubernetes_labels" "pc3" {
-  api_version = "v1"
-  kind        = "Node"
-  metadata {
-    name = "pc3"
-  }
-  labels = {
-    "storage.type/ssd" = "true",
-    "storage.kubernetes.io/performance" : "fast",
-    "cpu.performance" : "medium"
-  }
-}
-
-
-resource "kubernetes_node_taint" "pc4" {
-  metadata {
-    name = "pc4"
-  }
-  taint {
-    key    = "node-role.kubernetes.io/control-plane"
-    value  = "true"
-    effect = "NoSchedule"
-  }
-}
-
-resource "kubernetes_labels" "pc4" {
-  api_version = "v1"
-  kind        = "Node"
-  metadata {
-    name = "pc4"
-  }
-  labels = {
-    "storage.type/ssd" = "true",
-    "storage.kubernetes.io/performance" : "fast",
-    "cpu.performance" : "medium"
-  }
-}
-
-resource "kubernetes_node_taint" "pc5" {
-  metadata {
-    name = "pc5"
-  }
-  taint {
-    key    = "node-role.kubernetes.io/control-plane"
-    value  = "true"
-    effect = "NoSchedule"
-  }
-}
-
-resource "kubernetes_labels" "pc5" {
-  api_version = "v1"
-  kind        = "Node"
-  metadata {
-    name = "pc5"
-  }
-  labels = {
-    "storage.type/ssd" = "true",
-    "storage.kubernetes.io/performance" : "fast",
-    "cpu.performance" : "medium"
-  }
-}
-
-resource "kubernetes_labels" "ubuntu-k3s" {
-  api_version = "v1"
-  kind        = "Node"
-  metadata {
-    name = "ubuntu-k3s"
-  }
-  labels = {
-    "storage.type/ssd" = "true",
-    "storage.kubernetes.io/performance" : "fast",
-    "cpu.performance" : "fast"
   }
 }
