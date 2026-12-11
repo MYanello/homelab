@@ -4,3 +4,6 @@
 
 - name: Put temporary directories in RAM
   ansible.builtin.import_tasks: tmpfs.yml
+
+- name: Stage dracut builds on disk
+  ansible.builtin.import_tasks: dracut.yml

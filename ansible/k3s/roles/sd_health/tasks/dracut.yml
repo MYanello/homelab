@@ -1,0 +1,17 @@
+---
+- name: Dracut temp directory
+  ansible.builtin.file:
+    path: /var/cache/dracut-tmp
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Dracut temp directory configuration
+  ansible.builtin.copy:
+    dest: /etc/dracut.conf.d/10-tmpdir.conf
+    content: |
+      tmpdir="/var/cache/dracut-tmp"
+    owner: root
+    group: root
+    mode: "0644"
