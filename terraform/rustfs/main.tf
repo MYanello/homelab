@@ -1,7 +1,3 @@
-resource "aws_s3_bucket" "nix" {
-  bucket = "nix"
-}
-
 resource "aws_s3_bucket" "vm_images" {
   bucket = "vm-images"
 }
