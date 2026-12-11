@@ -20,6 +20,8 @@ ipam:
 devices: eth0
 gatewayAPI:
   enabled: true
+  gatewayClass:
+    create: true
   xffNumTrustedHops: 2
 
 # for preserving source ips

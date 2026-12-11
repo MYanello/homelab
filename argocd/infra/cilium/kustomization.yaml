@@ -6,11 +6,27 @@ resources:
   - https://github.com/kubernetes-sigs/gateway-api/releases/download/v1.7.0/standard-install.yaml
   - manifests/cert.yaml
   - manifests/clusterwide-dns.yaml
+  - manifests/gateway-access-log.yaml
   - manifests/privateGateway.yaml
   - manifests/publicGateway.yaml
   - manifests/bgp.yaml
   - manifests/httpRoute.yaml
   - manifests/tlsPassthroughGateway.yaml
+
+patches:
+  - target:
+      group: gateway.networking.k8s.io
+      version: v1
+      kind: GatewayClass
+      name: cilium
+    patch: |-
+      - op: add
+        path: /spec/parametersRef
+        value:
+          group: cilium.io
+          kind: CiliumGatewayClassConfig
+          name: gateway-access-log
+          namespace: cilium
 
 helmCharts:
   - name: cilium
