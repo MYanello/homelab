@@ -6,5 +6,5 @@ namespace: oracle-snatch
 resources:
   - ./manifests/config.yaml
   - ./manifests/ext-secrets.yaml
-  - ./manifests/job.yaml
+#  - ./manifests/job.yaml
   - ./manifests/netpol.yaml
