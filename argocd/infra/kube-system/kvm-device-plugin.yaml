@@ -16,7 +16,7 @@ spec:
       nodeSelector:
         kubernetes.io/arch: amd64
         kubernetes.io/os: linux
-        yanello.net/packer-kvm: "true"
+        yanello.net/kvm: "true"
       containers:
         - name: plugin
           image: harbor.yanello.net/ghcr/squat/generic-device-plugin:55c8dd3@sha256:c75f9ce9a25fd60171fd8c9859be8141e787383e6eff8c4712f4cde09a85fe62
