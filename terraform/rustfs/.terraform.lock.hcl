@@ -36,3 +36,34 @@ provider "registry.opentofu.org/hashicorp/aws" {
     "zh:e6791aaec01fca69d9ce1231cbc8e491e9c0bbc24b7afc855bb0074870e60443",
   ]
 }
+
+provider "registry.opentofu.org/weinmann-emt/rustfs" {
+  version     = "0.1.0"
+  constraints = "0.1.0"
+  hashes = [
+    "h1:9d9BXcAAH950vK3x2zFhJPayMYDhTPkNWiUk0m+ZyrI=",
+    "h1:DaTyszQc/WLkfkyCzTzy5u/QH7t3HLnax9T6J7i0HUU=",
+    "h1:OAyTkv9yldWdgW2nJSUfvIsMHnkAlvIlxw7C6pZLhFQ=",
+    "h1:OMDE157p3A3n6+WD1rDhzg31zabxn0jJlT1MdMW8lJ8=",
+    "h1:RDb3xoBoDjOK8EJMaUHnOF5UelJDzsQIvE8cA6UlSms=",
+    "h1:RpErivap3krSIZs4l6i/nQ15H9SV57iRRxngLQxL7WI=",
+    "h1:SbMpQUkZo1x7vBFCAX7Qhj7UNPQQrUkT4ZSiJdfhbWo=",
+    "h1:SnkgHVH8eDKUnG+JZJNQDtWj8bCxoG2Iu6XU30YH7bM=",
+    "h1:e4yc0HxrtbmZ3JC1b1oRw9+QB1Wj6Jd1ibLST0RrFfY=",
+    "h1:fifYKonXCxPkryqzUe6WbnczAiONjhQpqyMM2ma7bQc=",
+    "h1:kD7JSQqYM4QGJTpffMB7CQFOa2oRavOanG8Tr3yzy+0=",
+    "h1:qwbWzz258S4a21TCY2JbmyfGDepjyTktHZZ6HLrC+Pk=",
+    "zh:10677ba118bdd4870c725deea1fd101d7487cf95309b67ec3a601338c3b3ccd7",
+    "zh:24940ede0879ae53974b946bd1be4688e54da0eb56dada63a21019276a0f0c3e",
+    "zh:35fb5b2bf668b6ac8ff54b1fa3cf14ad2a9658edc7fe73ae20af895c148e61fe",
+    "zh:48855f3c17ed8e27b6797e9c1f1a70a4498996b0d217fd49d743207613fcfc8d",
+    "zh:4df720b4ec5bfe0251127f44c429c16e29ac0749b6ceacf93cd57074cf71672c",
+    "zh:62516b01ff451416c7513754b67aa938cd4c265b14f45235de75e2f058a3b2ba",
+    "zh:87c70c8b32d195b0a390d663dadf12f047dd739816ab7f7b34d7693cb57f3e7d",
+    "zh:9cf7050b44e7a825ede2178974bdf108b104b6a39cf6c4c44206944579315ea8",
+    "zh:d1441d367e9f0d3d3bda976c2a47fbeadfb47d02076a398a57a196904a00633f",
+    "zh:dc3da33f2999a851ccec4a3bcc31fc7a19b971f3910ba29c42fa225e20e3a501",
+    "zh:efc3047c3f7d7b67768c24db903bb43505d079f12fed17c02ed703da4adc7bb5",
+    "zh:f98af7a487a62aa0f2e738d9dd4eb848d6b31a8b2f0f2472b3110cfa0940cf0d",
+  ]
+}

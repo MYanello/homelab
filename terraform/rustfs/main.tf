@@ -1,16 +1,28 @@
-provider "aws" {
-  region                      = "us-east-1"
-  profile                     = "rustfs"
-  s3_use_path_style           = true
-  skip_credentials_validation = true
-  skip_metadata_api_check     = true
-  skip_requesting_account_id  = true
-
-  endpoints {
-    s3 = "https://rustfs.yanello.net"
-  }
-}
-
 resource "aws_s3_bucket" "nix" {
   bucket = "nix"
+}
+
+resource "aws_s3_bucket" "vm_images" {
+  bucket = "vm-images"
+}
+
+resource "rustfs_policy" "packer" {
+  name = "system:serviceaccount:argo-workflows:packer-build"
+  statement = [
+    {
+      effect    = "Allow"
+      action    = ["s3:GetBucketLocation"]
+      ressource = [aws_s3_bucket.vm_images.arn]
+    },
+    {
+      effect = "Allow"
+      action = [
+        "s3:GetObject",
+        "s3:PutObject",
+        "s3:ListMultipartUploadParts",
+        "s3:AbortMultipartUpload",
+      ]
+      ressource = ["${aws_s3_bucket.vm_images.arn}/packer/*"]
+    },
+  ]
 }
