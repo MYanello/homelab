@@ -98,6 +98,7 @@
     dest: /opt/acme.sh
     version: master
     depth: 1
+    force: true
 
 - name: Check for existing certificate
   ansible.builtin.stat:

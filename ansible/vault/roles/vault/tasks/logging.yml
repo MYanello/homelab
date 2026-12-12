@@ -1,16 +1,21 @@
 ---
-- name: Check for Vector
-  ansible.builtin.stat:
-    path: /usr/bin/vector
-  register: vault_vector_binary
+- name: Vector apt keyring
+  ansible.builtin.get_url:
+    url: https://install.datadoghq.com/vector/keys/vector-packages.asc
+    dest: /usr/share/keyrings/vector-archive-keyring.asc
+    mode: "0644"
+    force: true
 
-- name: Add Vector repository
-  ansible.builtin.shell:
-    cmd: |
-      set -o pipefail
-      curl -1sLf https://setup.vector.dev | bash
-    executable: /bin/bash
-  when: not vault_vector_binary.stat.exists
+- name: Vector apt repository
+  ansible.builtin.deb822_repository:
+    name: vector
+    types: deb
+    uris: https://apt.vector.dev/
+    suites: stable
+    components:
+      - vector-0
+    signed_by: /usr/share/keyrings/vector-archive-keyring.asc
+    state: present
 
 - name: Install Vector
   ansible.builtin.apt:
