@@ -3,7 +3,7 @@ installCRDs: true
 image:
   repository: harbor.yanello.net/library/external-secrets
   pullPolicy: Always
-  tag: "latest"
+  tag: "latest@sha256:7efd9227badc3f73e4922dce844448227e5d38f906d491f6976bbff2f4613bfc"
 extraArgs:
   unsafe-allow-webhook-service-account-token-fetching: "true"
 affinity:
@@ -28,7 +28,7 @@ certController:
   image:
     repository: harbor.yanello.net/library/external-secrets
     pullPolicy: Always
-    tag: "latest"
+    tag: "latest@sha256:7efd9227badc3f73e4922dce844448227e5d38f906d491f6976bbff2f4613bfc"
   affinity:
     nodeAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:
@@ -51,7 +51,7 @@ webhook:
   image:
     repository: harbor.yanello.net/library/external-secrets
     pullPolicy: Always
-    tag: "latest"
+    tag: "latest@sha256:7efd9227badc3f73e4922dce844448227e5d38f906d491f6976bbff2f4613bfc"
   affinity:
     nodeAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:
