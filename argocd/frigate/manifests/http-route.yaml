@@ -16,7 +16,7 @@ spec:
   parentRefs:
     - name: cilium-private-gateway
       namespace: cilium
-      sectionName: k8s-https
+      sectionName: https
   hostnames:
     - frigate.yanello.net
   rules:

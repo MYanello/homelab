@@ -11,7 +11,7 @@ spec:
       group: gateway.networking.k8s.io
       kind: Gateway
       namespace: cilium
-      sectionName: k8s-https
+      sectionName: https
   hostnames:
     - hubble.yanello.net
   rules:
