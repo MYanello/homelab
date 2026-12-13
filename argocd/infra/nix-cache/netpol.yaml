@@ -41,3 +41,10 @@ spec:
         - ports:
             - port: "2222"
               protocol: TCP
+    - toCIDR:
+        - 10.10.8.100/32
+        - 10.10.8.101/32
+      toPorts:
+        - ports:
+            - port: "22"
+              protocol: TCP

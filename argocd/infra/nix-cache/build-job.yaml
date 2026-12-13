@@ -26,7 +26,8 @@ spec:
               image: harbor.yanello.net/library/nix-cache:latest@sha256:58e1d7387ecf5ae30a609cf8aef4121519ea3e61bc58f9a3f994729773e6091c
               command: ["bash", "upgrade-build.sh"]
               args:
-                - ssh://git@forgejo-ssh.yanello.net/marcus/nix.git
+                # - ssh://git@forgejo-ssh.yanello.net/marcus/nix.git
+                - ssh://git@forgejo.yanello.net/marcus/nix.git
                 - "#nixosConfigurations.desktop.config.system.build.toplevel"
                 - "#nixosConfigurations.laptop.config.system.build.toplevel"
                 - "#homeConfigurations.hermes.activationPackage"
