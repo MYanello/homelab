@@ -6,6 +6,7 @@ resources:
   - ./manifests/ext-secrets.yaml
   - ./manifests/netpol.yaml
   - ./manifests/http-route.yaml
+  - ./manifests/tcp-route.yaml
   - ./manifests/runner.yaml
 
 helmCharts:

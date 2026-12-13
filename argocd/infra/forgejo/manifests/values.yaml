@@ -15,7 +15,8 @@ gitea:
       ROOT_URL: https://forgejo.yanello.net/
       ENABLE_AUTO_REGISTRATION: "true"
       DOMAIN: "forgejo.yanello.net"
-      SSH_DOMAIN: "forgejo-ssh.yanello.net"
+      # SSH_DOMAIN: "forgejo-ssh.yanello.net"
+      SSH_DOMAIN: "forgejo.yanello.net"
       SSH_PORT: "22"
     actions:
       ENABLED: "true"
@@ -42,11 +43,12 @@ livenessProbe:
 
 service:
   ssh:
-    type: LoadBalancer
+    # type: LoadBalancer
+    type: ClusterIP
     port: 22
-    annotations:
-      io.cilium/lb-ipam-ips: 10.10.8.102
-      external-dns.kubernetes.io/hostname: forgejo-ssh.yanello.net
+    # annotations:
+    #   io.cilium/lb-ipam-ips: 10.10.8.102
+    #   external-dns.kubernetes.io/hostname: forgejo-ssh.yanello.net
 
 persistence:
   enabled: true
