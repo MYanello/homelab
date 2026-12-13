@@ -27,7 +27,7 @@ spec:
                       - marcus-server
       containers:
         - name: qui
-          image: harbor.yanello.net/ghcr/autobrr/qui:v1.37.0
+          image: harbor.yanello.net/ghcr/autobrr/qui:v1.38.0@sha256:d982e001610d0f9ba71e77b3b60e609fa249273e4bb60dcc61711c4ecf9c392e
           imagePullPolicy: IfNotPresent
           env:
             - name: PUID
