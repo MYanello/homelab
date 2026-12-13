@@ -18,7 +18,7 @@ spec:
       namespace: cilium
       sectionName: k8s-https
   hostnames:
-    - bs.k8s.lan
+    - bs.yanello.net
   rules:
     - backendRefs:
         - name: bytestash

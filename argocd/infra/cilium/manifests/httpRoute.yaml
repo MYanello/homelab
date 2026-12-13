@@ -13,7 +13,7 @@ spec:
       namespace: cilium
       sectionName: k8s-https
   hostnames:
-    - hubble.k8s.lan
+    - hubble.yanello.net
   rules:
     - backendRefs:
         - name: hubble-ui

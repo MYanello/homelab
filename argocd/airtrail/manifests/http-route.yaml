@@ -17,7 +17,7 @@ spec:
       namespace: cilium
       sectionName: k8s-https
   hostnames:
-    - airtrail.k8s.lan
+    - airtrail.yanello.net
   rules:
     - backendRefs:
         - name: airtrail

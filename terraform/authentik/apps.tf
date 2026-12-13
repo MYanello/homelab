@@ -228,11 +228,11 @@ module "qui" {
   property_mappings  = local.oidc_mappings
   redirect_uris = [{
     matching_mode     = "strict"
-    url               = "https://qui.k8s.lan/api/auth/oidc/callback"
+    url               = "https://qui.yanello.net/api/auth/oidc/callback"
     redirect_uri_type = "authorization"
   }]
   refresh_token_threshold = "hours=1"
-  meta_launch_url         = "https://qui.k8s.lan"
+  meta_launch_url         = "https://qui.yanello.net"
 }
 
 module "radarr" {

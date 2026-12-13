@@ -11,7 +11,7 @@ spec:
       namespace: cilium
       sectionName: k8s-https
   hostnames:
-    - crd.k8s.lan
+    - crd.yanello.net
   rules:
     - backendRefs:
         - name: crd-wizard

@@ -18,7 +18,7 @@ spec:
       namespace: cilium
       sectionName: k8s-https
   hostnames:
-    - chartdb.k8s.lan
+    - chartdb.yanello.net
   rules:
     - backendRefs:
         - name: chartdb

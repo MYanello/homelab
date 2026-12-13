@@ -15,7 +15,7 @@ spec:
       namespace: cilium
       sectionName: k8s-https
   hostnames:
-    - focus.k8s.lan
+    - focus.yanello.net
   rules:
     - backendRefs:
         - name: fooocus

@@ -1,3 +1,4 @@
+# vim: ft=yaml
 #cloud-config
 autoinstall:
   version: 1

@@ -9,7 +9,7 @@ spec:
       namespace: cilium
       sectionName: k8s-https
   hostnames:
-    - actual.k8s.lan
+    - actual.yanello.net
   rules:
     - backendRefs:
         - name: actual-budget

@@ -18,7 +18,7 @@ spec:
       namespace: cilium
       sectionName: k8s-https
   hostnames:
-    - frigate.k8s.lan
+    - frigate.yanello.net
   rules:
     - backendRefs:
         - name: frigate
