@@ -1,0 +1,83 @@
+---
+apiVersion: argoproj.io/v1alpha1
+kind: WorkflowTemplate
+metadata:
+  name: packer-ubuntu
+spec:
+  entrypoint: build
+  activeDeadlineSeconds: 6000
+  serviceAccountName: packer-build
+  artifactRepositoryRef:
+    configMap: artifact-repositories
+    key: packer
+  volumes:
+    - name: work
+      emptyDir:
+        sizeLimit: 24Gi
+    - name: config
+      configMap:
+        name: packer-ubuntu
+  podSpecPatch: |
+    volumes:
+      - name: rustfs-identity
+        projected:
+          sources:
+            - serviceAccountToken:
+                audience: rustfs
+                path: token
+    containers:
+      - name: wait
+        env:
+          - name: AWS_WEB_IDENTITY_TOKEN_FILE
+            value: /var/run/secrets/rustfs/token
+          - name: AWS_ROLE_ARN
+            value: arn:aws:iam::000000000000:role/packer-build
+          - name: AWS_ENDPOINT_URL_STS
+            value: https://rustfs.yanello.net
+          - name: AWS_EC2_METADATA_DISABLED
+            value: "true"
+        volumeMounts:
+          - name: rustfs-identity
+            mountPath: /var/run/secrets/rustfs
+            readOnly: true
+  templates:
+    - name: build
+      nodeSelector:
+        kubernetes.io/arch: amd64
+        yanello.net/kvm: "true"
+      container:
+        image: harbor.yanello.net/ghcr/qemus/qemu@sha256:1a2442ff34d4676e921597d4905c6e72924e19d90f16980725f8a344998f0358
+        command: [sh, /config/build.sh]
+        workingDir: /work
+        env:
+          - name: PACKER_CACHE_DIR
+            value: /work/cache
+        resources:
+          requests:
+            cpu: "2"
+            memory: 5Gi
+            ephemeral-storage: 12Gi
+          limits:
+            memory: 6Gi
+            ephemeral-storage: 26Gi
+            devic.es/kvm: "1"
+        volumeMounts:
+          - name: config
+            mountPath: /config
+            readOnly: true
+          - name: work
+            mountPath: /work
+      outputs:
+        artifacts:
+          - name: disk
+            path: /work/publish/ubuntu-26.04-amd64.qcow2
+            archive:
+              none: {}
+            s3:
+              key: "packer/ubuntu-26.04-amd64/{{workflow.uid}}/ubuntu-26.04-amd64.qcow2"
+          - name: checksum
+            path: /work/publish/SHA256SUMS
+            archive:
+              none: {}
+            s3:
+              key: "packer/ubuntu-26.04-amd64/{{workflow.uid}}/SHA256SUMS"

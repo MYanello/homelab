@@ -1,0 +1,20 @@
+#cloud-config
+autoinstall:
+  version: 1
+  locale: en_US.UTF-8
+  keyboard:
+    layout: us
+  storage:
+    layout:
+      name: direct
+  ssh:
+    install-server: true
+    allow-pw: false
+  user-data:
+    users: [default]
+    disable_root: true
+    ssh_pwauth: false
+  late-commands:
+    - curtin in-target -- systemctl enable serial-getty@ttyS0.service
+    - curtin in-target -- cloud-init clean --logs --machine-id --seed
+  shutdown: poweroff

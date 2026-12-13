@@ -1,0 +1,9 @@
+---
+nameReference:
+  - kind: ConfigMap
+    version: v1
+    fieldSpecs:
+      - group: argoproj.io
+        version: v1alpha1
+        kind: WorkflowTemplate
+        path: spec/volumes/configMap/name
