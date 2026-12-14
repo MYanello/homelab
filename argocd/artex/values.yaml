@@ -46,7 +46,7 @@ persistence:
     size: 10Gi
     storageClass: truenas-ssd
   keys:
-    size: 64Mi
+    size: 1Gi
     storageClass: truenas-ssd
   sandbox:
     size: 20Gi
