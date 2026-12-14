@@ -107,6 +107,9 @@ source "qemu" "ubuntu" {
     "initrd /casper/initrd<enter><wait>",
     "boot<enter>"
   ]
+
+  vnc_port_min = 5900
+  vnc_port_max = 5900
 }
 
 build {
