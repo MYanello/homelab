@@ -13,3 +13,8 @@ configMapGenerator:
   - name: copy-script
     files:
       - copy.sh
+  - name: diagnostic
+    files:
+      - diagnostic-build.sh
+      - diagnostic-init
+      - diagnostic.ipxe

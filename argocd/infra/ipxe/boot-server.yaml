@@ -56,6 +56,22 @@ spec:
               mountPath: /opt
             - name: config
               mountPath: /etc/rclone
+        - name: diagnostic-build
+          image: harbor.yanello.net/docker/library/nginx:1.31.9-alpine@sha256:fb4658584bd9a916ffb6f6e365f97c25cfdb2923801f551ea08356e695f14ff7
+          command: ["/bin/sh", "/opt/diagnostic/diagnostic-build.sh"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+              ephemeral-storage: 1Gi
+            limits:
+              memory: 512Mi
+              ephemeral-storage: 2Gi
+          volumeMounts:
+            - name: boot-artifacts
+              mountPath: /usr/share/nginx/html
+            - name: diagnostic
+              mountPath: /opt/diagnostic
       volumes:
         - name: boot-artifacts
           emptyDir: {}
@@ -71,6 +87,9 @@ spec:
         - name: copy-script
           configMap:
             name: copy-script
+        - name: diagnostic
+          configMap:
+            name: diagnostic
 ---
 apiVersion: v1
 kind: ServiceAccount

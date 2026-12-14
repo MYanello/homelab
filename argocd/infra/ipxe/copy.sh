@@ -19,3 +19,11 @@ rclone --config /etc/rclone/rclone.conf copyto \
 rclone --config /etc/rclone/rclone.conf copyto \
     "rustfs:vm-images/packer/ubuntu-26.04-amd64/$prefix/SHA256SUMS" \
     /usr/share/nginx/html/SHA256SUMS
+
+mkdir -p /usr/share/nginx/html/.diagnostic
+rclone --config /etc/rclone/rclone.conf copyto \
+    rustfs:vm-images/ipxe/rocky-10.1/vmlinuz \
+    /usr/share/nginx/html/.diagnostic/vmlinuz
+rclone --config /etc/rclone/rclone.conf copyto \
+    rustfs:vm-images/ipxe/rocky-10.1/initrd.img \
+    /usr/share/nginx/html/.diagnostic/initrd.img

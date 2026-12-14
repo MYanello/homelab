@@ -37,7 +37,10 @@ resource "rustfs_policy" "ipxe" {
         "s3:GetObject",
         "s3:ListMultipartUploadParts",
       ]
-      ressource = ["${aws_s3_bucket.vm_images.arn}/packer/*"]
+      ressource = [
+        "${aws_s3_bucket.vm_images.arn}/packer/*",
+        "${aws_s3_bucket.vm_images.arn}/ipxe/*",
+      ]
     },
   ]
 }
