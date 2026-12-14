@@ -1,0 +1,29 @@
+---
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: artex-db
+spec:
+  instances: 1
+  imageCatalogRef:
+    apiGroup: postgresql.cnpg.io
+    kind: ClusterImageCatalog
+    name: postgresql-standard-trixie
+    major: 16
+  storage:
+    size: 10Gi
+    storageClass: truenas-ssd
+  postgresql:
+    parameters:
+      max_connections: "100"
+      shared_buffers: "256MB"
+  bootstrap:
+    initdb:
+      database: artex
+      owner: artex
+  resources:
+    requests:
+      cpu: 10m
+      memory: 300Mi
+    limits:
+      memory: 1Gi
