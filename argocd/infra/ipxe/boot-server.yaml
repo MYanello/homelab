@@ -14,6 +14,7 @@ spec:
         app: boot-server
     spec:
       automountServiceAccountToken: false
+      serviceAccountName: ipxe
       containers:
         - name: nginx
           image: harbor.yanello.net/docker/library/nginx:1.31.9-alpine@sha256:fb4658584bd9a916ffb6f6e365f97c25cfdb2923801f551ea08356e695f14ff7
@@ -37,7 +38,7 @@ spec:
       initContainers:
         - name: artifact-copy
           image: harbor.yanello.net/docker/rclone/rclone:1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
-          command: ["/bin/sh", "-ec", "/opt/copy.sh"]
+          command: ["/bin/sh", "-e", "/opt/copy.sh"]
           resources:
             requests:
               cpu: 100m
@@ -53,15 +54,25 @@ spec:
               mountPath: /usr/share/nginx/html
             - name: copy-script
               mountPath: /opt
+            - name: config
+              mountPath: /etc/rclone
       volumes:
         - name: boot-artifacts
           emptyDir: {}
+        - name: config
+          configMap:
+            name: config
         - name: ipxe-identity
           projected:
             sources:
-              - serviceAccountToken: null
-                audience: rustfs
-                path: token
+              - serviceAccountToken:
+                  audience: rustfs
+                  path: token
         - name: copy-script
           configMap:
             name: copy-script
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: ipxe

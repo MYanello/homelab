@@ -28,7 +28,7 @@ resource "rustfs_policy" "ipxe" {
   statement = [
     {
       effect    = "Allow"
-      action    = ["s3:GetBucketLocation"]
+      action    = ["s3:GetBucketLocation", "s3:ListBucket"]
       ressource = [aws_s3_bucket.vm_images.arn]
     },
     {
@@ -36,7 +36,6 @@ resource "rustfs_policy" "ipxe" {
       action = [
         "s3:GetObject",
         "s3:ListMultipartUploadParts",
-        "sf:ListBucket"
       ]
       ressource = ["${aws_s3_bucket.vm_images.arn}/packer/*"]
     },
