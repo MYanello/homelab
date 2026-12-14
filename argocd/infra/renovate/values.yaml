@@ -41,5 +41,5 @@ renovate:
   mendRnvEndPoint: https://api.github.com/
   mendRnvWebhookURL: https://renovate.yanello.net/webhook
   existingSecret: renovate-secrets
-  mendRnvCronJobSchedulerAll: "0 */4 * * *"
+  mendRnvCronJobSchedulerAll: "0 */2 * * *"
   logLevel: DEBUG
