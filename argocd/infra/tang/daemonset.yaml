@@ -24,7 +24,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: tang
-          image: harbor.yanello.net/library/tang:v15
+          image: harbor.yanello.net/library/tang:v15@sha256:12d07db82db3c931ca167ae0953a4d48bb5845a6878ed75de1597ab9df30de91
           imagePullPolicy: IfNotPresent
           command:
             - /usr/local/bin/tangd
