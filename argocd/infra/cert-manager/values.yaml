@@ -1,7 +1,7 @@
 ---
 crds:
   enabled: true
-featureGates: NameConstraints=true
+featureGates: NameConstraints=true,MLDSAPrivateKeys=true
 affinity:
   nodeAffinity:
     requiredDuringSchedulingIgnoredDuringExecution:
@@ -10,7 +10,7 @@ affinity:
             - key: node-role.kubernetes.io/control-plane
               operator: Exists
 webhook:
-  featureGates: NameConstraints=true
+  featureGates: NameConstraints=true,MLDSAPrivateKeys=true
   affinity:
     nodeAffinity:
       requiredDuringSchedulingIgnoredDuringExecution:
