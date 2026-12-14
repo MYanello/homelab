@@ -1,0 +1,16 @@
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: tang
+spec:
+  endpointSelector:
+    matchLabels:
+      app: tang
+  ingress:
+    - fromCIDR:
+        - 192.168.10.18/32
+      toPorts:
+        - ports:
+            - port: "7500"
+              protocol: TCP

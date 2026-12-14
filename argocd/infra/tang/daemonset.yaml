@@ -1,0 +1,74 @@
+---
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  labels:
+    app: tang
+  name: tang
+spec:
+  selector:
+    matchLabels:
+      app: tang
+  updateStrategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 1
+  template:
+    metadata:
+      labels:
+        app: tang
+    spec:
+      tolerations:
+        - key: node-role.kubernetes.io/control-plane
+          operator: Exists
+          effect: NoSchedule
+      containers:
+        - name: tang
+          image: harbor.yanello.net/library/tang:v15
+          imagePullPolicy: IfNotPresent
+          command:
+            - /usr/local/bin/tangd
+          args:
+            - -l
+            - -p
+            - "7500"
+            - /var/db/tang
+          ports:
+            - name: http
+              containerPort: 7500
+              protocol: TCP
+          readinessProbe:
+            httpGet:
+              path: /adv
+              port: 7500
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /adv
+              port: 7500
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsUser: 65532
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: keys
+              mountPath: /var/db/tang
+              readOnly: true
+      volumes:
+        - name: keys
+          secret:
+            secretName: tang-keys
+            defaultMode: 0444
