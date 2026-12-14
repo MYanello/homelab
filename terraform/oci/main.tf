@@ -1,5 +1,5 @@
 locals {
-  tenancy                        = data.sops_file.oci.data["tenancy_ocid"]
+  tenancy                        = "ocid1.tenancy.oc1..aaaaaaaa5aldbivmebhqotrzcy6gdh54cwrdyoc2httxcnxetpvsqic7rvtq"
   instance_shape                 = "VM.Standard.E2.1.Micro"
   memory_in_gbs                  = 1
   ocpus                          = 1
@@ -10,18 +10,18 @@ locals {
   image_operating_system         = "Canonical Ubuntu"
   image_operating_system_version = "26.04 Minimal"
   arm_availability_domain_index  = 1
-  instance_public_key_path       = "/home/marcus/.ssh/id_ed25519.pub"
+  instance_public_key_path       = "~/.ssh/id_ed25519.pub"
 }
 
 data "oci_core_images" "instance_images" {
-  compartment_id           = data.sops_file.oci.data["tenancy_ocid"]
+  compartment_id           = local.tenancy
   operating_system         = local.image_operating_system
   operating_system_version = local.image_operating_system_version
   shape                    = local.instance_shape
 }
 
 data "oci_identity_availability_domains" "ads" {
-  compartment_id = data.sops_file.oci.data["tenancy_ocid"]
+  compartment_id = local.tenancy
 }
 
 resource "oci_identity_compartment" "free_compartment" {

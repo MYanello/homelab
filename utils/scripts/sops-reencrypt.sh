@@ -2,7 +2,6 @@
 
 sops_yaml_files=(
   ../../ansible/vault/group_vars/vault.sops.yaml
-  ../../terraform/authentik/sops/authentik.enc.yaml
   ../../terraform/oci/sops/oci.enc.yaml
   ../../terraform/vault/sops/oci.enc.yaml
 )
