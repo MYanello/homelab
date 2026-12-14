@@ -10,6 +10,8 @@ test -n "$latest"
 image="${latest#*;}"
 prefix="${image%/*}"
 
+echo "Copying ${image}"
+
 rclone -v --stats 10s --config /etc/rclone/rclone.conf copyto \
     "rustfs:vm-images/packer/ubuntu-26.04-amd64/$image" \
     /usr/share/nginx/html/ubuntu-26.04-amd64.qcow2
