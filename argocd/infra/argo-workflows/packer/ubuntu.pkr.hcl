@@ -91,7 +91,7 @@ source "qemu" "ubuntu" {
   }
 
   # GRUB from the ISO needs a moment before it accepts keystrokes.
-  boot_wait    = "5s"
+  boot_wait    = "15s"
 
   # Keystrokes typed into the VM console, in order.
   #   c            opens the GRUB command line
