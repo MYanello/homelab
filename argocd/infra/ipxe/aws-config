@@ -1,0 +1,10 @@
+# vim: set ft=ini
+[profile ipxe]
+region = us-east-1
+role_arn = arn:aws:iam::000000000000:role/ipxe
+web_identity_token_file = /var/run/secrets/rustfs/token
+services = rustfs
+
+[services rustfs]
+sts =
+  endpoint_url = https://rustfs.yanello.net

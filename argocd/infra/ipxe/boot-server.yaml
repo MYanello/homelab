@@ -1,0 +1,67 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-boot-server
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: boot-server
+  template:
+    metadata:
+      labels:
+        app: boot-server
+    spec:
+      automountServiceAccountToken: false
+      containers:
+        - name: nginx
+          image: harbor.yanello.net/docker/library/nginx:1.31.9-alpine@sha256:fb4658584bd9a916ffb6f6e365f97c25cfdb2923801f551ea08356e695f14ff7
+          ports:
+            - name: http
+              containerPort: 80
+          readinessProbe:
+            tcpSocket:
+              port: http
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+              ephemeral-storage: 50Gi
+            limits:
+              memory: 512Mi
+              ephemeral-storage: 100Gi
+          volumeMounts:
+            - name: boot-artifacts
+              mountPath: /usr/share/nginx/html
+      initContainers:
+        - name: artifact-copy
+          image: harbor.yanello.net/docker/rclone/rclone:1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
+          command: ["/bin/sh", "-ec", "/opt/copy.sh"]
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+              ephemeral-storage: 50Gi
+            limits:
+              memory: 512Mi
+              ephemeral-storage: 100Gi
+          volumeMounts:
+            - name: ipxe-identity
+              mountPath: /var/run/secrets/rustfs
+            - name: boot-artifacts
+              mountPath: /usr/share/nginx/html
+            - name: copy-script
+              mountPath: /opt
+      volumes:
+        - name: boot-artifacts
+          emptyDir: {}
+        - name: ipxe-identity
+          projected:
+            sources:
+              - serviceAccountToken: null
+                audience: rustfs
+                path: token
+        - name: copy-script
+          configMap:
+            name: copy-script
