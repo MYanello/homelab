@@ -20,10 +20,8 @@ spec:
   templates:
     - name: build-and-rollout
       steps:
-        - name: build
-          template: build
-        - name: rollout
-          template: rollout-ipxe
+        - [{name: build, template: build}]
+        - [{name: rollout, template: rollout-ipxe}]
     - name: build
       podSpecPatch: |
         volumes:
@@ -62,10 +60,10 @@ spec:
           requests:
             cpu: "2"
             memory: 5Gi
-            ephemeral-storage: 12Gi
+            ephemeral-storage: 10Gi
           limits:
             memory: 6Gi
-            ephemeral-storage: 26Gi
+            ephemeral-storage: 50Gi
             devic.es/kvm: "1"
         volumeMounts:
           - name: config
