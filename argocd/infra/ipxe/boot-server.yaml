@@ -83,6 +83,7 @@ metadata:
   name: boot-server
 spec:
   type: LoadBalancer
+  loadBalancerIP: 10.10.8.9
   selector:
     app: boot-server
   ports:
