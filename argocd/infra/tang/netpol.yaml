@@ -8,8 +8,8 @@ spec:
     matchLabels:
       app: tang
   ingress:
-    - fromCIDR:
-        - 192.168.10.18/32
+    - fromEntities:
+        - world
       toPorts:
         - ports:
             - port: "7500"
