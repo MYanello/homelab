@@ -25,3 +25,28 @@ subjects:
   - kind: ServiceAccount
     name: packer-build
     namespace: argo-workflows
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata:
+  name: packer-ipxe-rollout
+  namespace: ipxe
+rules:
+  - apiGroups: [apps]
+    resources: [deployments]
+    resourceNames: [nginx-boot-server]
+    verbs: [get, patch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata:
+  name: packer-ipxe-rollout
+  namespace: ipxe
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: Role
+  name: packer-ipxe-rollout
+subjects:
+  - kind: ServiceAccount
+    name: packer-build
+    namespace: argo-workflows

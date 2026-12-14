@@ -4,7 +4,7 @@ kind: WorkflowTemplate
 metadata:
   name: packer-ubuntu
 spec:
-  entrypoint: build
+  entrypoint: build-and-rollout
   activeDeadlineSeconds: 6000
   serviceAccountName: packer-build
   artifactRepositoryRef:
@@ -17,31 +17,37 @@ spec:
     - name: config
       configMap:
         name: packer-ubuntu
-  podSpecPatch: |
-    volumes:
-      - name: rustfs-identity
-        projected:
-          sources:
-            - serviceAccountToken:
-                audience: rustfs
-                path: token
-    containers:
-      - name: wait
-        env:
-          - name: AWS_WEB_IDENTITY_TOKEN_FILE
-            value: /var/run/secrets/rustfs/token
-          - name: AWS_ROLE_ARN
-            value: arn:aws:iam::000000000000:role/packer-build
-          - name: AWS_ENDPOINT_URL_STS
-            value: https://rustfs.yanello.net
-          - name: AWS_EC2_METADATA_DISABLED
-            value: "true"
-        volumeMounts:
-          - name: rustfs-identity
-            mountPath: /var/run/secrets/rustfs
-            readOnly: true
   templates:
+    - name: build-and-rollout
+      steps:
+        - name: build
+          template: build
+        - name: rollout
+          template: rollout-ipxe
     - name: build
+      podSpecPatch: |
+        volumes:
+          - name: rustfs-identity
+            projected:
+              sources:
+                - serviceAccountToken:
+                    audience: rustfs
+                    path: token
+        containers:
+          - name: wait
+            env:
+              - name: AWS_WEB_IDENTITY_TOKEN_FILE
+                value: /var/run/secrets/rustfs/token
+              - name: AWS_ROLE_ARN
+                value: arn:aws:iam::000000000000:role/packer-build
+              - name: AWS_ENDPOINT_URL_STS
+                value: https://rustfs.yanello.net
+              - name: AWS_EC2_METADATA_DISABLED
+                value: "true"
+            volumeMounts:
+              - name: rustfs-identity
+                mountPath: /var/run/secrets/rustfs
+                readOnly: true
       nodeSelector:
         kubernetes.io/arch: amd64
         yanello.net/kvm: "true"
@@ -81,3 +87,18 @@ spec:
               none: {}
             s3:
               key: "packer/ubuntu-26.04-amd64/{{workflow.uid}}/SHA256SUMS"
+    - name: rollout-ipxe
+      resource:
+        action: patch
+        mergeStrategy: merge
+        manifest: |-
+          apiVersion: apps/v1
+          kind: Deployment
+          metadata:
+            name: nginx-boot-server
+            namespace: ipxe
+          spec:
+            template:
+              metadata:
+                annotations:
+                  ipxe.yanello.net/build: "{{workflow.uid}}"

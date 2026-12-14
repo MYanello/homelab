@@ -25,6 +25,12 @@ spec:
             - /spec/template/metadata/annotations/checksum~1secret-jobservice
             - /spec/template/metadata/annotations/checksum~1tls
         - group: "apps"
+          kind: "Deployment"
+          name: nginx-boot-server
+          namespace: ipxe
+          jsonPointers:
+            - /spec/template/metadata/annotations/ipxe.yanello.net~1build
+        - group: "apps"
           kind: "StatefulSet"
           jsonPointers:
             - /spec/template/metadata/annotations/checksum~1secret
