@@ -51,10 +51,10 @@ spec:
             periodSeconds: 20
           resources:
             requests:
-              cpu: 10m
-              memory: 32Mi
+              cpu: 5m
+              memory: 10Mi
             limits:
-              memory: 128Mi
+              memory: 50Mi
           securityContext:
             allowPrivilegeEscalation: false
             readOnlyRootFilesystem: true
