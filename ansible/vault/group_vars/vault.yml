@@ -9,4 +9,9 @@ vault_victorialogs_insert_url: https://logs.yanello.net/insert/jsonline
 vault_home: /home/vault
 vault_user: vault
 vault_group: vault
-acme_email: "marcus@yanello.net"
+
+acme_email: marcus@yanello.net
+
+ocikms_crypto_endpoint: https://ejufzmakaabo2-crypto.kms.us-ashburn-1.oraclecloud.com
+ocikms_management_endpoint: https://ejufzmakaabo2-management.kms.us-ashburn-1.oraclecloud.com
+ocikms_seal_key_id: ocid1.key.oc1.iad.ejufzmakaabo2.abuwcljsz6nvyerop5ielbqtd6p4tal32ro6tpwgefox7so5kxri5j5i4ebq

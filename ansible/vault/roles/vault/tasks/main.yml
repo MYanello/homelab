@@ -8,6 +8,7 @@
 - name: Disable active swap
   ansible.builtin.command: swapoff -a
   when: vault_swap.stdout | length > 0
+  changed_when: true
 
 - name: Drop swap from fstab
   ansible.builtin.lineinfile:
@@ -37,7 +38,7 @@
     mode: "0644"
 
 - name: HashiCorp apt repository
-  deb822_repository:
+  ansible.builtin.deb822_repository:
     name: hashicorp
     types: deb
     uris: https://apt.releases.hashicorp.com
@@ -75,7 +76,7 @@
 
 - name: OCI API config
   ansible.builtin.copy:
-    content: "{{ vault_oci_config }}"
+    src: oci_config.ini
     dest: "{{ vault_home }}/.oci/config"
     owner: "{{ vault_user }}"
     group: "{{ vault_group }}"
@@ -143,7 +144,7 @@
     owner: "{{ vault_user }}"
     group: "{{ vault_group }}"
     mode: "0640"
-  notify: restart vault
+  notify: Restart vault
 
 - name: Vault systemd unit
   ansible.builtin.template:
@@ -151,8 +152,8 @@
     dest: /etc/systemd/system/vault.service
     mode: "0644"
   notify:
-    - daemon reload
-    - restart vault
+    - Daemon reload
+    - Restart vault
 
 - name: Enable and start vault
   ansible.builtin.systemd:

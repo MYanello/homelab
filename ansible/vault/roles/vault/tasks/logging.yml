@@ -68,7 +68,7 @@
     owner: root
     group: root
     mode: "0644"
-  notify: restart vector
+  notify: Restart vector
 
 - name: Enable and start Vector
   ansible.builtin.systemd:
