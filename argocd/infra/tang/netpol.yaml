@@ -10,6 +10,8 @@ spec:
   ingress:
     - fromEntities:
         - world
+        - host
+        - remote-node
       toPorts:
         - ports:
             - port: "7500"
