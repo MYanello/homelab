@@ -58,7 +58,7 @@ spec:
       allowedRoutes:
         namespaces:
           from: All
-    - name: https
+    - name: k8s-https
       protocol: HTTPS
       hostname: "*.k8s.lan"
       port: 443
