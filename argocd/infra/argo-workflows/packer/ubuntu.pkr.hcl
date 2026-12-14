@@ -26,7 +26,6 @@ source "qemu" "ubuntu" {
   cpus              = 2
   memory            = 4096
 
-  # Nothing to draw inside a container.
   headless          = true
 
   # q35 is the modern emulated chipset and what the UEFI firmware below
@@ -34,11 +33,10 @@ source "qemu" "ubuntu" {
   machine_type      = "q35"
 
   # firmware = "efi" boots the VM with OVMF (UEFI) instead of the legacy BIOS.
-  # This matters more than it looks: the installer installs the bootloader
-  # matching the firmware it was booted with. Booted as legacy, it writes a
-  # BIOS bootloader and an MBR disk, which a UEFI machine cannot start. Booted
-  # as UEFI, it writes a GPT disk with an EFI System Partition and Ubuntu's
-  # signed shim, which boots on every modern server.
+  # The installer installs the bootloader matching the firmware it was booted with.
+  # Booted as legacy, it writes a BIOS bootloader and an MBR disk,
+  # which a UEFI machine cannot start. Booted as UEFI, it writes a GPT disk with
+  # an EFI System Partition and Ubuntu's signed shim, which boots on every modern server.
   firmware          = "efi"
 
   # OVMF is two files. The code file is the firmware itself and is mapped
@@ -52,7 +50,6 @@ source "qemu" "ubuntu" {
   efi_firmware_code = "/usr/share/OVMF/OVMF_CODE_4M.fd"
   efi_firmware_vars = "/usr/share/OVMF/OVMF_VARS_4M.fd"
 
-  # Virtual capacity of the disk the installer sees.
   disk_size         = "32G"
 
   # virtio is the paravirtualised block device. It is faster than emulating a
@@ -66,8 +63,6 @@ source "qemu" "ubuntu" {
   format            = "qcow2"
   vm_name           = "ubuntu-26.04-amd64.qcow2"
 
-  # Where Packer writes the result inside the build container. The workflow
-  # mounts /work as a scratch volume and uploads from there.
   output_directory  = "/work/image"
 
   # Packer normally logs into the VM over SSH to run provisioner steps. This
@@ -85,12 +80,10 @@ source "qemu" "ubuntu" {
   # install becomes unattended.
   cd_label          = "cidata"
   cd_content        = {
-    # The instance id only has to be stable for this machine.
     "meta-data" = "instance-id: ubuntu-installer\n"
     "user-data" = file("${path.root}/user-data")
   }
 
-  # GRUB from the ISO needs a moment before it accepts keystrokes.
   boot_wait    = "15s"
 
   # Keystrokes typed into the VM console, in order.

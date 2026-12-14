@@ -1,6 +1,6 @@
 #!/usr/bin/env sh
 
-rclone -v --stats 10s --config /etc/rclone/rclone.conf lsf \
+rclone --config /etc/rclone/rclone.conf lsf \
       rustfs:vm-images/packer/ubuntu-26.04-amd64 \
       --recursive --files-only --include "*.qcow2" \
       --format tp > /tmp/builds
@@ -12,10 +12,10 @@ prefix="${image%/*}"
 
 echo "Copying ${image}"
 
-rclone -v --stats 10s --config /etc/rclone/rclone.conf copyto \
+rclone --config /etc/rclone/rclone.conf copyto \
     "rustfs:vm-images/packer/ubuntu-26.04-amd64/$image" \
     /usr/share/nginx/html/ubuntu-26.04-amd64.qcow2
 
-rclone -v --stats 10s --config /etc/rclone/rclone.conf copyto \
+rclone --config /etc/rclone/rclone.conf copyto \
     "rustfs:vm-images/packer/ubuntu-26.04-amd64/$prefix/SHA256SUMS" \
     /usr/share/nginx/html/SHA256SUMS
