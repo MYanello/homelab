@@ -16,6 +16,23 @@
     regexp: '^\s*[^#]\S*\s+\S*\s+swap\s'
     state: absent
 
+- name: HashiCorp apt key
+  ansible.builtin.get_url:
+    url: https://apt.releases.hashicorp.com/gpg
+    dest: /usr/share/keyrings/hashicorp-archive-keyring.asc
+    mode: "0644"
+
+- name: HashiCorp apt repository
+  ansible.builtin.copy:
+    dest: /etc/apt/sources.list.d/hashicorp.sources
+    mode: "0644"
+    content: |
+      Types: deb
+      URIs: https://apt.releases.hashicorp.com
+      Suites: {{ ansible_facts['distribution_release'] }}
+      Components: main
+      Signed-By: /usr/share/keyrings/hashicorp-archive-keyring.asc
+
 - name: Install base packages
   ansible.builtin.apt:
     name:
@@ -30,23 +47,6 @@
       - jq
     state: present
     update_cache: true
-
-- name: HashiCorp apt keyring
-  ansible.builtin.get_url:
-    url: https://apt.releases.hashicorp.com/gpg
-    dest: /usr/share/keyrings/hashicorp-archive-keyring.gpg
-    mode: "0644"
-
-- name: HashiCorp apt repository
-  ansible.builtin.deb822_repository:
-    name: hashicorp
-    types: deb
-    uris: https://apt.releases.hashicorp.com
-    suites: "{{ ansible_facts['distribution_release'] }}"
-    components:
-      - main
-    signed_by: /usr/share/keyrings/hashicorp-archive-keyring.gpg
-    state: present
 
 - name: Install vault
   ansible.builtin.apt:

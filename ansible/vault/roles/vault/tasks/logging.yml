@@ -58,8 +58,8 @@
     group: root
     mode: "0644"
   notify:
-    - daemon reload
-    - restart vector
+    - Daemon reload
+    - Restart vector
 
 - name: Vector configuration
   ansible.builtin.template:
