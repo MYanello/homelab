@@ -11,15 +11,14 @@ image="${latest#*;}"
 prefix="${image%/*}"
 
 echo "Copying ${image}"
-
 rclone --config /etc/rclone/rclone.conf copyto \
     "rustfs:vm-images/packer/ubuntu-26.04-amd64/$image" \
     /usr/share/nginx/html/ubuntu-26.04-amd64.qcow2
-
 rclone --config /etc/rclone/rclone.conf copyto \
     "rustfs:vm-images/packer/ubuntu-26.04-amd64/$prefix/SHA256SUMS" \
     /usr/share/nginx/html/SHA256SUMS
 
+echo "Copying .diagnostic"
 mkdir -p /usr/share/nginx/html/.diagnostic
 rclone --config /etc/rclone/rclone.conf copyto \
     rustfs:vm-images/ipxe/rocky-10.1/vmlinuz \

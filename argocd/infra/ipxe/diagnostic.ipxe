@@ -1,4 +1,4 @@
 #!ipxe
-kernel http://10.10.8.9/rocky-10.1-vmlinuz console=tty0 console=ttyS0,115200n8
+kernel http://10.10.8.9/rocky-10.1-vmlinuz console=tty0 console=ttyS1,115200n8
 initrd http://10.10.8.9/rocky-10.1-diagnostic.img
 boot
