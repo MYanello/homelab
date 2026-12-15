@@ -4,6 +4,13 @@ The k8s cluster is a picocluster 3 node cluster with raspberry pi 4 4gbs, 3 n150
 Bootstrapping is done by running the ansible playbook to set up k3s, then the terraform to configure argocd and other core components.
 
 ## Worklog
+### 12.15.26
+- Server boots without a passphrase, clevis on both LUKS volumes bound to tang running as a k3s DaemonSet (`argocd/infra/tang`, keys in Vault `k8s-kv/tang`)
+  - Root unlocks in the initrd, which needs `ip=192.168.10.18::192.168.10.1:255.255.255.0::enp6s0:off` in `GRUB_CMDLINE_LINUX`. The initrd names the NIC `enp6s0` and userspace names it `eth0`; `ip=...::eth0:off` gives `ipconfig: no devices to configure` and falls back to the prompt
+  - `/mnt/ssd` unlocks later in userspace through `clevis-luks-askpass`, which retries every 4 seconds for about 30 seconds until the link is up
+  - Keyslot 0 passphrase kept on both devices; PiKVM is only needed when tang or the cluster is down
+  - The bind pins the advertisement signing key (`thp`), so a new keypair means rebinding both devices
+
 ### 11.03.26
 - Cluster-wide database outage. Unattended-upgrades shipped kernel 7.0.0-42-generic overnight, the worker nodes rebooted into it, and every freshly started container got a stacked AppArmor label (`cri-containerd.apparmor.d//&unconfined`). containerd's default profile only allows `signal`/`ptrace` between processes sharing the plain profile name, so nothing inside a container could signal anything else
   - Root cause confirmed upstream: [containerd#14485](https://github.com/containerd/containerd/issues/14485), fix PRs [#14487](https://github.com/containerd/containerd/pull/14487) and [#12887](https://github.com/containerd/containerd/pull/12887) not in any release yet, [k3s#13625](https://github.com/k3s-io/k3s/issues/13625) waiting on the containerd bump
