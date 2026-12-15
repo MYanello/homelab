@@ -23,6 +23,8 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: open-webui
             k8s:app.kubernetes.io/component: open-webui
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: artex
       toPorts:
         - ports:
             - port: "4000"

@@ -19,6 +19,9 @@ existingSecret: artex-secrets
 panel:
   env:
     ARTEX_TRUSTED_PROXIES: 10.42.0.0/16,192.168.10.0/24
+    ARTEX_LLM_PROVIDER: openai
+    ARTEX_LLM_BASE_URL: http://litellm.litellm.svc.cluster.local:4000/v1
+    ARTEX_LLM_MODEL: inference/latest
     ARTEX_LLM_PRIVATE_ENDPOINTS: litellm.litellm.svc.cluster.local:4000
   service:
     type: ClusterIP
