@@ -113,6 +113,6 @@ spec:
               memory: 64Mi
             limits:
               memory: 96Mi
-          image: harbor.yanello.net/docker/chromedp/headless-shell:160.0.8195.7@sha256:b8b6da78ff03d2695a280b8762369b11a11135e81890e134402a2ef141a2a195
+          image: harbor.yanello.net/docker/chromedp/headless-shell:161.0.8198.0@sha256:c05ba86853e50291ee20863f9837e1e5cd1ae4cee4da977f8531d72c9f3a2c64
           ports:
             - containerPort: 9222
