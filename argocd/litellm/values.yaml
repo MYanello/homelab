@@ -37,7 +37,7 @@ proxy_config:
   model_list:
     - model_name: inference/latest
       litellm_params:
-        model: openrouter/deepseek/deepseek-v4.1-flash-1017
+        model: openrouter/deepseek/deepseek-v4.1-flash-1214
         api_key: os.environ/OPENROUTER_API_KEY
         allowed_openai_params:
           - reasoning_effort
