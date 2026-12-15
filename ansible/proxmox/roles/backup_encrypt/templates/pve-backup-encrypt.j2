@@ -1,0 +1,73 @@
+#!/bin/bash
+set -euo pipefail
+
+key={{ backup_encrypt_key_path }}
+spool={{ backup_encrypt_spool }}
+dest={{ backup_encrypt_dest }}
+stamp=$(date +%F)
+skip=" {{ [backup_encrypt_skip_ids] | flatten | map('string') | join(' ') }} "
+spoolpart=
+
+cleanup() {
+    if [ -n "${spoolpart}" ]; then
+        rm -f "${spoolpart}"
+    fi
+}
+trap cleanup EXIT
+
+mkdir -p "$spool"
+
+verify() {
+    dd if="$1" iflag=direct bs=4M status=none 2>/dev/null |
+        gpg --batch --quiet --no-symkey-cache --passphrase-file "$key" -d |
+        zstd -t
+}
+
+for id in $(qm list | awk 'NR > 1 {print $1}'); do
+    case "$skip" in
+        *" $id "*) continue ;;
+    esac
+
+    avail=$(df -Pk "$spool" | awk 'NR == 2 {print $4}')
+    if [ "$avail" -lt $(( {{ backup_encrypt_min_free_gb }} * 1048576 )) ]; then
+        echo "spool has less than {{ backup_encrypt_min_free_gb }} GiB free, stopping" >&2
+        exit 1
+    fi
+
+    if qm status "$id" | grep -q stopped; then
+        mode=stop
+    else
+        mode=snapshot
+    fi
+    name="vzdump-qemu-$id-$stamp.vma.zst.gpg"
+    spoolfile="$spool/$name"
+    remotefile="$dest/$name"
+    spoolpart="$spoolfile.part"
+
+    vzdump "$id" --stdout --mode "$mode" --compress zstd --quiet 1 |
+        gpg --batch --yes --no-symkey-cache --passphrase-file "$key" \
+            --symmetric --cipher-algo AES256 --s2k-digest-algo SHA512 \
+            --s2k-count 65011712 -o "$spoolpart"
+    verify "$spoolpart"
+    mv -f "$spoolpart" "$spoolfile"
+    spoolpart=
+
+    for attempt in 1 2; do
+        cp -f "$spoolfile" "$remotefile.part"
+        sync -f "$remotefile.part" 2>/dev/null || sync
+        if verify "$remotefile.part"; then
+            mv -f "$remotefile.part" "$remotefile"
+            rm -f "$spoolfile"
+            break
+        fi
+        rm -f "$remotefile.part"
+        if [ "$attempt" = 2 ]; then
+            echo "share copy of $name failed verification twice; keeping $spoolfile" >&2
+            exit 1
+        fi
+    done
+done
+
+find "$dest" -maxdepth 1 -name 'vzdump-qemu-*.vma.zst.gpg' \
+    -mtime +{{ backup_encrypt_retention_days }} -delete
+find "$spool" -maxdepth 1 -name 'vzdump-qemu-*.part' -mtime +1 -delete

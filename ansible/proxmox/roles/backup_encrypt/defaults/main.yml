@@ -1,0 +1,8 @@
+---
+backup_encrypt_key_path: /root/.backup-key
+backup_encrypt_dest: /mnt/pve/windows-backblaze/dump
+backup_encrypt_spool: /mnt/pve/truenas/dump-enc
+backup_encrypt_skip_ids:
+  - 101
+backup_encrypt_min_free_gb: 20
+backup_encrypt_retention_days: 35

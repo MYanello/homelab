@@ -1,0 +1,41 @@
+---
+- name: Write backup passphrase
+  ansible.builtin.copy:
+    content: "{{ backup_encrypt_passphrase }}\n"
+    dest: "{{ backup_encrypt_key_path }}"
+    owner: root
+    group: root
+    mode: "0400"
+  no_log: true
+
+- name: Install backup script
+  ansible.builtin.template:
+    src: pve-backup-encrypt.j2
+    dest: /usr/local/bin/pve-backup-encrypt
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Install backup service
+  ansible.builtin.template:
+    src: pve-backup-encrypt.service.j2
+    dest: /etc/systemd/system/pve-backup-encrypt.service
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Install backup timer
+  ansible.builtin.template:
+    src: pve-backup-encrypt.timer.j2
+    dest: /etc/systemd/system/pve-backup-encrypt.timer
+    owner: root
+    group: root
+    mode: "0644"
+
+- name: Enable backup timer
+  ansible.builtin.systemd_service:
+    name: pve-backup-encrypt.timer
+    enabled: true
+    state: started
+    daemon_reload: true
+  when: not ansible_check_mode

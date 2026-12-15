@@ -1,0 +1,20 @@
+---
+- name: Configure encrypted Proxmox VM backups
+  hosts: proxmox
+  become: true
+  gather_facts: true
+  roles:
+    - backup_encrypt
+  pre_tasks:
+    - name: Read backup passphrase from Vault
+      ansible.builtin.set_fact:
+        backup_encrypt_passphrase: >-
+          {{
+            lookup(
+              'community.hashi_vault.vault_kv2_get',
+              'proxmox-backup',
+              engine_mount_point='ansible',
+              url='https://vault.yanello.net'
+            ).secret.passphrase
+          }}
+      no_log: true

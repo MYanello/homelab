@@ -1,0 +1,9 @@
+[Unit]
+Description=Encrypted Proxmox VM backups
+
+[Service]
+Type=oneshot
+Nice=10
+IOSchedulingClass=best-effort
+IOSchedulingPriority=7
+ExecStart=/usr/local/bin/pve-backup-encrypt
