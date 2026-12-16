@@ -14,7 +14,7 @@
               'community.hashi_vault.vault_kv2_get',
               'proxmox-backup',
               engine_mount_point='ansible',
-              url='https://vault.yanello.net'
+              url=vault_addr
             ).secret.passphrase
           }}
       no_log: true

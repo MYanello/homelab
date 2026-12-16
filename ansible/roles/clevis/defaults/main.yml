@@ -1,0 +1,10 @@
+---
+clevis_tang_url: http://10.10.8.11:7500
+clevis_packages:
+  - clevis-luks
+  - clevis-initramfs
+  - cryptsetup-initramfs
+clevis_vault_mount: ansible
+clevis_vault_path: "{{ inventory_hostname }}/luks"
+clevis_vault_field: passphrase
+clevis_vault_url: "{{ vault_addr }}"

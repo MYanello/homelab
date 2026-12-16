@@ -16,7 +16,7 @@
               'community.hashi_vault.vault_kv2_get',
               'oracle-free',
               engine_mount_point='ansible',
-              url='https://vault.yanello.net'
+              url=vault_addr
             ).secret
           }}
       no_log: true

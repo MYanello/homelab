@@ -1,0 +1,38 @@
+---
+- name: Configure clevis tang binding
+  when: clevis_luks_device is defined
+  block:
+    - name: Read LUKS passphrase from Vault
+      ansible.builtin.set_fact:
+        clevis_luks_passphrase: >-
+          {{
+            lookup(
+              'community.hashi_vault.vault_kv2_get',
+              clevis_vault_path,
+              engine_mount_point=clevis_vault_mount,
+              url=clevis_vault_url
+            ).secret[clevis_vault_field]
+          }}
+      no_log: true
+
+    - name: Install clevis packages
+      ansible.builtin.apt:
+        name: "{{ clevis_packages }}"
+        state: present
+      notify: Update initramfs
+
+    - name: Check existing clevis bindings
+      ansible.builtin.command:
+        cmd: clevis luks list -d {{ clevis_luks_device }}
+      register: clevis_bindings
+      changed_when: false
+      check_mode: false
+
+    - name: Bind LUKS device to tang
+      ansible.builtin.command:
+        cmd: clevis luks bind -y -k - -d {{ clevis_luks_device }} tang '{"url":"{{ clevis_tang_url }}"}'
+        stdin: "{{ clevis_luks_passphrase }}"
+      when: "'tang' not in clevis_bindings.stdout"
+      changed_when: true
+      no_log: true
+      notify: Update initramfs

@@ -5,6 +5,7 @@
   vars:
     k3s_cluster_init: true
   roles:
+    - k3s_common
     - k3s_control_plane
   post_tasks:
     - name: Read the cluster join token
@@ -37,6 +38,7 @@
   vars:
     k3s_cluster_init: false
   roles:
+    - k3s_common
     - k3s_control_plane
 
 - name: Wait for all control plane nodes to register
@@ -57,6 +59,7 @@
   hosts: k3s_agents
   become: true
   roles:
+    - k3s_common
     - k3s_agent
 
 - name: Reduce SD card writes on the Raspberry Pi agents
