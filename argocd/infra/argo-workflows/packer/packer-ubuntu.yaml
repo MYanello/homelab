@@ -13,7 +13,7 @@ spec:
   volumes:
     - name: work
       emptyDir:
-        sizeLimit: 24Gi
+        sizeLimit: 48Gi
     - name: config
       configMap:
         name: packer-ubuntu
@@ -59,11 +59,11 @@ spec:
         resources:
           requests:
             cpu: "2"
-            memory: 5Gi
+            memory: 14Gi
             ephemeral-storage: 10Gi
           limits:
-            memory: 6Gi
-            ephemeral-storage: 50Gi
+            memory: 16Gi
+            ephemeral-storage: 60Gi
             devic.es/kvm: "1"
         volumeMounts:
           - name: config
@@ -79,6 +79,18 @@ spec:
               none: {}
             s3:
               key: "packer/ubuntu-26.04-amd64/{{workflow.uid}}/ubuntu-26.04-amd64.qcow2"
+          - name: kernel
+            path: /work/publish/ubuntu-vmlinuz
+            archive:
+              none: {}
+            s3:
+              key: "packer/ubuntu-26.04-amd64/{{workflow.uid}}/ubuntu-vmlinuz"
+          - name: imaging-initrd
+            path: /work/publish/ubuntu-imaging-initrd
+            archive:
+              none: {}
+            s3:
+              key: "packer/ubuntu-26.04-amd64/{{workflow.uid}}/ubuntu-imaging-initrd"
           - name: checksum
             path: /work/publish/SHA256SUMS
             archive:

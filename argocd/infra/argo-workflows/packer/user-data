@@ -17,6 +17,9 @@ autoinstall:
     disable_root: true
     ssh_pwauth: false
   late-commands:
+    - test -d /target/lib/modules/$(uname -r)
+    - curtin in-target -- touch /etc/bmaas-image
     - curtin in-target -- systemctl enable serial-getty@ttyS0.service
+    - curtin in-target -- systemctl enable serial-getty@ttyS1.service
     - curtin in-target -- cloud-init clean --logs --machine-id --seed
   shutdown: poweroff

@@ -1,0 +1,88 @@
+#!/bin/sh
+
+export PATH=/bmaas/bin:/usr/sbin:/usr/bin:/sbin:/bin
+mount -t proc proc /proc
+mount -t sysfs sysfs /sys
+mount -t devtmpfs devtmpfs /dev
+exec </dev/console >/dev/console 2>&1
+
+fail() {
+  echo "ERROR: $*"
+  exec /bmaas/bin/busybox sh -i
+}
+
+image_url=
+target=
+for param in $(cat /proc/cmdline); do
+  case "$param" in
+    root=http://*) image_url=${param#root=} ;;
+    coreweave_target_disk=*) target=${param#coreweave_target_disk=} ;;
+  esac
+done
+[ -n "$image_url" ] || fail 'image URL missing'
+[ "$target" = /dev/nvme0n1 ] || fail 'target must be /dev/nvme0n1'
+
+for module in nvme-core nvme ahci sd_mod e1000 e1000e virtio_net mlx5_core; do
+  modprobe "$module" 2>/dev/null || true
+done
+sleep 5
+[ -b "$target" ] || fail 'target disk not found'
+
+mkdir -p /mnt/root
+for disk in /sys/block/nvme*n1; do
+  [ -d "$disk" ] || continue
+  partition="/dev/${disk##*/}p2"
+  [ -b "$partition" ] || continue
+  if mount -o ro "$partition" /mnt/root; then
+    if [ -f /mnt/root/etc/bmaas-image ]; then
+      umount /mnt/root || fail 'cannot unmount root'
+      mount "$partition" /mnt/root || fail 'cannot mount root'
+      mount --move /proc /mnt/root/proc || fail 'cannot move proc'
+      mount --move /sys /mnt/root/sys || fail 'cannot move sys'
+      mount --move /dev /mnt/root/dev || fail 'cannot move dev'
+      echo "BMAAS: switch_root $partition"
+      exec /bmaas/bin/busybox switch_root /mnt/root /sbin/init
+    fi
+    umount /mnt/root || fail 'cannot unmount candidate'
+  fi
+done
+
+for disk in /sys/block/nvme*n1 /sys/block/sd*; do
+  [ -d "$disk" ] || continue
+  for entry in "$disk"/*; do
+    [ -f "$entry/partition" ] || continue
+    fail 'existing partitions detected; refusing to image'
+  done
+done
+
+network_ready=
+for path in /sys/class/net/*; do
+  [ -d "$path" ] || continue
+  iface=${path##*/}
+  [ "$iface" != lo ] || continue
+  ip link set "$iface" up || continue
+  if udhcpc -i "$iface" -n -q -t 10 -T 3 -s /bmaas/udhcpc.script; then
+    network_ready=1
+    break
+  fi
+done
+[ -n "$network_ready" ] || fail 'DHCP failed'
+
+mkdir -p /tmp/image
+mount -t tmpfs -o size=10G tmpfs /tmp/image || fail 'cannot mount tmpfs'
+echo 'BMAAS: downloading image'
+wget -O /tmp/image/rootfs.qcow2 "$image_url" || fail 'image download failed'
+image_dir=${image_url%/*}
+wget -O /tmp/image/SHA256SUMS "$image_dir/SHA256SUMS" || fail 'checksum download failed'
+(
+  cd /tmp/image
+  expected=$(awk '$2 == "ubuntu-26.04-amd64.qcow2" {print $1}' SHA256SUMS)
+  [ -n "$expected" ] && printf '%s  %s\n' "$expected" rootfs.qcow2 | sha256sum -c -
+) || fail 'checksum mismatch'
+/bmaas/lib64/ld-linux-x86-64.so.2 --library-path /bmaas/lib /bmaas/bin/qemu-img check -f qcow2 /tmp/image/rootfs.qcow2 || fail 'invalid qcow2'
+echo "BMAAS: imaging $target"
+/bmaas/lib64/ld-linux-x86-64.so.2 --library-path /bmaas/lib /bmaas/bin/qemu-img convert -f qcow2 -O raw -S 0 /tmp/image/rootfs.qcow2 "$target" || fail 'image conversion failed'
+sync
+echo 'BMAAS: image written; rebooting'
+reboot -f
+fail 'reboot failed'

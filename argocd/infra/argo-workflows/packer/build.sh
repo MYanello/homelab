@@ -28,6 +28,10 @@ unzip -q packer.zip packer
 ./packer validate /config
 ./packer build -color=false /config
 
+apt-get update -qq
+apt-get install -y -qq --no-install-recommends cpio busybox-static
+sh /config/build-imaging-initrd.sh
+
 name=ubuntu-26.04-amd64.qcow2
 
 # Reads the qcow2 metadata and every cluster checksum, and exits non-zero if
@@ -72,7 +76,15 @@ for attempt in $(seq 1 180); do
     mkdir /work/publish
     mv "image/$name" /work/publish/
     cd /work/publish
-    sha256sum "$name" > SHA256SUMS
+    kill "$guest" 2>/dev/null || true
+    wait "$guest" 2>/dev/null || true
+    trap - EXIT
+    sha256sum "$name" ubuntu-vmlinuz ubuntu-imaging-initrd > SHA256SUMS
+    if ! sh /config/test-imaging.sh; then
+      [ ! -f /work/imaging-test.log ] || tail -100 /work/imaging-test.log
+      [ ! -f /work/http.log ] || tail -30 /work/http.log
+      exit 1
+    fi
     exit 0
   fi
   kill -0 "$guest" || exit 1

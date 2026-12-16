@@ -12,6 +12,10 @@ configMapGenerator:
   - name: packer-ubuntu
     files:
       - build.sh
+      - build-imaging-initrd.sh
+      - imaging-init
+      - test-imaging.sh
+      - udhcpc.script
       - ubuntu.pkr.hcl
       - user-data
 
