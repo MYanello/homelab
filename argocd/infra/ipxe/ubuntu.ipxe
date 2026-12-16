@@ -1,5 +1,5 @@
 #!ipxe
 set base http://10.10.8.9
-kernel ${base}/ubuntu-vmlinuz root=${base}/ubuntu-26.04-amd64.qcow2 ip=dhcp console=tty0 console=ttyS1,115200n8 coreweave_target_disk=/dev/nvme0n1
+kernel ${base}/ubuntu-vmlinuz root=${base}/ubuntu-26.04-amd64.qcow2 ip=dhcp ds=nocloud;s=${base}/cloud-init/__dmi.system-serial-number__/ console=tty0 console=ttyS1,115200n8 coreweave_target_disk=/dev/nvme0n1
 initrd ${base}/ubuntu-imaging-initrd
 boot

@@ -43,6 +43,13 @@ spec:
               mountPath: /usr/share/nginx/html/ubuntu.ipxe
               subPath: ubuntu.ipxe
               readOnly: true
+            - name: cloud-init
+              mountPath: /etc/nginx/cloud-init
+              readOnly: true
+            - name: cloud-init
+              mountPath: /etc/nginx/conf.d/default.conf
+              subPath: default.conf
+              readOnly: true
       initContainers:
         - name: artifact-copy
           image: harbor.yanello.net/docker/rclone/rclone:1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
@@ -82,6 +89,9 @@ spec:
         - name: boot-scripts
           configMap:
             name: boot-scripts
+        - name: cloud-init
+          configMap:
+            name: cloud-init
 ---
 apiVersion: v1
 kind: ServiceAccount

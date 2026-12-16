@@ -16,3 +16,7 @@ configMapGenerator:
   - name: boot-scripts
     files:
       - ubuntu.ipxe
+  - name: cloud-init
+    files:
+      - user-data=cloud-init-user-data
+      - default.conf
