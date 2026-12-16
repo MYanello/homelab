@@ -12,6 +12,14 @@ affinity:
               operator: Exists
 domain: "https://bitwarden.yanello.net"
 signupsAllowed: false
+podSecurityContext:
+  seccompProfile:
+    type: RuntimeDefault
+securityContext:
+  allowPrivilegeEscalation: false
+  capabilities:
+    drop:
+      - ALL
 replicas: 1
 storage:
   data:
