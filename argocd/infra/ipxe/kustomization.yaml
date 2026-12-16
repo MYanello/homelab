@@ -13,8 +13,6 @@ configMapGenerator:
   - name: copy-script
     files:
       - copy.sh
-  - name: diagnostic
+  - name: boot-scripts
     files:
-      - diagnostic-build.sh
-      - diagnostic-init
-      - diagnostic.ipxe
+      - ubuntu.ipxe

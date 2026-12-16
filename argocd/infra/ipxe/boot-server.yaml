@@ -39,6 +39,10 @@ spec:
           volumeMounts:
             - name: boot-artifacts
               mountPath: /usr/share/nginx/html
+            - name: boot-scripts
+              mountPath: /usr/share/nginx/html/ubuntu.ipxe
+              subPath: ubuntu.ipxe
+              readOnly: true
       initContainers:
         - name: artifact-copy
           image: harbor.yanello.net/docker/rclone/rclone:1.76.1@sha256:62dae32d3bf7a5d665b6bdb184ae8a154f94a4ef3481de0172d9f25768166134
@@ -94,6 +98,9 @@ spec:
         - name: diagnostic
           configMap:
             name: diagnostic
+        - name: boot-scripts
+          configMap:
+            name: boot-scripts
 ---
 apiVersion: v1
 kind: ServiceAccount

@@ -1,10 +1,10 @@
 #!/usr/bin/env sh
 
+# Find the latest verified build to use
 rclone --config /etc/rclone/rclone.conf lsf \
       rustfs:vm-images/packer/ubuntu-26.04-amd64 \
       --recursive --files-only --include "VERIFIED" \
       --format tp > /tmp/builds
-
 latest="$(sort -r /tmp/builds | head -n 1)"
 if [ -n "$latest" ]; then
   marker="${latest#*;}"
@@ -14,21 +14,9 @@ else
 fi
 
 echo "Copying ${prefix}"
-rclone --config /etc/rclone/rclone.conf copyto \
-    "rustfs:vm-images/packer/ubuntu-26.04-amd64/$prefix/ubuntu-26.04-amd64.qcow2" \
-    /usr/share/nginx/html/ubuntu-26.04-amd64.qcow2
-rclone --config /etc/rclone/rclone.conf copyto \
-    "rustfs:vm-images/packer/ubuntu-26.04-amd64/$prefix/SHA256SUMS" \
-    /usr/share/nginx/html/SHA256SUMS
-
-if grep -q '  ubuntu-vmlinuz$' /usr/share/nginx/html/SHA256SUMS; then
-  rclone --config /etc/rclone/rclone.conf copyto \
-      "rustfs:vm-images/packer/ubuntu-26.04-amd64/$prefix/ubuntu-vmlinuz" \
-      /usr/share/nginx/html/ubuntu-vmlinuz
-  rclone --config /etc/rclone/rclone.conf copyto \
-      "rustfs:vm-images/packer/ubuntu-26.04-amd64/$prefix/ubuntu-imaging-initrd" \
-      /usr/share/nginx/html/ubuntu-imaging-initrd
-fi
+rclone --config /etc/rclone/rclone.conf copy \
+    "rustfs:vm-images/packer/ubuntu-26.04-amd64/$prefix" \
+    /usr/share/nginx/html
 
 (cd /usr/share/nginx/html && sha256sum -c SHA256SUMS)
 
