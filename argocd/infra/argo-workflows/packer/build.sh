@@ -73,7 +73,7 @@ for attempt in $(seq 1 180); do
   if grep -aq 'login:' /work/serial.log; then
     # Publish into the directory the workflow's artifact output points at, and
     # write the checksum the downloader will verify against.
-    mkdir /work/publish
+    mkdir -p /work/publish
     mv "image/$name" /work/publish/
     cd /work/publish
     kill "$guest" 2>/dev/null || true
