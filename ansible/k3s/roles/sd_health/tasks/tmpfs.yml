@@ -9,3 +9,5 @@
   loop:
     - /tmp
     - /var/tmp
+  environment:
+    TMPDIR: "{{ ansible_remote_tmp }}"

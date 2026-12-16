@@ -1,0 +1,20 @@
+---
+# Workaround for containerd#14485. Ubuntu 26.04 stacks the container profile
+# (cri-containerd.apparmor.d//&unconfined). Upstream fix is in
+# containerd 2.3.8 (k3s#15113 bumps the bundled containerd). Once k3s runs
+# containerd 2.3.8 or newer, remove this task, delete
+# /etc/apparmor.d/cri-containerd.apparmor.d on every node, and restart k3s.
+- name: Install the patched containerd AppArmor profile
+  ansible.builtin.copy:
+    src: cri-containerd.apparmor.d
+    dest: /etc/apparmor.d/cri-containerd.apparmor.d
+    owner: root
+    group: root
+    mode: "0644"
+  register: containerd_apparmor_profile
+
+- name: Load the patched containerd AppArmor profile
+  ansible.builtin.command:
+    cmd: apparmor_parser -Kr /etc/apparmor.d/cri-containerd.apparmor.d
+  when: containerd_apparmor_profile.changed
+  changed_when: true

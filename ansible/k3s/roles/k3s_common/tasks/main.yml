@@ -19,6 +19,9 @@
     group: root
     mode: "0755"
 
+- name: Configure the containerd AppArmor profile
+  ansible.builtin.import_tasks: apparmor.yml
+
 - name: Write the kubelet config
   ansible.builtin.template:
     src: kubelet.config.j2
