@@ -1,9 +1,10 @@
 #!/bin/sh
 
 export PATH=/bmaas/bin:/usr/sbin:/usr/bin:/sbin:/bin
-mount -t proc proc /proc
-mount -t sysfs sysfs /sys
-mount -t devtmpfs devtmpfs /dev
+mkdir -p /proc /sys /dev
+mount -t proc proc /proc || exit 1
+mount -t sysfs sysfs /sys || exit 1
+mount -t devtmpfs devtmpfs /dev || exit 1
 exec </dev/console >/dev/console 2>&1
 
 fail() {
@@ -12,10 +13,12 @@ fail() {
 }
 
 image_url=
+checksum_url=
 target=
 for param in $(cat /proc/cmdline); do
   case "$param" in
     root=http://*) image_url=${param#root=} ;;
+    bmaas_checksum_url=http://*) checksum_url=${param#bmaas_checksum_url=} ;;
     coreweave_target_disk=*) target=${param#coreweave_target_disk=} ;;
   esac
 done
@@ -72,8 +75,8 @@ mkdir -p /tmp/image
 mount -t tmpfs -o size=10G tmpfs /tmp/image || fail 'cannot mount tmpfs'
 echo 'BMAAS: downloading image'
 wget -O /tmp/image/rootfs.qcow2 "$image_url" || fail 'image download failed'
-image_dir=${image_url%/*}
-wget -O /tmp/image/SHA256SUMS "$image_dir/SHA256SUMS" || fail 'checksum download failed'
+checksum_url=${checksum_url:-${image_url%/*}/SHA256SUMS}
+wget -O /tmp/image/SHA256SUMS "$checksum_url" || fail 'checksum download failed'
 (
   cd /tmp/image
   expected=$(awk '$2 == "ubuntu-26.04-amd64.qcow2" {print $1}' SHA256SUMS)

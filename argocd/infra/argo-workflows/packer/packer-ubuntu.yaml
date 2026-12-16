@@ -97,6 +97,12 @@ spec:
               none: {}
             s3:
               key: "packer/ubuntu-26.04-amd64/{{workflow.uid}}/SHA256SUMS"
+          - name: verified
+            path: /work/publish/VERIFIED
+            archive:
+              none: {}
+            s3:
+              key: "packer/ubuntu-26.04-amd64/{{workflow.uid}}/VERIFIED"
     - name: rollout-ipxe
       resource:
         action: patch

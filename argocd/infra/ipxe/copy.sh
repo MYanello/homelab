@@ -2,13 +2,16 @@
 
 rclone --config /etc/rclone/rclone.conf lsf \
       rustfs:vm-images/packer/ubuntu-26.04-amd64 \
-      --recursive --files-only --include "SHA256SUMS" \
+      --recursive --files-only --include "VERIFIED" \
       --format tp > /tmp/builds
 
 latest="$(sort -r /tmp/builds | head -n 1)"
-test -n "$latest"
-checksum="${latest#*;}"
-prefix="${checksum%/*}"
+if [ -n "$latest" ]; then
+  marker="${latest#*;}"
+  prefix="${marker%/*}"
+else
+  prefix=852a8e9c-ae2f-4efa-b4ba-2fa3be2cfdeb
+fi
 
 echo "Copying ${prefix}"
 rclone --config /etc/rclone/rclone.conf copyto \

@@ -79,12 +79,14 @@ for attempt in $(seq 1 180); do
     kill "$guest" 2>/dev/null || true
     wait "$guest" 2>/dev/null || true
     trap - EXIT
-    sha256sum "$name" ubuntu-vmlinuz ubuntu-imaging-initrd > SHA256SUMS
+    sha256sum "$name" ubuntu-vmlinuz ubuntu-imaging-initrd > /work/SHA256SUMS
     if ! sh /config/test-imaging.sh; then
       [ ! -f /work/imaging-test.log ] || tail -100 /work/imaging-test.log
       [ ! -f /work/http.log ] || tail -30 /work/http.log
       exit 1
     fi
+    mv /work/SHA256SUMS /work/publish/SHA256SUMS
+    printf '%s\n' verified > /work/publish/VERIFIED
     exit 0
   fi
   kill -0 "$guest" || exit 1
