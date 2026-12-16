@@ -1,6 +1,6 @@
 ---
 ollama:
-  enabled: true
+  enabled: false
   ollama:
     gpu:
       enabled: true
