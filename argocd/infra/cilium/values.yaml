@@ -80,7 +80,7 @@ hubble:
         cpu: 10m
         memory: 20Mi
       limits:
-        memory: 50Mi
+        memory: 200Mi
 bgpControlPlane:
   enabled: true
 
