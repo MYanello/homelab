@@ -29,7 +29,7 @@ unzip -q packer.zip packer
 ./packer build -color=false /config
 
 apt-get update -qq
-apt-get install -y -qq --no-install-recommends cpio busybox-static
+apt-get install -y -qq --no-install-recommends cpio busybox-static openssh-client
 sh /config/build-imaging-initrd.sh
 
 name=ubuntu-26.04-amd64.qcow2
