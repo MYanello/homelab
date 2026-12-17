@@ -38,9 +38,9 @@ redis:
     resources:
       requests:
         cpu: 10m
-        memory: 15Mi
+        memory: 32Mi
       limits:
-        memory: 50Mi
+        memory: 256Mi
 existingSecretAdminPassword: harbor-secrets
 
 updateStrategy:
@@ -149,9 +149,9 @@ jobservice:
   resources:
     requests:
       cpu: 10m
-      memory: 16Mi
-    limits:
       memory: 32Mi
+    limits:
+      memory: 128Mi
 registry:
   existingSecret: harbor-secrets
   credentials:
