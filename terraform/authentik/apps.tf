@@ -3,6 +3,7 @@ locals {
     data.authentik_property_mapping_provider_scope.openid.id,
     authentik_property_mapping_provider_scope.email.id,
     data.authentik_property_mapping_provider_scope.profile.id,
+    data.authentik_property_mapping_provider_scope.offline_access.id,
   ]
 }
 
@@ -284,7 +285,6 @@ module "homecontext" {
   invalidation_flow  = data.authentik_flow.default-invalidation-flow.id
   property_mappings = concat(local.oidc_mappings, [
     authentik_property_mapping_provider_scope.groups.id,
-    data.authentik_property_mapping_provider_scope.offline_access.id,
   ])
   redirect_uris = [
     {

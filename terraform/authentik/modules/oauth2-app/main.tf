@@ -1,3 +1,4 @@
+
 resource "authentik_provider_oauth2" "this" {
   name                    = "Provider for ${var.name}"
   client_id               = var.client_id
@@ -13,8 +14,8 @@ resource "authentik_provider_oauth2" "this" {
   issuer_mode             = "per_provider"
   sub_mode                = var.sub_mode
   signing_key             = var.signing_key
-  logout_uri = var.logout_uri
-  logout_method = var.logout_method
+  logout_uri              = var.logout_uri
+  logout_method           = var.logout_method
 }
 
 resource "authentik_application" "this" {

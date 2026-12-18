@@ -1,8 +1,8 @@
 REGISTRY := harbor.yanello.net/library
-VERSION := v0.7.1-main.fcfeb8a
-CHART_VERSION := 0.1.0-main.fcfeb8a
+VERSION := v0.7.1-main.9c5069
+CHART_VERSION := 0.1.0-main.9c5069
 ARTEX_REPO := https://github.com/BaaRai/ARTEX.git
-ARTEX_COMMIT := fcfeb8a83e0d7b925c7d6d27c9a99d9b799e5848
+ARTEX_COMMIT := 9c5069c6534391fd9ee656457cd8d53c6e9aa185
 PLATFORM := linux/amd64
 SRC := .build/ARTEX
 CHART_DIR := .build/charts
