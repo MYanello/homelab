@@ -7,7 +7,7 @@ helmCharts:
     releaseName: velero
     namespace: velero
     repo: https://vmware-tanzu.github.io/helm-charts
-    version: 12.2.5
+    version: 12.2.6
     valuesFile: ./values.yaml
 
 resources:
