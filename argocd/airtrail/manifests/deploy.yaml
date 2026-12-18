@@ -33,7 +33,7 @@ spec:
                 name: airtrail-config
             - secretRef:
                 name: airtrail-secrets
-          image: harbor.yanello.net/docker/johly/airtrail:v3.15.0@sha256:1642c69f4966ec08e5231be92919ae8407c91f7dee389da71b5e9b461943fac7
+          image: harbor.yanello.net/docker/johly/airtrail:v3.15.1@sha256:0d81f5f09affe6ece156cdd504a9dc573cac45014ddf73555a5ef1da65c4654b
           imagePullPolicy: IfNotPresent
           name: airtrail
           resources:
