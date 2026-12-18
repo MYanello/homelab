@@ -1,6 +1,5 @@
 ---
 collections:
-  - name: kubernetes.core
   - name: community.sops
   - name: community.general
   - name: ansible.posix
