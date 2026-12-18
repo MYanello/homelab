@@ -1,0 +1,5 @@
+---
+keepalive_script: /usr/local/bin/oracle-keepalive.sh
+keepalive_duration_seconds: 10800
+keepalive_on_calendar: "*-*-* 03:00:00"
+keepalive_randomized_delay: 10m

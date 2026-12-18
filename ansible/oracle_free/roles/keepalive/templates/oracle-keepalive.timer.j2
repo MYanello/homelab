@@ -1,0 +1,11 @@
+[Unit]
+Description=Daily CPU keepalive for the Oracle free instance
+
+[Timer]
+OnCalendar={{ keepalive_on_calendar }}
+Persistent=true
+RandomizedDelaySec={{ keepalive_randomized_delay }}
+Unit=oracle-keepalive.service
+
+[Install]
+WantedBy=timers.target

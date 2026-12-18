@@ -1,0 +1,7 @@
+[Unit]
+Description=Hold one CPU core busy to keep the Oracle free instance above the idle threshold
+
+[Service]
+Type=oneshot
+ExecStart={{ keepalive_script }}
+TimeoutStartSec=infinity

@@ -5,6 +5,7 @@
   gather_facts: true
   roles:
     - base
+    - keepalive
     - uptime_kuma
     - ntfy
   pre_tasks:

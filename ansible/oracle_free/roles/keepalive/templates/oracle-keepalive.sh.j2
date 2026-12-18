@@ -1,0 +1,8 @@
+#!/bin/sh
+end=$(( $(date +%s) + {{ keepalive_duration_seconds }} ))
+while :; do :; done &
+pid=$!
+while [ "$(date +%s)" -lt "$end" ]; do
+  sleep 5
+done
+kill "$pid"
