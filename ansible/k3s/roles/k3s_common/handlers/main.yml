@@ -1,4 +1,8 @@
 ---
+- name: Generate netplan config
+  ansible.builtin.command:
+    cmd: netplan generate
+
 - name: Restart k3s
   ansible.builtin.systemd_service:
     name: "{{ k3s_service_name }}"

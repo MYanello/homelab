@@ -1,0 +1,9 @@
+network:
+  version: 2
+  ethernets:
+    {{ eth_iface }}:
+      renderer: networkd
+      match:
+        macaddress: "{{ eth_mac }}"
+      dhcp4: true
+      set-name: eth0

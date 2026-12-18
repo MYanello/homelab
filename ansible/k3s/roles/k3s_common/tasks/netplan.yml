@@ -1,0 +1,9 @@
+---
+- name: Write the netplan interface config
+  ansible.builtin.template:
+    src: netplan.yaml.j2
+    dest: /etc/netplan/00-k3s-eth0.yaml
+    owner: root
+    group: root
+    mode: "0600"
+  notify: Generate netplan config
