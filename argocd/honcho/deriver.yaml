@@ -25,7 +25,7 @@ spec:
               memory: 64Mi
             limits:
               memory: 128Mi
-          image: harbor.yanello.net/ghcr/plastic-labs/honcho:v3.8.0@sha256:4ceff9c31676929e13bd88b880b5244c7d396e52b08a39147bc427126340d609
+          image: harbor.yanello.net/ghcr/plastic-labs/honcho:v3.9.0@sha256:9a2720cb9d9ff5c9eea101d1ba7a6176bb249bd23c05d433b6decec185b1e9d1
           command: ["/app/.venv/bin/python", "scripts/provision_db.py"]
           env:
             - name: DB_USER
@@ -45,7 +45,7 @@ spec:
                 name: honcho-env
       containers:
         - name: deriver
-          image: harbor.yanello.net/ghcr/plastic-labs/honcho:v3.8.0@sha256:4ceff9c31676929e13bd88b880b5244c7d396e52b08a39147bc427126340d609
+          image: harbor.yanello.net/ghcr/plastic-labs/honcho:v3.9.0@sha256:9a2720cb9d9ff5c9eea101d1ba7a6176bb249bd23c05d433b6decec185b1e9d1
           imagePullPolicy: Always
           command: ["/app/.venv/bin/python", "-m", "src.deriver"]
           env:
