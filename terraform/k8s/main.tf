@@ -23,6 +23,7 @@ terraform {
 locals {
   control_plane_nodes = toset(["pc3", "pc4", "pc5"])
   worker_nodes        = toset(["ubuntu-k3s", "marcus-server"])
+  pi_nodes            = toset(["pi0", "pi1", "pi2"])
 
   kvm_labels = {
     "yanello.net/kvm" = "true"
@@ -44,6 +45,19 @@ resource "kubernetes_labels" "node" {
     name = each.key
   }
   labels = merge(local.kvm_labels, lookup(local.node_specific_labels, each.key, {}))
+}
+
+resource "kubernetes_node_taint" "pi" {
+  for_each = local.pi_nodes
+
+  metadata {
+    name = each.key
+  }
+  taint {
+    key    = "yanello.net/pi"
+    value  = "true"
+    effect = "NoSchedule"
+  }
 }
 
 resource "kubernetes_node_taint" "control_plane" {
