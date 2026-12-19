@@ -1,4 +1,11 @@
 ---
+- name: Install required packages
+  ansible.builtin.apt:
+    name:
+      - iptables
+      - etcd-client
+    state: present
+
 - name: Configure the network interface
   ansible.builtin.import_tasks: netplan.yml
 

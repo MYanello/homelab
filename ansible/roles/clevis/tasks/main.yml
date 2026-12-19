@@ -17,7 +17,10 @@
 
     - name: Install clevis packages
       ansible.builtin.apt:
-        name: "{{ clevis_packages }}"
+        name:
+          - clevis-luks
+          - clevis-initramfs
+          - cryptsetup-initramfs
         state: present
       notify: Update initramfs
 
@@ -35,4 +38,13 @@
       when: "'tang' not in clevis_bindings.stdout"
       changed_when: true
       no_log: true
+      notify: Update initramfs
+
+    - name: Configure initramfs networking
+      ansible.builtin.copy:
+        dest: /etc/initramfs-tools/conf.d/ip
+        content: "IP={{ clevis_net_config }}\n"
+        owner: root
+        group: root
+        mode: "0644"
       notify: Update initramfs

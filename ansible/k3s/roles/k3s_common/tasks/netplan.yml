@@ -6,4 +6,6 @@
     owner: root
     group: root
     mode: "0600"
-  notify: Generate netplan config
+  notify:
+    - Generate netplan config
+    - Reboot host
