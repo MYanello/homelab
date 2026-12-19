@@ -9,6 +9,9 @@
 - name: Configure the network interface
   ansible.builtin.import_tasks: netplan.yml
 
+- name: Configure the initramfs graphics driver
+  ansible.builtin.import_tasks: initramfs.yml
+
 - name: Configure the containerd AppArmor profile
   ansible.builtin.import_tasks: apparmor.yml
 

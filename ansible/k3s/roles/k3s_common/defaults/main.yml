@@ -1,2 +1,6 @@
 ---
 k3s_service_name: k3s
+k3s_initramfs_hosts:
+  - pc3
+  - pc4
+  - pc5

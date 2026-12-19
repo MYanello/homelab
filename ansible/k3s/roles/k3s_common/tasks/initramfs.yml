@@ -1,0 +1,21 @@
+---
+- name: Configure the initramfs graphics driver
+  when: inventory_hostname in k3s_initramfs_hosts
+  block:
+    - name: Create the dracut config directory
+      ansible.builtin.file:
+        path: /etc/dracut.conf.d
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+
+    - name: Load the graphics driver in the initramfs
+      ansible.builtin.copy:
+        dest: /etc/dracut.conf.d/i915.conf
+        content: |
+          force_drivers+=" i915 "
+        owner: root
+        group: root
+        mode: "0644"
+      notify: Update initramfs

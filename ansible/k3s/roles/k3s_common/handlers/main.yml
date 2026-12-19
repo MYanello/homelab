@@ -3,6 +3,11 @@
   ansible.builtin.command:
     cmd: netplan generate
 
+- name: Update initramfs
+  ansible.builtin.command:
+    cmd: update-initramfs -u -k all
+  changed_when: true
+
 - name: Restart k3s
   ansible.builtin.systemd_service:
     name: "{{ k3s_service_name }}"
