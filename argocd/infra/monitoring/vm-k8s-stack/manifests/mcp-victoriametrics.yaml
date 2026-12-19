@@ -22,7 +22,7 @@ spec:
         runAsGroup: 1000
         fsGroup: 1000
       containers:
-        - image: harbor.yanello.net/ghcr/victoriametrics/mcp-victoriametrics:v1.22.0
+        - image: harbor.yanello.net/ghcr/victoriametrics/mcp-victoriametrics:v1.23.0@sha256:b3a829204e7e3e900b8c10adff8d956598ecced54d13ceb5a109638c046348cc
           name: mcp-victoriametrics
           imagePullPolicy: IfNotPresent
           env:
