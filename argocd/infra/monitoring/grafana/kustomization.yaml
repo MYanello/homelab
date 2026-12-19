@@ -122,5 +122,5 @@ helmCharts:
     releaseName: grafana
     namespace: monitoring
     repo: oci://ghcr.io/grafana-community/helm-charts
-    version: "14.9.0"
+    version: "15.5.0"
     valuesFile: values.yaml
