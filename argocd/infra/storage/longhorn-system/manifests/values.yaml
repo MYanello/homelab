@@ -3,7 +3,7 @@ defaultSettings:
   defaultDataPath: "/app/longhorn/"
   defaultReplicaCount: "3"
   defaultDataLocality: "best-effort"
-  taintToleration: "node-role.kubernetes.io/control-plane:NoSchedule"
+  taintToleration: "node-role.kubernetes.io/control-plane:NoSchedule;yanello.net/pi=true:NoSchedule"
   nodeDownPodDeletionPolicy: delete-both-statefulset-and-deployment-pod
   guaranteedInstanceManagerCPU: "5"
 
@@ -21,6 +21,9 @@ persistence:
 global:
   tolerations:
     - key: "node-role.kubernetes.io/control-plane"
+      operator: "Exists"
+      effect: "NoSchedule"
+    - key: "yanello.net/pi"
       operator: "Exists"
       effect: "NoSchedule"
 longhornManager:
