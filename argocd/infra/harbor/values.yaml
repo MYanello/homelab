@@ -165,7 +165,7 @@ registry:
   existingSecret: harbor-secrets
   credentials:
     existingSecret: harbor-secrets
-  replicas: 2
+  replicas: 1
   tolerations:
     - key: "node-role.kubernetes.io/control-plane"
       operator: "Exists"
