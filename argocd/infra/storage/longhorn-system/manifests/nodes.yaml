@@ -19,7 +19,6 @@ apiVersion: longhorn.io/v1beta2
 kind: Node
 metadata:
   name: pi1
-  namespace: longhorn-system
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,ServerSideApply=true
 spec:
@@ -36,7 +35,6 @@ apiVersion: longhorn.io/v1beta2
 kind: Node
 metadata:
   name: pi2
-  namespace: longhorn-system
   annotations:
     argocd.argoproj.io/sync-options: Prune=false,ServerSideApply=true
 spec:
