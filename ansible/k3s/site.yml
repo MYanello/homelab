@@ -62,8 +62,8 @@
     - k3s_common
     - k3s_agent
 
-- name: Reduce SD card writes on the Raspberry Pi agents
+- name: Special setup on the Raspberry Pi agents
   hosts: raspberry_pi
   become: true
   roles:
-    - sd_health
+    - pi

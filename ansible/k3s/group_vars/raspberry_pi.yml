@@ -1,2 +1,3 @@
 ---
+usb_base_dir: /mnt/usb
 k3s_data_dir: /mnt/usb/k3s

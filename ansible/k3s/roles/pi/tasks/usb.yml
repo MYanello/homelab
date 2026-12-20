@@ -1,0 +1,22 @@
+---
+- name: Create the USB mountpoint
+  ansible.builtin.file:
+    path: "{{ usb_base_dir }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Get the USB filesystem UUID
+  ansible.builtin.command:
+    cmd: blkid -s UUID -o value /dev/sda1
+  register: usb_uuid
+  changed_when: false
+
+- name: Mount the USB drive
+  ansible.posix.mount:
+    path: "{{ usb_base_dir }}"
+    src: "UUID={{ usb_uuid.stdout }}"
+    fstype: ext4
+    opts: "nofail,noatime"
+    state: mounted

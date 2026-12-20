@@ -1,4 +1,7 @@
 ---
+- name: Mount the USB drive
+  ansible.builtin.import_tasks: usb.yml
+
 - name: Disable background writers
   ansible.builtin.import_tasks: timers.yml
 
