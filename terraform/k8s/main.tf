@@ -1,3 +1,19 @@
+locals {
+  control_plane_nodes = toset(["pc3", "pc4", "pc5"])
+  worker_nodes        = toset(["proxmox-worker", "marcus-server"])
+  pi_nodes            = toset(["pi0", "pi1", "pi2"])
+
+  kvm_labels = {
+    "yanello.net/kvm" = "true"
+  }
+
+  node_specific_labels = {
+    marcus-server = {
+      "yanello.net/coral-tpu" = "true"
+    }
+  }
+}
+
 provider "kubernetes" {
   config_path    = "~/.kube/config"
   config_context = "homecontext"
@@ -17,22 +33,6 @@ terraform {
     skip_metadata_api_check     = true
     skip_region_validation      = true
     use_path_style              = true
-  }
-}
-
-locals {
-  control_plane_nodes = toset(["pc3", "pc4", "pc5"])
-  worker_nodes        = toset(["ubuntu-k3s", "marcus-server"])
-  pi_nodes            = toset(["pi0", "pi1", "pi2"])
-
-  kvm_labels = {
-    "yanello.net/kvm" = "true"
-  }
-
-  node_specific_labels = {
-    marcus-server = {
-      "yanello.net/coral-tpu" = "true"
-    }
   }
 }
 
