@@ -49,7 +49,7 @@ metadata:
   labels:
     app: rustdesk-hbbs
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app: rustdesk-hbbs
