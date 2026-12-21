@@ -21,7 +21,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: hbbr
-          image: harbor.yanello.net/docker/rustdesk/rustdesk-server:1.4.5-amd64@sha256:dd0c6ed388399840f1cf48848b6fb802f2ebc9400fea444967fb2562eaa938a1
+          image: harbor.yanello.net/docker/rustdesk/rustdesk-server:1.1.16
           command: ["hbbr"]
           volumeMounts:
             - name: rustdesk-data
@@ -64,7 +64,7 @@ spec:
           effect: NoSchedule
       containers:
         - name: hbbs
-          image: harbor.yanello.net/docker/rustdesk/rustdesk-server:1.4.5-amd64@sha256:dd0c6ed388399840f1cf48848b6fb802f2ebc9400fea444967fb2562eaa938a1
+          image: harbor.yanello.net/docker/rustdesk/rustdesk-server:1.1.16
           command: ["hbbs"]
           volumeMounts:
             - name: rustdesk-data
