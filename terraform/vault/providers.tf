@@ -55,7 +55,7 @@ provider "kubernetes" {
 provider "oci" {
   tenancy_ocid     = "ocid1.tenancy.oc1..aaaaaaaa5aldbivmebhqotrzcy6gdh54cwrdyoc2httxcnxetpvsqic7rvtq"
   user_ocid        = "ocid1.user.oc1..aaaaaaaakfe6mukfk43qlbvnwsajk2qpatdxihiipbb67556ur3ei2c2nv7a"
-  fingerprint      = "07:8e:07:f2:d2:a9:7e:f9:e5:25:fb:a1:b6:0b:6d:46"
+  fingerprint      = "3c:1f:16:01:7c:51:24:73:fd:71:0e:ae:14:be:ed:48"
   private_key_path = "~/.oci/private.pem"
   region           = "us-ashburn-1"
 }

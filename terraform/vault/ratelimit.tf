@@ -1,7 +1,7 @@
 resource "vault_quota_rate_limit" "global_ip" {
   name           = "global-ip"
   path           = ""
-  rate           = 100
+  rate           = 200
   interval       = 1
   block_interval = 60
   group_by       = "ip"
@@ -10,7 +10,7 @@ resource "vault_quota_rate_limit" "global_ip" {
 resource "vault_quota_rate_limit" "authentik_login_ip" {
   name           = "authentik-login-ip"
   path           = "auth/authentik/"
-  rate           = 5
+  rate           = 500
   interval       = 1
   block_interval = 60
   group_by       = "ip"

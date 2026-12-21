@@ -153,6 +153,7 @@ provider "registry.opentofu.org/oracle/oci" {
     "zh:3abb8df9b0922f8acae46e0ace381be67ef3dac85cf5a69bb0cc5e496162b3ad",
     "zh:4377fd605ccf3ffa91683f5799ccccfbf4a56024ac3d176f9f89ec4b28ebcf7e",
     "zh:99909a4d11d78c9678fc308d418651462ccc028800bc1b3d008349a5a7519f4a",
+    "zh:9b12af85486a96aedd8d7984b0ff811a4b42e3d88dad1a3fb4c0b580d04fa425",
     "zh:a44ce9657a4f1ea6020f761435cb8b863d01e3b7a4f5c1653d452245351613cb",
     "zh:a4a33b29dc15c18a334582bf4ebb9b41bb315cdd12d28b9f3a01add1a9eff8bf",
     "zh:b5ee26e8e895233d5b28afe30e5da0f0fe325c88e1ff7e6c3497ab20c0b870db",
