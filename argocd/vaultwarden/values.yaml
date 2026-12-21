@@ -1,4 +1,8 @@
 ---
+image:
+  registry: harbor.yanello.net/docker
+  repository: vaultwarden/server
+  tag: 1.38.0-alpine
 tolerations:
   - key: "node-role.kubernetes.io/control-plane"
     operator: "Exists"
@@ -18,8 +22,7 @@ podSecurityContext:
 securityContext:
   allowPrivilegeEscalation: false
   capabilities:
-    drop:
-      - ALL
+    drop: [ALL]
 replicas: 1
 storage:
   data:
