@@ -85,7 +85,7 @@ spec:
             periodSeconds: 30
             timeoutSeconds: 10
         - name: protonmail-bridge
-          image: harbor.yanello.net/ghcr/dancwilliams/protonmail-bridge-docker:v3.27.2@sha256:3c65bc885043124cc8057ae4046aac44ade4c5d23fca98d5b1ef75658bd4a188
+          image: harbor.yanello.net/ghcr/dancwilliams/protonmail-bridge-docker:v3.27.2@sha256:ddcb5abdf7d3bd0f2bbe040ab8e47300b54b979ad12eb476e53e0afb106c0216
           imagePullPolicy: IfNotPresent
           # command: ["sleep", "infinity"]
           args: ["--log-level", "info"]
