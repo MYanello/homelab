@@ -46,3 +46,15 @@ spec:
   resources:
     requests:
       storage: 100Gi
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: server-cache
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: truenas-ssd-nfs
+  resources:
+    requests:
+      storage: 10Gi

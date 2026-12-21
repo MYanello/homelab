@@ -51,6 +51,8 @@ spec:
               mountPath: "/usr/src/app/upload/library/Marcus/Photo Frame"
             - name: camille-surface
               mountPath: "/usr/src/app/upload/library/Camille/Photo Frame"
+            - name: cache
+              mountPath: /cache
       volumes:
         - name: photos
           persistentVolumeClaim:
@@ -61,6 +63,9 @@ spec:
         - name: camille-surface
           persistentVolumeClaim:
             claimName: camille-surface
+        - name: cache
+          persistentVolumeClaim:
+            claimName: server-cache
 ---
 apiVersion: apps/v1
 kind: Deployment
