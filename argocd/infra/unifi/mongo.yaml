@@ -16,7 +16,7 @@ spec:
     spec:
       containers:
         - name: mongo
-          image: harbor.yanello.net/docker/library/mongo:7.0.9@sha256:97aac78a80553735b3d9b9b7212803468781b4859645f892a3d04e6b621a7b77
+          image: harbor.yanello.net/docker/library/mongo:7.0.50@sha256:2e7d41a1f44c2298ee549ab9be485f1e09fc80864b39d55b2a738d7bd8651208
           imagePullPolicy: IfNotPresent
           env:
             - name: MONGO_AUTHSOURCE
