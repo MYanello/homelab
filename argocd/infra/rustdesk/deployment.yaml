@@ -5,9 +5,8 @@ metadata:
   name: hbbr
   labels:
     app: rustdesk-hbbr
-    app.kubernetes.io/name: rustdesk
 spec:
-  replicas: 0
+  replicas: 1
   selector:
     matchLabels:
       app: rustdesk-hbbr
@@ -15,13 +14,9 @@ spec:
     metadata:
       labels:
         app: rustdesk-hbbr
-        app.kubernetes.io/name: rustdesk
     spec:
       tolerations:
         - key: node-role.kubernetes.io/control-plane
-          operator: Exists
-          effect: NoSchedule
-        - key: node-role.kubernetes.io/master
           operator: Exists
           effect: NoSchedule
       containers:
@@ -53,7 +48,6 @@ metadata:
   name: hbbs
   labels:
     app: rustdesk-hbbs
-    app.kubernetes.io/name: rustdesk
 spec:
   replicas: 0
   selector:
@@ -63,13 +57,9 @@ spec:
     metadata:
       labels:
         app: rustdesk-hbbs
-        app.kubernetes.io/name: rustdesk
     spec:
       tolerations:
         - key: node-role.kubernetes.io/control-plane
-          operator: Exists
-          effect: NoSchedule
-        - key: node-role.kubernetes.io/master
           operator: Exists
           effect: NoSchedule
       containers:

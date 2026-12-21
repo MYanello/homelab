@@ -4,7 +4,7 @@ kind: Kustomization
 
 resources:
   - ./ext-secrets.yaml
-  - netpol.yaml
+  - ./netpol.yaml
   - ./http-route.yaml
   - ./sts.yaml
   - ./svc.yaml
