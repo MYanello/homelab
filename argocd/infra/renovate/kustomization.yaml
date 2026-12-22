@@ -16,7 +16,7 @@ configMapGenerator:
 helmCharts:
   - name: mend-renovate-ce
     repo: https://mend.github.io/renovate-ce-ee
-    version: "16.0.0"
+    version: "16.1.0"
     releaseName: mend-renovate-ce
     namespace: renovate
     valuesFile: ./values.yaml
