@@ -41,7 +41,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: k8s-jwks-proxy
-          image: harbor.yanello.net/ghcr/gawsoftpl/k8s-jwks-proxy:v1.1.4@sha256:4892c9b62f627ce66316299e9df4e11b335e1ea9064925998ef400b1cb53a07f
+          image: harbor.yanello.net/ghcr/gawsoftpl/k8s-jwks-proxy:v1.1.5@sha256:320127bdf2387e3db1ed3eb2d5654aa53964748c6beba9d1089b57abf29d7c6a
           imagePullPolicy: IfNotPresent
           ports:
             - containerPort: 8080
