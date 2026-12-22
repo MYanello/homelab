@@ -1,6 +1,8 @@
 ---
 replicaCount: 1
-
+image:
+  repository: harbor.yanello.net/ghcr/berriai/litellm
+  tag: 1.114.2
 nodeSelector:
   kubernetes.io/arch: amd64
 
@@ -51,8 +53,7 @@ proxy_config:
     disable_env_credential_login: true
     disable_password_login_when_sso_enabled: true
   litellm_settings:
-    callbacks:
-      - otel
+    callbacks: [otel]
 
 tolerations:
   - key: node-role.kubernetes.io/control-plane
