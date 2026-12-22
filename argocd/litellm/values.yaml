@@ -41,8 +41,7 @@ proxy_config:
       litellm_params:
         model: openrouter/deepseek/deepseek-v4.1-flash-1017
         api_key: os.environ/OPENROUTER_API_KEY
-        allowed_openai_params:
-          - reasoning_effort
+        allowed_openai_params: [reasoning_effort]
     - model_name: "openrouter/*"
       litellm_params:
         model: "openrouter/*"

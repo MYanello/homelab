@@ -8,7 +8,7 @@ spec:
   method: GET
   resultType: Data
   provider:
-    server: "https://vault.yanello.net"
+    server: "https://vault.yanello.net:8200"
     auth:
       kubernetes:
         mountPath: kubernetes
