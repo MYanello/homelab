@@ -6,7 +6,7 @@ metadata:
     app: dispatcharr
   name: dispatcharr
 spec:
-  replicas: 1
+  replicas: 0
   revisionHistoryLimit: 3
   selector:
     matchLabels:
@@ -56,10 +56,6 @@ spec:
               value: wireguard
             - name: DOT
               value: "off"
-          ports:
-            - name: dispatcharr
-              containerPort: 9191
-              protocol: TCP
           securityContext:
             allowPrivilegeEscalation: false
             seccompProfile:
