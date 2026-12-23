@@ -1,0 +1,52 @@
+---
+- name: Create config, data and tls directories
+  ansible.builtin.file:
+    path: "{{ vault_tls_dir }}"
+    state: directory
+    owner: "{{ vault_user }}"
+    group: "{{ vault_group }}"
+    mode: "0750"
+
+- name: Install acme.sh
+  ansible.builtin.git:
+    repo: https://github.com/acmesh-official/acme.sh.git
+    dest: /opt/acme.sh
+    version: master
+    depth: 1
+    force: true
+
+- name: Check for existing certificate
+  ansible.builtin.stat:
+    path: "{{ vault_tls_dir }}/tls.crt"
+  register: vault_cert
+
+- name: Issue certificate (Cloudflare DNS-01)
+  ansible.builtin.command:
+    cmd: >-
+      /opt/acme.sh/acme.sh --issue --dns dns_cf
+      -d {{ vault_hostname }}
+      --server letsencrypt
+  environment:
+    CF_Token: "{{ cloudflare_api_token }}"
+  when: not vault_cert.stat.exists
+  changed_when: true
+
+- name: Install certificate and renewal hook
+  ansible.builtin.command:
+    cmd: >-
+      /opt/acme.sh/acme.sh --install-cert -d {{ vault_hostname }}
+      --key-file {{ vault_tls_dir }}/tls.key
+      --fullchain-file {{ vault_tls_dir }}/tls.crt
+      --reloadcmd "systemctl reload vault || true"
+  when: not vault_cert.stat.exists
+  changed_when: true
+
+- name: TLS file ownership
+  ansible.builtin.file:
+    path: "{{ item }}"
+    owner: "{{ vault_user }}"
+    group: "{{ vault_group }}"
+    mode: "0640"
+  loop:
+    - "{{ vault_tls_dir }}/tls.crt"
+    - "{{ vault_tls_dir }}/tls.key"

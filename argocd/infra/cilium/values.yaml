@@ -40,7 +40,6 @@ envoy:
   securityContext:
     capabilities:
       keepCapNetBindService: true
-
   resources:
     requests:
       cpu: 20m

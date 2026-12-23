@@ -7,8 +7,8 @@ spec:
   ports:
     - name: https
       protocol: TCP
-      port: 8200
-      targetPort: 8200
+      port: 443
+      targetPort: 443
       appProtocol: https
 ---
 apiVersion: discovery.k8s.io/v1
@@ -23,7 +23,7 @@ ports:
   - name: https
     appProtocol: https
     protocol: TCP
-    port: 8200
+    port: 443
 endpoints:
   - addresses:
       - 192.168.10.5

@@ -1,20 +1,6 @@
 ---
-- name: Check active swap
-  ansible.builtin.command: swapon --show --noheadings
-  register: vault_swap
-  changed_when: false
-  check_mode: false
-
-- name: Disable active swap
-  ansible.builtin.command: swapoff -a
-  when: vault_swap.stdout | length > 0
-  changed_when: true
-
-- name: Drop swap from fstab
-  ansible.builtin.lineinfile:
-    path: /etc/fstab
-    regexp: '^\s*[^#]\S*\s+\S*\s+swap\s'
-    state: absent
+- name: Disable swap
+  ansible.builtin.include_tasks: swap.yml
 
 - name: HashiCorp apt key
   ansible.builtin.get_url:
@@ -64,7 +50,6 @@
   loop:
     - {path: "{{ vault_config_dir }}", mode: "0750"}
     - {path: "{{ vault_data_dir }}", mode: "0700"}
-    - {path: "{{ vault_tls_dir }}", mode: "0750"}
 
 - name: OCI directory
   ansible.builtin.file:
@@ -93,49 +78,8 @@
 - name: Configure logging
   ansible.builtin.include_tasks: logging.yml
 
-- name: Install acme.sh
-  ansible.builtin.git:
-    repo: https://github.com/acmesh-official/acme.sh.git
-    dest: /opt/acme.sh
-    version: master
-    depth: 1
-    force: true
-
-- name: Check for existing certificate
-  ansible.builtin.stat:
-    path: "{{ vault_tls_dir }}/tls.crt"
-  register: vault_cert
-
-- name: Issue certificate (Cloudflare DNS-01)
-  ansible.builtin.command:
-    cmd: >-
-      /opt/acme.sh/acme.sh --issue --dns dns_cf
-      -d {{ vault_hostname }}
-      --server letsencrypt
-  environment:
-    CF_Token: "{{ cloudflare_api_token }}"
-  when: not vault_cert.stat.exists
-  changed_when: true
-
-- name: Install certificate and renewal hook
-  ansible.builtin.command:
-    cmd: >-
-      /opt/acme.sh/acme.sh --install-cert -d {{ vault_hostname }}
-      --key-file {{ vault_tls_dir }}/tls.key
-      --fullchain-file {{ vault_tls_dir }}/tls.crt
-      --reloadcmd "systemctl reload vault || true"
-  when: not vault_cert.stat.exists
-  changed_when: true
-
-- name: TLS file ownership
-  ansible.builtin.file:
-    path: "{{ item }}"
-    owner: "{{ vault_user }}"
-    group: "{{ vault_group }}"
-    mode: "0640"
-  loop:
-    - "{{ vault_tls_dir }}/tls.crt"
-    - "{{ vault_tls_dir }}/tls.key"
+- name: Configure cert
+  ansible.builtin.include_tasks: cert.yml
 
 - name: Vault server config
   ansible.builtin.template:

@@ -5,7 +5,7 @@ kind: Kustomization
 resources:
   - ./manifests/backend-tls.yaml
   - ./manifests/http-route-public.yaml
-  - ./manifests/tls-route.yaml
   - ./manifests/service.yaml
   - ./manifests/rbac.yaml
   - ./manifests/vmscrape.yaml
+  - ./manifests/dns-endpoint.yaml
