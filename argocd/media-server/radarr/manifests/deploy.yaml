@@ -30,7 +30,12 @@ spec:
                     values:
                       - marcus-server
       containers:
-        - env:
+        - args:
+            - "umask 0002 && exec /init"
+          command:
+            - /bin/sh
+            - -c
+          env:
             - name: PGID
               value: "3000"
             - name: PUID
