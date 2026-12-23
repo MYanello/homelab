@@ -27,7 +27,7 @@ spec:
         - 192.168.10.5/32
       toPorts:
         - ports:
-            - port: "8200"
+            - port: "443"
               protocol: TCP
     - toEndpoints:
         - matchLabels:
