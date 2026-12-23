@@ -28,6 +28,9 @@
 - name: Configure the initramfs graphics driver
   ansible.builtin.import_tasks: initramfs.yml
 
+- name: Configure the NVIDIA driver
+  ansible.builtin.import_tasks: nvidia.yml
+
 - name: Configure the containerd AppArmor profile
   ansible.builtin.import_tasks: apparmor.yml
 

@@ -1,0 +1,17 @@
+---
+- name: Install the NVIDIA driver
+  when: inventory_hostname in nvidia_driver_hosts
+  block:
+    - name: Check whether the NVIDIA driver is loaded
+      ansible.builtin.stat:
+        path: /proc/driver/nvidia/version
+      register: nvidia_driver
+
+    - name: Install the NVIDIA driver package
+      ansible.builtin.apt:
+        name: ubuntu-drivers
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+      when: not nvidia_driver.stat.exists
+      notify: Reboot host
