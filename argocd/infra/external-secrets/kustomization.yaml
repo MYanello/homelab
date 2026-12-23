@@ -9,7 +9,7 @@ resources:
 helmCharts:
   - name: external-secrets
     repo: oci://harbor.yanello.net/helm # https://charts.external-secrets.io
-    version: "2.15.0-myanello.1"
+    version: "2.15.0-myanello.2"
     releaseName: external-secrets
     namespace: external-secrets
     valuesFile: values.yaml
