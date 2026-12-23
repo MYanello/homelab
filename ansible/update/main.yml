@@ -1,5 +1,6 @@
 ---
-- name: Update and Reboot Ubuntu Hosts
+# To reboot `ansible-playbook update/main.yml -e reboot=true`
+- name: Update Ubuntu Hosts
   hosts: ubuntu_hosts
   become: true
   gather_facts: true
@@ -47,7 +48,10 @@
         pre_reboot_delay: 0
         post_reboot_delay: 30
         test_command: uptime
-      when: reboot_required.stat is defined and reboot_required.stat.exists
+      when:
+        - reboot | default(false) | bool
+        - reboot_required.stat is defined
+        - reboot_required.stat.exists
       register: reboot_result
 
     - name: Store result facts for summary
@@ -92,13 +96,16 @@
         pre_reboot_delay: 5
         post_reboot_delay: 30
         test_command: uptime
-      when: pacman_result.changed
+      when:
+        - reboot | default(false) | bool
+        - pacman_result.changed
+      register: pikvm_reboot_result
 
     - name: Store result fact for summary
       ansible.builtin.set_fact:
         host_update_summary:
           packages_upgraded: "0"
-          was_rebooted: "{{ pacman_result.changed }}"
+          was_rebooted: "{{ pikvm_reboot_result.changed | default(false) }}"
           failed: false
 
 - name: Final Summary
