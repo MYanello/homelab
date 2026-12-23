@@ -1,0 +1,51 @@
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: sa-test
+  namespace: external-secrets
+  labels:
+    external-secrets.io/type: webhook
+automountServiceAccountToken: false
+---
+apiVersion: external-secrets.io/v1
+kind: SecretStore
+metadata:
+  name: webhook-store-crossns
+  namespace: token-exchange-test
+spec:
+  provider:
+    webhook:
+      serviceAccountRef:
+        name: sa-test
+        namespace: external-secrets
+      url: http://mock-exchange.token-exchange-test.svc.cluster.local:8080/anything
+---
+apiVersion: generators.external-secrets.io/v1alpha1
+kind: Webhook
+metadata:
+  name: webhook-gen-crossns
+  namespace: token-exchange-test
+spec:
+  serviceAccountRef:
+    name: sa-test
+    namespace: external-secrets
+  url: http://mock-exchange.token-exchange-test.svc.cluster.local:8080/anything
+  result:
+    jsonPath: "$.json"
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: webhook-gen-crossns
+  namespace: token-exchange-test
+spec:
+  refreshInterval: 5m
+  target:
+    name: webhook-gen-crossns-output
+  dataFrom:
+    - sourceRef:
+        generatorRef:
+          apiVersion: generators.external-secrets.io/v1alpha1
+          kind: Webhook
+          name: webhook-gen-crossns
