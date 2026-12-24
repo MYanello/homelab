@@ -45,7 +45,7 @@ spec:
               memory: 32Mi
       containers:
         - name: themerr
-          image: harbor.yanello.net/docker/lizardbyte/themerr:v2026.1217.143050@sha256:7a6b09463e00cb5c9989eea7cbe3ffeec1bb614e1829c5345a79fdf0df36f843
+          image: harbor.yanello.net/docker/lizardbyte/themerr:v2026.1220.222705@sha256:fc21c50ef2c76410b9aa5b673ee3c0cbb7e2bcad54c023caf057e6aec5ebebb5
           imagePullPolicy: IfNotPresent
           env:
             - name: TZ
