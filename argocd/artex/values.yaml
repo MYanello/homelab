@@ -27,10 +27,6 @@ panel:
     type: ClusterIP
     port: 8787
 
-runner:
-  nodeSelector:
-    kubernetes.io/hostname: ubuntu-k3s
-
 sandbox:
   clusterCIDRs:
     - 10.42.0.0/16
