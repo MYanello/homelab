@@ -9,3 +9,4 @@ resources:
   - secret-store.yaml
   - sa.yaml
   - cluster-secret-store.yaml
+  - no-ns-cluster-ss.yaml
