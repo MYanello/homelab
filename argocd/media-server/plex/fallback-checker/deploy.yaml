@@ -16,8 +16,12 @@ spec:
       labels:
         app: plex-fallback-checker
     spec:
+      volumes:
+        - name: state
+          persistentVolumeClaim:
+            claimName: plex-fallback-checker
       containers:
-        - image: harbor.yanello.net/library/plex-fallback-checker:v0.1.0
+        - image: harbor.yanello.net/library/plex-fallback-checker:v0.2.0
           name: plex-fallback-checker
           imagePullPolicy: IfNotPresent
           envFrom:
@@ -30,6 +34,9 @@ spec:
               value: http://plex.plex.svc.cluster.local:32400
             - name: INTERVAL
               value: "21600"
+          volumeMounts:
+            - name: state
+              mountPath: /data
           ports:
             - containerPort: 9102
               protocol: TCP

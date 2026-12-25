@@ -1,5 +1,5 @@
 REGISTRY := harbor.yanello.net/library
-VERSION  := v0.1.0
+VERSION  := v0.2.0
 PLATFORM := linux/amd64
 IMAGE := plex-fallback-checker
 .PHONY: build

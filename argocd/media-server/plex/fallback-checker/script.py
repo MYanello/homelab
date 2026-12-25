@@ -1,3 +1,4 @@
+import json
 import logging
 import os
 import time
@@ -31,6 +32,7 @@ NTFY_URL = os.environ.get(
 )
 UHD = "4k"
 LIMIT = 3500
+STATE_FILE = os.environ.get("STATE_FILE", "/data/state.json")
 
 
 def plex(path: str, **params: str) -> ET.Element:
@@ -125,13 +127,46 @@ def summary(movies: list[str], shows: Counter[str], totals: Counter[str]) -> str
     return "\n".join(lines)
 
 
+def load_state() -> set[str]:
+    try:
+        with open(STATE_FILE) as f:
+            return set(json.load(f).get("titles", []))
+    except FileNotFoundError:
+        return set()
+    except Exception:
+        logger.exception("state read failed")
+        return set()
+
+
+def save_state(titles: set[str]) -> None:
+    tmp = f"{STATE_FILE}.tmp"
+    try:
+        os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
+        with open(tmp, "w") as f:
+            json.dump(
+                {"updated": int(time.time()), "titles": sorted(titles)}, f, indent=2
+            )
+        os.replace(tmp, STATE_FILE)
+    except Exception:
+        logger.exception("state write failed")
+
+
+def delta(added: list[str], resolved: list[str]) -> str:
+    parts = []
+    if added:
+        parts.append("New:\n" + "\n".join(added))
+    if resolved:
+        parts.append("Resolved:\n" + "\n".join(resolved))
+    return "\n\n".join(parts)
+
+
 def main() -> None:
     if not PLEX_TOKEN:
         raise SystemExit("PLEX_TOKEN is not set")
     logger.info("Starting Plex fallback checker")
     _ = start_http_server(PORT)
 
-    notified: str | None = None
+    previous = load_state()
 
     while True:
         try:
@@ -139,17 +174,20 @@ def main() -> None:
             last_scrape.set(time.time())
             movies_4k_only.set(len(movies))
             shows_4k_only.set(len(shows))
-            body = summary(movies, shows, totals)
-            count = len(movies) + len(shows)
+            current = set(summary(movies, shows, totals).splitlines())
+            added = sorted(current - previous)
+            resolved = sorted(previous - current)
             logger.info(f"{len(movies)} movies, {len(shows)} shows with no fallback")
-            if body:
-                for line in body.splitlines():
-                    logger.info(line)
-            if body and body != notified:
-                notify(f"{count} 4K titles with no fallback", body)
-                notified = body
-            elif not body:
-                notified = None
+            for line in sorted(current):
+                logger.info(line)
+            if added or resolved:
+                if previous:
+                    head = f"{len(added)} new, {len(resolved)} resolved"
+                else:
+                    head = f"{len(current)} 4K titles with no fallback"
+                notify(head, delta(added, resolved))
+                save_state(current)
+                previous = current
         except urllib.error.HTTPError as e:
             logger.error(f"Plex HTTP error: {e.code}: {e.reason}")
         except urllib.error.URLError as e:

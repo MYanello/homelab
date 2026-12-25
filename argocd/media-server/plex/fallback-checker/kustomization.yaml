@@ -6,4 +6,5 @@ resources:
   - ext-secrets.yaml
   - deploy.yaml
   - svc.yaml
+  - pvc.yaml
   - scrape.yaml
