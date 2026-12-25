@@ -6,4 +6,4 @@ IMAGE := tang
 
 build:
 	docker buildx build -f Containerfile --push --platform $(PLATFORM) \
-	-t $(REGISTRY)/$(IMAGE):$(VERSION) -t $(REGISTRY)/$(IMAGE):latest $(PUSH) .
+	-t $(REGISTRY)/$(IMAGE):$(VERSION) -t $(REGISTRY)/$(IMAGE):latest .

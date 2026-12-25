@@ -1,0 +1,14 @@
+[project]
+name = "plex-fallback-checker"
+version = "0.1.0"
+authors = [
+    { name = "Marcus Yanello", email = "marcus@yanello.net" }
+]
+
+requires-python = ">=3.14"
+dependencies = [
+    "prometheus_client",
+]
+
+[tool.uv]
+package = false

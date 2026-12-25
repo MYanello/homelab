@@ -1,0 +1,11 @@
+FROM ghcr.io/astral-sh/uv:0.13.13-python3.15-alpine@sha256:ab3e3944a479337f8ce4545ee36e8843b287a00062b305417c764efbc7c338e9
+
+WORKDIR /app
+
+COPY pyproject.toml uv.lock ./
+
+ENV PYTHONUNBUFFERED=1
+RUN uv sync --locked
+
+COPY script.py .
+ENTRYPOINT ["uv", "run", "script.py"]

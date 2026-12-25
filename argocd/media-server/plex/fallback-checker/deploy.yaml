@@ -1,0 +1,57 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  labels:
+    app: plex-fallback-checker
+  name: plex-fallback-checker
+spec:
+  replicas: 1
+  revisionHistoryLimit: 3
+  selector:
+    matchLabels:
+      app: plex-fallback-checker
+  template:
+    metadata:
+      labels:
+        app: plex-fallback-checker
+    spec:
+      containers:
+        - image: harbor.yanello.net/library/plex-fallback-checker:v0.1.0
+          name: plex-fallback-checker
+          imagePullPolicy: IfNotPresent
+          envFrom:
+            - secretRef:
+                name: plex-secrets
+            - secretRef:
+                name: plex-fallback-checker-secrets
+          env:
+            - name: PLEX_URL
+              value: http://plex.plex.svc.cluster.local:32400
+            - name: INTERVAL
+              value: "21600"
+          ports:
+            - containerPort: 9102
+              protocol: TCP
+          resources:
+            limits:
+              memory: 128Mi
+            requests:
+              memory: 32Mi
+              cpu: 10m
+          readinessProbe:
+            httpGet:
+              path: /metrics
+              port: 9102
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            timeoutSeconds: 5
+            failureThreshold: 10
+          livenessProbe:
+            httpGet:
+              path: /metrics
+              port: 9102
+            initialDelaySeconds: 5
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 5

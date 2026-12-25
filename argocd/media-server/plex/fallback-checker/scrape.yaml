@@ -1,0 +1,12 @@
+---
+apiVersion: operator.victoriametrics.com/v1beta1
+kind: VMScrapeConfig
+metadata:
+  name: plex-fallback-checker
+spec:
+  scrape_interval: 300s
+  staticConfigs:
+    - targets:
+        - plex-fallback-checker.plex.svc.cluster.local:9102
+  path: /metrics
+  scheme: http

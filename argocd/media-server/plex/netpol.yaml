@@ -48,6 +48,9 @@ spec:
         - matchLabels:
             k8s:io.kubernetes.pod.namespace: monitoring
             k8s:app.kubernetes.io/name: uptime-kuma
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: plex
+            k8s:app: plex-fallback-checker
       toPorts:
         - ports:
             - port: "32400"

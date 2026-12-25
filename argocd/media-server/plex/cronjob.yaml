@@ -45,7 +45,7 @@ spec:
                   value: http://plex.plex.svc.cluster.local:32400
               envFrom:
                 - secretRef:
-                    name: plex-scan-secrets
+                    name: plex-secrets
               securityContext:
                 allowPrivilegeEscalation: false
                 readOnlyRootFilesystem: true

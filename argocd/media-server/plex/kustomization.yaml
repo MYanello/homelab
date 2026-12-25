@@ -9,3 +9,4 @@ resources:
   - netpol.yaml
   - svc.yaml
   - cronjob.yaml
+  - fallback-checker
