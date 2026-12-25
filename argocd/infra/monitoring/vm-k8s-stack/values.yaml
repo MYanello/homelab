@@ -189,28 +189,28 @@ alertmanager:
       group_wait: 30s
       group_interval: 5m
       repeat_interval: 12h
-    receivers:
-      - name: ntfy
-        webhook_configs:
-          - url_file: /etc/alertmanager-ntfy/url
-            send_resolved: true
-            http_config:
-              http_headers:
-                Priority:
-                  values:
-                    - high
-                Tags:
-                  values:
-                    - rotating_light
-                Click:
-                  values:
-                    - https://alertmanager.yanello.net/#/alerts
-  spec:
-    volumes:
-      - name: ntfy-url
-        secret:
-          secretName: vmalertmanager-ntfy
-    volumeMounts:
-      - name: ntfy-url
-        mountPath: /etc/alertmanager-ntfy
-        readOnly: true
+  #   receivers:
+  #     - name: ntfy
+  #       webhook_configs:
+  #         - url_file: /etc/alertmanager-ntfy/url
+  #           send_resolved: true
+  #           http_config:
+  #             http_headers:
+  #               Priority:
+  #                 values:
+  #                   - high
+  #               Tags:
+  #                 values:
+  #                   - rotating_light
+  #               Click:
+  #                 values:
+  #                   - https://alertmanager.yanello.net/#/alerts
+  # spec:
+  #   volumes:
+  #     - name: ntfy-url
+  #       secret:
+  #         secretName: vmalertmanager-ntfy
+  #   volumeMounts:
+  #     - name: ntfy-url
+  #       mountPath: /etc/alertmanager-ntfy
+  #       readOnly: true
