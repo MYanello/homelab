@@ -2,7 +2,7 @@
 replicaCount: 1
 image:
   repository: harbor.yanello.net/ghcr/berriai/litellm
-  tag: 1.114.2
+  tag: 1.115.1@sha256:77a5829661ef3bcf03ba661ce9e59668ceaab6e1d1dc6dc52b14811209c43110
 nodeSelector:
   kubernetes.io/arch: amd64
 
