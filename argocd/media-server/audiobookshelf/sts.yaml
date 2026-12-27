@@ -23,7 +23,7 @@ spec:
         - env:
             - name: TZ
               value: America/Chicago
-          image: harbor.yanello.net/ghcr/advplyr/audiobookshelf:2.36.1@sha256:3528a93b6442ffe54bd46771bbbab7c97084e1101071586d9dc2254f30bb4358
+          image: harbor.yanello.net/ghcr/advplyr/audiobookshelf:3.0.1@sha256:75bb72d40f0bc36791f24c3a1aef95cd4ddab3e1e39ad5eab9ea4fca91a9ef69
           imagePullPolicy: IfNotPresent
           name: overseerr
           resources:
