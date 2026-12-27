@@ -19,7 +19,7 @@ data:
     collections:
       French Family:
         sync_mode: sync
-        collection_section: 03
+        sort_title: "!3_French Family"
         plex_search:
           all:
             audio_language: French
