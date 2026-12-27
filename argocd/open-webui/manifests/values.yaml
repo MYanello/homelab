@@ -42,6 +42,8 @@ persistence:
   size: 10Gi
 
 pipelines:
+  strategy:
+    type: Recreate
   persistence:
     enabled: true
     storageClass: truenas-ssd-nfs

@@ -12,10 +12,7 @@ spec:
     matchLabels:
       app: dispatcharr
   strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxUnavailable: 1
-      maxSurge: 1
+    type: Recreate
   template:
     metadata:
       annotations:

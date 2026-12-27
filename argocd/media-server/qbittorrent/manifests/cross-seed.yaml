@@ -11,6 +11,8 @@ spec:
       app: cross-seed
   replicas: 1
   revisionHistoryLimit: 3
+  strategy:
+    type: Recreate
   template:
     metadata:
       labels:
