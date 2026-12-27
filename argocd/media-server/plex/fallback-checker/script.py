@@ -6,7 +6,7 @@ import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
-from collections import Counter, defaultdict
+from collections import defaultdict
 
 from prometheus_client import Gauge, start_http_server
 
@@ -34,6 +34,10 @@ UHD = "4k"
 LIMIT = 3500
 STATE_FILE = os.environ.get("STATE_FILE", "/data/state.json")
 
+type Seasons = dict[str, list[int]]
+type Tv = dict[str, Seasons]
+type EpisodeKey = tuple[str, int, int]
+
 
 def plex(path: str, **params: str) -> ET.Element:
     params["X-Plex-Token"] = PLEX_TOKEN
@@ -42,12 +46,13 @@ def plex(path: str, **params: str) -> ET.Element:
         return ET.fromstring(resp.read())
 
 
-def resolutions(item: ET.Element) -> list[str]:
-    return [m.get("videoResolution") or "sd" for m in item.findall("Media")]
+def resolutions(item: ET.Element) -> set[str]:
+    return {m.get("videoResolution") or "sd" for m in item.findall("Media")}
 
 
-def scan() -> tuple[list[str], Counter[str], Counter[str]]:
-    items: list[tuple[str, str, str, list[str]]] = []
+def scan() -> tuple[list[str], Tv]:
+    movie_media: defaultdict[str, set[str]] = defaultdict(set)
+    episode_media: defaultdict[EpisodeKey, set[str]] = defaultdict(set)
 
     for section in plex("/library/sections").findall("Directory"):
         kind = section.get("type")
@@ -56,33 +61,23 @@ def scan() -> tuple[list[str], Counter[str], Counter[str]]:
             for v in plex(f"/library/sections/{key}/all").iter("Video"):
                 year = v.get("year")
                 title = f"{v.get('title')} ({year})" if year else v.get("title") or ""
-                items.append(("movie", v.get("guid") or "", title, resolutions(v)))
+                movie_media[title] |= resolutions(v)
         elif kind == "show":
             for v in plex(f"/library/sections/{key}/all", type="4").iter("Video"):
                 show = v.get("grandparentTitle") or v.get("title") or ""
-                items.append(("episode", v.get("guid") or "", show, resolutions(v)))
+                episode = (
+                    show,
+                    int(v.get("parentIndex") or 0),
+                    int(v.get("index") or 0),
+                )
+                episode_media[episode] |= resolutions(v)
 
-    seen: defaultdict[str, set[str]] = defaultdict(set)
-    for _, guid, _, res in items:
-        seen[guid].update(res)
+    tv: Tv = {}
+    for (show, season, episode), res in sorted(episode_media.items()):
+        if res == {UHD}:
+            tv.setdefault(show, {}).setdefault(str(season), []).append(episode)
 
-    movies: list[str] = []
-    show_episodes: Counter[str] = Counter()
-    show_total: Counter[str] = Counter()
-
-    for kind, guid, title, res in items:
-        if not res:
-            continue
-        if kind == "episode":
-            show_total[title] += 1
-        if UHD not in res or seen[guid] != {UHD}:
-            continue
-        if kind == "movie":
-            movies.append(title)
-        else:
-            show_episodes[title] += 1
-
-    return sorted(set(movies)), show_episodes, show_total
+    return sorted(t for t, res in movie_media.items() if res == {UHD}), tv
 
 
 def split(lines: list[str]) -> list[str]:
@@ -118,33 +113,50 @@ def notify(title: str, body: str) -> None:
             logger.exception("ntfy failed")
 
 
-def summary(movies: list[str], shows: Counter[str], totals: Counter[str]) -> str:
-    lines = []
-    for m in movies:
-        lines.append(f"Movie: {m}")
-    for s, n in sorted(shows.items()):
-        lines.append(f"TV: {s} ({n} of {totals[s]} episodes)")
-    return "\n".join(lines)
+def labels(movies: list[str], tv: Tv) -> set[str]:
+    out = {f"Movie: {m}" for m in movies}
+    for name, seasons in tv.items():
+        for season, episodes in seasons.items():
+            for episode in episodes:
+                out.add(f"TV: {name} S{int(season):02d}E{episode:02d}")
+    return out
 
 
-def load_state() -> set[str]:
+def load_state() -> tuple[list[str], Tv]:
     try:
         with open(STATE_FILE) as f:
-            return set(json.load(f).get("titles", []))
+            data = json.load(f)
+        movies = list(data.get("movies", []))
+        tv = {
+            entry["name"]: {
+                str(s): list(eps) for s, eps in entry.get("seasons", {}).items()
+            }
+            for entry in data.get("tv", [])
+        }
+        return movies, tv
     except FileNotFoundError:
-        return set()
+        return [], {}
     except Exception:
         logger.exception("state read failed")
-        return set()
+        return [], {}
 
 
-def save_state(titles: set[str]) -> None:
+def save_state(movies: list[str], tv: Tv) -> None:
     tmp = f"{STATE_FILE}.tmp"
     try:
         os.makedirs(os.path.dirname(STATE_FILE), exist_ok=True)
         with open(tmp, "w") as f:
             json.dump(
-                {"updated": int(time.time()), "titles": sorted(titles)}, f, indent=2
+                {
+                    "updated": int(time.time()),
+                    "movies": movies,
+                    "tv": [
+                        {"name": name, "seasons": seasons}
+                        for name, seasons in tv.items()
+                    ],
+                },
+                f,
+                indent=2,
             )
         os.replace(tmp, STATE_FILE)
     except Exception:
@@ -166,18 +178,19 @@ def main() -> None:
     logger.info("Starting Plex fallback checker")
     _ = start_http_server(PORT)
 
-    previous = load_state()
+    prev_movies, prev_tv = load_state()
+    previous = labels(prev_movies, prev_tv)
 
     while True:
         try:
-            movies, shows, totals = scan()
+            movies, tv = scan()
             last_scrape.set(time.time())
             movies_4k_only.set(len(movies))
-            shows_4k_only.set(len(shows))
-            current = set(summary(movies, shows, totals).splitlines())
+            shows_4k_only.set(len(tv))
+            current = labels(movies, tv)
             added = sorted(current - previous)
             resolved = sorted(previous - current)
-            logger.info(f"{len(movies)} movies, {len(shows)} shows with no fallback")
+            logger.info(f"{len(movies)} movies, {len(tv)} shows with no fallback")
             for line in sorted(current):
                 logger.info(line)
             if added or resolved:
@@ -186,7 +199,7 @@ def main() -> None:
                 else:
                     head = f"{len(current)} 4K titles with no fallback"
                 notify(head, delta(added, resolved))
-                save_state(current)
+                save_state(movies, tv)
                 previous = current
         except urllib.error.HTTPError as e:
             logger.error(f"Plex HTTP error: {e.code}: {e.reason}")
