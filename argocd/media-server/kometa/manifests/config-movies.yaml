@@ -26,6 +26,10 @@ data:
             genre:
               - Family
               - Animation
+            content_rating:
+              - G
+              - PG
+              - PG-13
 
   letterboxd_tracked.yml: |
     external_templates:
