@@ -15,6 +15,18 @@ data:
       Stew's List:
         radarr_taglist: r0nperlman
 
+  family.yml: |
+    collections:
+      French Family:
+        sync_mode: sync
+        collection_section: 08
+        plex_search:
+          all:
+            audio_language: French
+            genre:
+              - Family
+              - Animation
+
   letterboxd_tracked.yml: |
     external_templates:
       pmm: templates
