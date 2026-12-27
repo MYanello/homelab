@@ -46,4 +46,4 @@ spec:
             value: /v1/sys/health
       backendRefs:
         - name: vault-service
-          port: 8200
+          port: 443
