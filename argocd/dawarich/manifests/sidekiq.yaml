@@ -15,7 +15,7 @@ spec:
     spec:
       containers:
         - name: sidekiq
-          image: harbor.yanello.net/docker/freikin/dawarich:1.26.2@sha256:f9415476500c12605c3d0cd619d50feb652896fa9430917d4c08a17ad410732f
+          image: harbor.yanello.net/docker/freikin/dawarich:1.26.5@sha256:6432398a52e483930f6bdde02875ca8742e9be6973f9b65365f376fa2395c635
           command: ["sidekiq-entrypoint.sh"]
           args: ["sidekiq"]
           envFrom:
