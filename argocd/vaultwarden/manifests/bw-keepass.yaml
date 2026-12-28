@@ -78,7 +78,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: bitwarden-keepass
-              image: harbor.yanello.net/library/bitwarden-to-keepass:02cf653@sha256:bad7076994c0a1f7688f7f5c9e67b1cdbd1c7137eb5880e21b1f3b8ed59021ac
+              image: harbor.yanello.net/library/bitwarden-to-keepass:v0.1.0
               imagePullPolicy: IfNotPresent
               command:
                 - /bin/bash
