@@ -26,10 +26,11 @@ data:
           genre:
             - Family
             - Animation
-          content_rating:
-            - G
-            - PG
-            - PG-13
+          content_rating.not:
+            - R
+            - NC-17
+            - 18+
+            - TV-MA
 
   letterboxd_tracked.yml: |
     external_templates:
