@@ -78,7 +78,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: bitwarden-keepass
-              image: harbor.yanello.net/library/bitwarden-to-keepass:v0.1.0
+              image: harbor.yanello.net/library/bitwarden-to-keepass:v0.2.0
               imagePullPolicy: IfNotPresent
               command:
                 - /bin/bash
@@ -91,7 +91,7 @@ spec:
                   export BW_SESSION
                   bw sync
                   rm -f "${DATABASE_PATH}.new"
-                  DATABASE_PATH="${DATABASE_PATH}.new" poetry run python run.py
+                  DATABASE_PATH="${DATABASE_PATH}.new" uv run --no-sync run.py
                   mv -f "${DATABASE_PATH}.new" "$DATABASE_PATH"
                   bw lock
               env:
