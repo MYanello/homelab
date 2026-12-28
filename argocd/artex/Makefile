@@ -1,8 +1,8 @@
 REGISTRY := harbor.yanello.net/library
-VERSION := v0.7.1-main.9c5069
-CHART_VERSION := 0.1.0-main.9c5069
+VERSION := v0.7.2-main.97734
+CHART_VERSION := 0.1.0-main.97734
 ARTEX_REPO := https://github.com/BaaRai/ARTEX.git
-ARTEX_COMMIT := 9c5069c6534391fd9ee656457cd8d53c6e9aa185
+ARTEX_COMMIT := 97734c5d7974b0dcfab18ac0977011858ab9ef9f
 PLATFORM := linux/amd64
 SRC := .build/ARTEX
 CHART_DIR := .build/charts
@@ -20,16 +20,16 @@ src: $(SRC)/.git
 	git -C $(SRC) checkout --force FETCH_HEAD
 
 build: src
-	docker buildx build -f $(SRC)/Dockerfile --push --platform $(PLATFORM) \
+	docker buildx build -f $(SRC)/Dockerfile --push --provenance=false --platform $(PLATFORM) \
 		--build-arg ARTEX_VERSION=$(VERSION) \
 		--build-arg ARTEX_REVISION=$(ARTEX_COMMIT) \
 		-t $(REGISTRY)/artex:$(VERSION) -t $(REGISTRY)/artex:latest $(SRC)
-	docker buildx build -f $(SRC)/Dockerfile.runner --push --platform $(PLATFORM) \
+	docker buildx build -f $(SRC)/Dockerfile.runner --push --provenance=false --platform $(PLATFORM) \
 		--build-arg ARTEX_VERSION=$(VERSION) \
 		-t $(REGISTRY)/artex-runner:$(VERSION) -t $(REGISTRY)/artex-runner:latest $(SRC)
-	docker buildx build -f $(SRC)/Dockerfile.worker --push --platform $(PLATFORM) \
+	docker buildx build -f $(SRC)/Dockerfile.worker --push --provenance=false --platform $(PLATFORM) \
 		-t $(REGISTRY)/artex-worker:$(VERSION) -t $(REGISTRY)/artex-worker:latest $(SRC)
-	docker buildx build -f $(SRC)/Dockerfile.egress-proxy --push --platform $(PLATFORM) \
+	docker buildx build -f $(SRC)/Dockerfile.egress-proxy --push --provenance=false --platform $(PLATFORM) \
 		-t $(REGISTRY)/artex-egress-proxy:$(VERSION) -t $(REGISTRY)/artex-egress-proxy:latest $(SRC)
 
 chart: src

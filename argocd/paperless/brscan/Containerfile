@@ -1,4 +1,4 @@
-FROM debian:13-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
+FROM debian:trixie-slim@sha256:faa19aad47c2bab02ff384beff2e98af8a452d6a089015a639b502e123d48979
 
 ARG BRSCAN4_URL=https://download.brother.com/welcome/dlf006645/brscan4-0.4.10-1.amd64.deb
 ARG SKEY_SHA=848c628722f1e98579d698ac5a4ef42e333275aa
