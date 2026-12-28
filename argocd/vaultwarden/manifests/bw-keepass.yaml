@@ -1,0 +1,132 @@
+---
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: bitwarden-keepass
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: truenas-hdd-nfs
+  resources:
+    requests:
+      storage: 5Gi
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: bitwarden-keepass-secrets
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    name: vault
+    kind: ClusterSecretStore
+  target:
+    name: bitwarden-keepass-secrets
+    creationPolicy: Owner
+  data:
+    - secretKey: BW_CLIENTID
+      remoteRef:
+        key: bitwarden
+        property: SOURCE_CLIENT_ID
+    - secretKey: BW_CLIENTSECRET
+      remoteRef:
+        key: bitwarden
+        property: SOURCE_CLIENT_SECRET
+    - secretKey: BW_ACCOUNT
+      remoteRef:
+        key: bitwarden
+        property: SOURCE_ACCOUNT
+    - secretKey: BW_PASSWORD
+      remoteRef:
+        key: bitwarden
+        property: SOURCE_PASSWORD
+    - secretKey: DATABASE_PASSWORD
+      remoteRef:
+        key: bitwarden
+        property: KEEPASS_PASSWORD
+---
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: bitwarden-keepass
+spec:
+  schedule: "30 0 * * *"
+  timeZone: America/Toronto
+  concurrencyPolicy: Forbid
+  startingDeadlineSeconds: 3600
+  successfulJobsHistoryLimit: 2
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 1
+      activeDeadlineSeconds: 1800
+      ttlSecondsAfterFinished: 86400
+      template:
+        metadata:
+          labels:
+            app: bitwarden-keepass
+        spec:
+          restartPolicy: Never
+          dnsConfig:
+            options:
+              - name: ndots
+                value: "1"
+          securityContext:
+            runAsUser: 0
+            runAsGroup: 0
+            seccompProfile:
+              type: RuntimeDefault
+          containers:
+            - name: bitwarden-keepass
+              image: harbor.yanello.net/library/bitwarden-to-keepass:02cf653@sha256:bad7076994c0a1f7688f7f5c9e67b1cdbd1c7137eb5880e21b1f3b8ed59021ac
+              imagePullPolicy: IfNotPresent
+              command:
+                - /bin/bash
+                - -c
+                - |
+                  set -euo pipefail
+                  bw config server "$BITWARDEN_URL"
+                  bw login "$BW_ACCOUNT" --apikey --raw
+                  BW_SESSION="$(bw unlock --passwordenv BW_PASSWORD --raw)"
+                  export BW_SESSION
+                  bw sync
+                  rm -f "${DATABASE_PATH}.new"
+                  DATABASE_PATH="${DATABASE_PATH}.new" poetry run python run.py
+                  mv -f "${DATABASE_PATH}.new" "$DATABASE_PATH"
+                  bw lock
+              env:
+                - name: BITWARDEN_URL
+                  value: "https://vaultwarden"
+                - name: DATABASE_PATH
+                  value: "/exports/bitwarden.kdbx"
+                - name: TZ
+                  value: "America/Toronto"
+                - name: NODE_EXTRA_CA_CERTS
+                  value: "/etc/vault-ca/ca.crt"
+              envFrom:
+                - secretRef:
+                    name: bitwarden-keepass-secrets
+              resources:
+                requests:
+                  cpu: 50m
+                  memory: 100Mi
+                limits:
+                  memory: 500Mi
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop:
+                    - ALL
+              volumeMounts:
+                - name: exports
+                  mountPath: /exports
+                - name: yanello-ca
+                  mountPath: /etc/vault-ca
+                  readOnly: true
+          volumes:
+            - name: exports
+              persistentVolumeClaim:
+                claimName: bitwarden-keepass
+            - name: yanello-ca
+              configMap:
+                name: yanello-ca

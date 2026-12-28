@@ -6,7 +6,7 @@ metadata:
     app: bitwarden-sync
   name: bitwarden-sync
 spec:
-  replicas: 1
+  replicas: 0
   revisionHistoryLimit: 5
   selector:
     matchLabels:
@@ -44,7 +44,7 @@ spec:
             - name: CRON_SCHEDULE
               value: "0 0 * * *" # daily at midnight
             - name: TZ
-              value: "America/Chicago"
+              value: "America/Toronto"
             - name: PUID
               value: "1000"
             - name: PGID

@@ -22,6 +22,14 @@ spec:
         - ports:
             - port: "8080"
               protocol: TCP
+    - fromEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: vaultwarden
+            k8s:app: bitwarden-keepass
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
   egress: []
 ---
 apiVersion: cilium.io/v2
@@ -67,3 +75,35 @@ spec:
           serverNames:
             - bitwarden.com
             - "*.bitwarden.com"
+---
+apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: bitwarden-keepass
+spec:
+  endpointSelector:
+    matchLabels:
+      app: bitwarden-keepass
+  ingress: []
+  egress:
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: vaultwarden
+            k8s:app.kubernetes.io/name: vaultwarden
+      toPorts:
+        - ports:
+            - port: "8080"
+              protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: kube-system
+            k8s:k8s-app: kube-dns
+      toPorts:
+        - ports:
+            - port: "53"
+              protocol: UDP
+            - port: "53"
+              protocol: TCP
+          rules:
+            dns:
+              - matchName: vaultwarden.vaultwarden.svc.cluster.local
