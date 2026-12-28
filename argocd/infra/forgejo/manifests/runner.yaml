@@ -3,7 +3,6 @@ apiVersion: v1
 kind: ConfigMap
 metadata:
   name: forgejo-runner-config
-  namespace: forgejo
 data:
   config.yaml: |
     log:
@@ -30,7 +29,6 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: forgejo-runner
-  namespace: forgejo
 spec:
   replicas: 1
   strategy:
@@ -66,6 +64,10 @@ spec:
               memory: 2Gi
           image: harbor.yanello.net/library/forgejo-runner:v13.2.0@sha256:1c505b3041972676e36985b413d26fce91b2d2cdc2405c1acb6be221d32d070f
           command: ["forgejo-runner", "daemon", "--config", "/config/config.yaml"]
+          securityContext:
+            capabilities:
+              add:
+                - SYS_ADMIN
           env:
             - name: BUILDAH_ISOLATION
               value: chroot
