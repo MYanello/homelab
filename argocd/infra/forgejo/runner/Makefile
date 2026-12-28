@@ -5,5 +5,5 @@ IMAGE    := forgejo-runner
 .PHONY: build
 
 build:
-	docker buildx build -f Containerfile --push --platform $(PLATFORM) \
+	docker buildx build -f Containerfile --push --provenance=false --platform $(PLATFORM) \
 	-t $(REGISTRY)/$(IMAGE):$(VERSION) -t $(REGISTRY)/$(IMAGE):latest .
