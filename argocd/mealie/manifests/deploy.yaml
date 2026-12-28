@@ -39,7 +39,7 @@ spec:
             - name: BASE_URL
               value: "https://mealie.yanello.net"
             - name: TZ
-              value: "America/Chicago"
+              value: "America/Toronto"
             - name: OIDC_AUTH_ENABLED
               value: "true"
             - name: OIDC_SIGNUP_ENABLED

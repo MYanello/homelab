@@ -22,7 +22,7 @@ spec:
       containers:
         - env:
             - name: TZ
-              value: America/Chicago
+              value: America/Toronto
           image: harbor.yanello.net/ghcr/advplyr/audiobookshelf:2.36.1@sha256:3528a93b6442ffe54bd46771bbbab7c97084e1101071586d9dc2254f30bb4358
           imagePullPolicy: IfNotPresent
           name: overseerr

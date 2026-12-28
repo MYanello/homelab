@@ -43,7 +43,7 @@ spec:
             - name: PUID
               value: "3000"
             - name: TZ
-              value: America/Chicago
+              value: America/Toronto
           image: harbor.yanello.net/ghcr/hotio/prowlarr:release-3.1.0.5799@sha256:d892ed84d84c44fd2313e273344abae11709758b6cef0ccc9df967ac13eb6778
           imagePullPolicy: IfNotPresent
           name: prowlarr

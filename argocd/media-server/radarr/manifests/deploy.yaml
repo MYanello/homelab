@@ -38,7 +38,7 @@ spec:
             - name: PUID
               value: "3000"
             - name: TZ
-              value: America/Chicago
+              value: America/Toronto
             - name: RADARR__POSTGRES__PASSWORD
               valueFrom:
                 secretKeyRef:

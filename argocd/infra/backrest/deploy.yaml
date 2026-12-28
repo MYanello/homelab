@@ -44,7 +44,7 @@ spec:
             - name: XDG_CACHE_HOME
               value: /cache
             - name: TZ
-              value: America/Chicago
+              value: America/Toronto
             - name: BACKREST_PORT
               value: "9898"
           ports:

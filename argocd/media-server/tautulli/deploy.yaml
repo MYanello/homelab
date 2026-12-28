@@ -25,7 +25,7 @@ spec:
             - name: PUID
               value: "3000"
             - name: TZ
-              value: America/Chicago
+              value: America/Toronto
           image: harbor.yanello.net/docker/linuxserver/tautulli:2.19.2@sha256:c8a800191a2d221642d436673f3bf3d08d39797dc71414e728499f8482cb3ef7
           imagePullPolicy: IfNotPresent
           name: tautulli

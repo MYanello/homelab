@@ -34,7 +34,7 @@ spec:
             - name: PUID
               value: "3000"
             - name: TZ
-              value: America/Chicago
+              value: America/Toronto
             - name: DOCKER_MODS
               value: harbor.yanello.net/docker/wayller/bazarr-mod-subsync:latest
           image: harbor.yanello.net/lscr/linuxserver/bazarr:1.6.2@sha256:77e30b8d0b2c2c5e23b011bb14b37ca590f17627bf2f0b4852323a3e6acd3ec6

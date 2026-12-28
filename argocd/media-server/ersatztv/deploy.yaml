@@ -32,7 +32,7 @@ spec:
       containers:
         - env:
             - name: TZ
-              value: America/Chicago
+              value: America/Toronto
             - name: NVIDIA_VISIBLE_DEVICES
               value: all
             - name: NVIDIA_DRIVER_CAPABILITIES
