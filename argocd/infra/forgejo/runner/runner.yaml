@@ -40,6 +40,8 @@ spec:
     metadata:
       labels:
         app: forgejo-runner
+      annotations:
+        container.apparmor.security.beta.kubernetes.io/runner: unconfined
     spec:
       automountServiceAccountToken: false
       tolerations:
@@ -62,7 +64,7 @@ spec:
               memory: 256Mi
             limits:
               memory: 2Gi
-          image: harbor.yanello.net/library/forgejo-runner:v13.2.0@sha256:1c505b3041972676e36985b413d26fce91b2d2cdc2405c1acb6be221d32d070f
+          image: harbor.yanello.net/library/forgejo-runner:v13.3.0
           command: ["forgejo-runner", "daemon", "--config", "/config/config.yaml"]
           securityContext:
             capabilities:

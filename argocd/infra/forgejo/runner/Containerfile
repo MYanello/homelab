@@ -1,0 +1,15 @@
+FROM harbor.yanello.net/quay/buildah/stable@sha256:a37ef41d33c7bed61964baec785d7e7a430112c1d538eda01eae46621a7e361a
+
+ARG FORGEJO_RUNNER_VERSION=13.3.0
+ARG HELM_VERSION=v4.3.3
+
+RUN dnf install -y jq && \
+    dnf clean all
+
+RUN curl -fsSL -o /usr/local/bin/forgejo-runner \
+        "https://code.forgejo.org/forgejo/runner/releases/download/v${FORGEJO_RUNNER_VERSION}/forgejo-runner-${FORGEJO_RUNNER_VERSION}-linux-amd64" && \
+    chmod 755 /usr/local/bin/forgejo-runner
+
+RUN curl -fsSL "https://get.helm.sh/helm-${HELM_VERSION}-linux-amd64.tar.gz" | \
+        tar -xz -C /usr/local/bin --strip-components=1 linux-amd64/helm && \
+    chmod 755 /usr/local/bin/helm
