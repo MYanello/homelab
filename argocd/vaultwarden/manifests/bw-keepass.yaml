@@ -99,6 +99,8 @@ spec:
                   value: "https://vaultwarden"
                 - name: DATABASE_PATH
                   value: "/exports/bitwarden.kdbx"
+                - name: BW_PATH
+                  value: "/usr/local/bin/bw"
                 - name: TZ
                   value: "America/Toronto"
                 - name: NODE_EXTRA_CA_CERTS
