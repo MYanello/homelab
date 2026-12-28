@@ -78,7 +78,7 @@ spec:
               type: RuntimeDefault
           containers:
             - name: bitwarden-keepass
-              image: harbor.yanello.net/library/bitwarden-to-keepass:v0.2.0
+              image: harbor.yanello.net/library/bitwarden-to-keepass:v0.2.1
               imagePullPolicy: IfNotPresent
               command:
                 - /bin/bash
@@ -89,11 +89,11 @@ spec:
                   bw login "$BW_ACCOUNT" --apikey --raw
                   BW_SESSION="$(bw unlock --passwordenv BW_PASSWORD --raw)"
                   export BW_SESSION
+                  trap 'bw lock >/dev/null 2>&1 || true' EXIT
                   bw sync
                   rm -f "${DATABASE_PATH}.new"
                   DATABASE_PATH="${DATABASE_PATH}.new" uv run --no-sync run.py
                   mv -f "${DATABASE_PATH}.new" "$DATABASE_PATH"
-                  bw lock
               env:
                 - name: BITWARDEN_URL
                   value: "https://vaultwarden"
