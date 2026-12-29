@@ -23,7 +23,7 @@ spec:
           automountServiceAccountToken: false
           containers:
             - name: upgrade-build
-              image: harbor.yanello.net/library/nix-cache:latest@sha256:58e1d7387ecf5ae30a609cf8aef4121519ea3e61bc58f9a3f994729773e6091c
+              image: harbor.yanello.net/library/nix-cache:latest@sha256:4f6b3c6bf119e780edad144c15cde0ea3591edb8136133b6cb5b602bf3250b6f
               command: ["bash", "upgrade-build.sh"]
               args:
                 # - ssh://git@forgejo-ssh.yanello.net/marcus/nix.git
