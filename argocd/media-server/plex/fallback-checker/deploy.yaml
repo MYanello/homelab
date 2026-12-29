@@ -23,7 +23,7 @@ spec:
           persistentVolumeClaim:
             claimName: plex-fallback-checker
       containers:
-        - image: harbor.yanello.net/library/plex-fallback-checker:v0.3.1
+        - image: harbor.yanello.net/library/plex-fallback-checker:v0.4.0@sha256:9049152a092d67a7dfb3025e90575b51f92c7a930294785fd97f9b1ba820feea
           name: plex-fallback-checker
           imagePullPolicy: IfNotPresent
           envFrom:
