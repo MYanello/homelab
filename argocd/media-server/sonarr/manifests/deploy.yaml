@@ -85,10 +85,10 @@ spec:
             failureThreshold: 10
           resources:
             limits:
-              memory: 600Mi
+              memory: 2Gi
             requests:
-              cpu: 10m
-              memory: 200Mi
+              cpu: 100m
+              memory: 500Mi
       restartPolicy: Always
       volumes:
         - name: media
