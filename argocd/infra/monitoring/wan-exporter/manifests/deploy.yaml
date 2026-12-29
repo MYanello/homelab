@@ -19,7 +19,7 @@ spec:
       imagePullSecrets:
         - name: cwcr-dockerconfig
       containers:
-        - image: harbor.yanello.net/library/wan-exporter:v0.4.11@sha256:a35dfbcbc9861a56ca4bb97625df60e3ff2bcd435b02c41561c91f36ecf15600
+        - image: harbor.yanello.net/library/wan-exporter:v0.5.0@sha256:d6c4d92c55245c7a3b2caca076abac05a505339986951baedb59c3493c448aac
           name: wan-exporter
           imagePullPolicy: Always
           envFrom:
