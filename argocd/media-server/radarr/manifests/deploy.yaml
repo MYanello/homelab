@@ -54,10 +54,10 @@ spec:
           name: radarr
           resources:
             limits:
-              memory: 1Gi
+              memory: 4Gi
             requests:
-              cpu: 10m
-              memory: 300Mi
+              cpu: 100m
+              memory: 1Gi
           ports:
             - containerPort: 7878
               protocol: TCP
