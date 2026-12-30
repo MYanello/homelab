@@ -32,6 +32,10 @@ gitea:
     service:
       DISABLE_REGISTRATION: "true"
       REGISTER_EMAIL_CONFIRM: "true"
+      ENABLE_NOTIFY_MAIL: "true"
+    admin:
+      DEFAULT_EMAIL_NOTIFICATIONS: "onmention"
+      SEND_NOTIFICATION_EMAIL_ON_NEW_USER: "true"
     mailer:
       ENABLED: "true"
       PROTOCOL: "smtp+starttls"
