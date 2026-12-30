@@ -3,6 +3,7 @@ image:
   registry: harbor.yanello.net/docker
   repository: vaultwarden/server
   tag: 1.38.0-alpine
+  extraVarsSecret: bitwarden-smtp-secrets
 tolerations:
   - key: "node-role.kubernetes.io/control-plane"
     operator: "Exists"

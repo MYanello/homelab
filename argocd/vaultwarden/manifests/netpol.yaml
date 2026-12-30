@@ -30,7 +30,15 @@ spec:
         - ports:
             - port: "8080"
               protocol: TCP
-  egress: []
+  egress:
+    - toEntities:
+        - world
+      toPorts:
+        - ports:
+            - port: "587"
+              protocol: TCP
+            - port: "465"
+              protocol: TCP
 ---
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
