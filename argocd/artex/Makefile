@@ -1,16 +1,16 @@
 REGISTRY := harbor.yanello.net/library
-VERSION := v0.7.2-main.97734
-CHART_VERSION := 0.1.0-main.97734
+VERSION := v0.7.2-main.c04989
+CHART_VERSION := 0.1.0-main.c04989
 ARTEX_REPO := https://github.com/BaaRai/ARTEX.git
-ARTEX_COMMIT := 97734c5d7974b0dcfab18ac0977011858ab9ef9f
-PLATFORM := linux/amd64
+ARTEX_COMMIT := c049892aa787446bddcdcfad94c2c5c8d5b2e0d5
+PLATFORM := linux/amd64,linux/arm64
 SRC := .build/ARTEX
 CHART_DIR := .build/charts
 CHART_REGISTRY := oci://harbor.yanello.net/helm
 
 .PHONY: all build chart src
 
-all: build
+all: build chart
 
 $(SRC)/.git:
 	git clone $(ARTEX_REPO) $(SRC)
