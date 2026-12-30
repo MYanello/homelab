@@ -1,4 +1,4 @@
-FROM harbor.yanello.net/quay/buildah/stable@sha256:ce6eee45ced4e05ae00cd39edbf1763caf4184b68e595c8a3c2b22265f0c2652
+FROM harbor.yanello.net/quay/buildah/stable@sha256:918052682ada50790534c78ff09e63930317456cc8b5991cfcd8f97334d9e2ef
 
 ARG FORGEJO_RUNNER_VERSION=13.3.0
 ARG HELM_VERSION=v4.3.3
