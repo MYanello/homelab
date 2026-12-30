@@ -34,6 +34,8 @@ spec:
               value: https://linkwarden.yanello.net/api/v1/auth
             - name: NEXT_PUBLIC_AUTHENTIK_ENABLED
               value: "true"
+            - name: NEXT_PUBLIC_DISABLE_REGISTRATION
+              value: "true"
             - name: AUTHENTIK_ISSUER
               value: https://authentik.yanello.net/application/o/linkwarden
           image: harbor.yanello.net/ghcr/linkwarden/linkwarden:v2.17.0@sha256:7c11fde57d1a0c819b6de0079966eba3a33584d718464af7dacde22bd470ae46
