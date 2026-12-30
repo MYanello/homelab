@@ -1,18 +1,18 @@
 ---
 images:
-  tag: v0.7.1-main.9c5069
+  tag: v0.7.2-main.97734
   artex:
     repository: harbor.yanello.net/library/artex
-    digest: sha256:3446a1bf488b1183fdda3d76a7f36452195abdae78afcaa2e6b7d9bd1b4a2776
+    digest: sha256:34ca79b0a25e0e3830091b49196005f426e63deb430b28fddd5c79cf8cb843f1
   runner:
     repository: harbor.yanello.net/library/artex-runner
-    digest: sha256:a60d9673987341defc4414036461fa4004bacc119dff96743249480454d4c629
+    digest: sha256:5607ee2f904e8e7b63a19896781feb7f10270bcb07c9dcd22ee60da13e1161b0
   worker:
     repository: harbor.yanello.net/library/artex-worker
-    digest: sha256:b26d0470c344b50c43e025fdbdafe1477edfcc764128b5c7beb6d6112819cce7
+    digest: sha256:a3112b3728bf0c73ba57f83139b71c19626226534b016a3132ad4c75f8ec77e9
   egressProxy:
     repository: harbor.yanello.net/library/artex-egress-proxy
-    digest: sha256:a3c153e9e981e38a6e5402aa997ed2842738595e401b2e7f9090f23e17cf9bec
+    digest: sha256:9ae4b0b2872508cfc363fb1dc662786b06f0702b1817b52763f9e09389a8b9b4
   pullPolicy: IfNotPresent
 existingSecret: artex-secrets
 

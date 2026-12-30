@@ -43,7 +43,7 @@ patches:
 helmCharts:
   - name: artex
     repo: oci://harbor.yanello.net/helm
-    version: "0.1.0-main.fcfeb8a"
+    version: "0.1.0-main.97734"
     releaseName: artex
     namespace: artex
     valuesFile: values.yaml
