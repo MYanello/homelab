@@ -1,0 +1,16 @@
+[Unit]
+Description=ARTEX red team engine
+Requires=docker.service
+After=docker.service network-online.target wg-quick@wg0.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/artex
+ExecStart=/usr/bin/docker compose -f docker-compose.ghcr.yml -f docker-compose.oci.yml up -d --remove-orphans
+ExecStop=/usr/bin/docker compose -f docker-compose.ghcr.yml -f docker-compose.oci.yml down
+TimeoutStartSec=600
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,136 @@
+---
+- name: Require ARTEX secrets from Vault
+  ansible.builtin.assert:
+    that:
+      - artex_secrets.postgres_password | default('') | length >= 16
+      - artex_secrets.postgres_password | default('') is match('^[A-Za-z0-9]+$')
+      - artex_secrets.runner_token | default('') | length >= 32
+      - artex_secrets.runner_token | default('') is match('^[A-Za-z0-9]+$')
+      - artex_secrets.openai_api_key | default('') | length >= 16
+      - artex_secrets.openai_api_key | default('') is match('^[A-Za-z0-9._-]+$')
+      - artex_secrets.wg_private_key | default('') | length >= 32
+    fail_msg: >-
+      Secrets are missing or malformed under the artex path of the ansible KV
+      mount. Values must be alphanumeric because compose interpolates $ in .env.
+    quiet: true
+  no_log: true
+
+- name: Install docker, compose and wireguard packages
+  ansible.builtin.apt:
+    name:
+      - docker.io
+      - docker-compose-v2
+      - wireguard-tools
+    state: present
+    update_cache: true
+
+- name: Enable docker
+  ansible.builtin.systemd_service:
+    name: docker
+    enabled: true
+    state: started
+
+- name: Check the compose plugin
+  ansible.builtin.command:
+    cmd: docker compose version
+  register: artex_compose_probe
+  changed_when: false
+
+- name: Add the deploy user to the docker group
+  ansible.builtin.user:
+    name: "{{ ansible_user }}"
+    groups: docker
+    append: true
+
+- name: Create the ARTEX install directory
+  ansible.builtin.file:
+    path: /opt/artex
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+- name: Check out ARTEX at the pinned commit
+  ansible.builtin.git:
+    repo: https://github.com/BaaRai/ARTEX.git
+    dest: /opt/artex
+    version: "{{ artex_commit }}"
+    update: true
+
+- name: Configure wireguard
+  ansible.builtin.import_tasks: wireguard.yml
+
+- name: Create the ARTEX data and key directories
+  ansible.builtin.file:
+    path: "{{ item }}"
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+  loop:
+    - /opt/artex/data
+    - /opt/artex/keys
+
+- name: Write the compose override
+  ansible.builtin.template:
+    src: docker-compose.oci.yml.j2
+    dest: /opt/artex/docker-compose.oci.yml
+    owner: root
+    group: root
+    mode: "0644"
+  register: artex_compose_override
+  notify: Restart ARTEX
+
+- name: Write the environment file
+  ansible.builtin.template:
+    src: artex-runtime.j2
+    dest: /opt/artex/.env
+    owner: root
+    group: root
+    mode: "0600"
+  no_log: true
+  register: artex_env
+  notify: Restart ARTEX
+
+- name: Look for the panel image
+  ansible.builtin.command:
+    cmd: "docker image inspect harbor.yanello.net/library/artex:{{ artex_image_tag }}"
+  register: artex_image
+  changed_when: false
+  failed_when: false
+
+- name: Pull the ARTEX images
+  ansible.builtin.command:
+    cmd: >-
+      docker compose -f docker-compose.ghcr.yml -f docker-compose.oci.yml
+      --profile build-only pull
+    chdir: /opt/artex
+  when: artex_image.rc != 0 or artex_env.changed or artex_compose_override.changed
+  changed_when: false
+
+- name: Write the ARTEX service unit
+  ansible.builtin.template:
+    src: artex.service.j2
+    dest: /etc/systemd/system/artex.service
+    owner: root
+    group: root
+    mode: "0644"
+  register: artex_unit
+  notify:
+    - Reload systemd
+    - Restart ARTEX
+
+- name: Apply pending restarts
+  ansible.builtin.meta: flush_handlers
+
+- name: Enable ARTEX
+  ansible.builtin.systemd_service:
+    name: artex.service
+    enabled: true
+    state: started
+
+- name: Wait for the panel to listen
+  ansible.builtin.wait_for:
+    host: 127.0.0.1
+    port: 8787
+    timeout: 300

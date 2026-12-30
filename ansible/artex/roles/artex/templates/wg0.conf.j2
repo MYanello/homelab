@@ -1,0 +1,11 @@
+[Interface]
+Address = 192.168.11.4/32
+PrivateKey = {{ artex_secrets.wg_private_key }}
+MTU = 1420
+
+[Peer]
+PublicKey = {{ artex_secrets.wg_public_key }}
+PresharedKey = {{ artex_secrets.wg_preshared_key }}
+Endpoint = yanello.net:51520
+AllowedIPs = 10.10.8.100/32
+PersistentKeepalive = 25

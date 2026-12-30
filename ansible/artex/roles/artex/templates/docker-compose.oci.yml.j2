@@ -1,0 +1,16 @@
+---
+services:
+  artex:
+    image: "harbor.yanello.net/library/artex:{{ artex_image_tag }}"
+    extra_hosts:
+      - host.docker.internal:host-gateway
+      - llm.yanello.net:10.10.8.100
+  artex-runner:
+    image: "harbor.yanello.net/library/artex-runner:{{ artex_image_tag }}"
+    environment:
+      ARTEX_WORKER_IMAGE: "harbor.yanello.net/library/artex-worker:{{ artex_image_tag }}"
+      ARTEX_EGRESS_PROXY_IMAGE: "harbor.yanello.net/library/artex-egress-proxy:{{ artex_image_tag }}"
+  artex-worker:
+    image: "harbor.yanello.net/library/artex-worker:{{ artex_image_tag }}"
+  artex-egress-proxy:
+    image: "harbor.yanello.net/library/artex-egress-proxy:{{ artex_image_tag }}"

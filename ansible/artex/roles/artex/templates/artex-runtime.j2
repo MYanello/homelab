@@ -1,0 +1,17 @@
+POSTGRES_PASSWORD={{ artex_secrets.postgres_password }}
+ARTEX_RUNNER_TOKEN={{ artex_secrets.runner_token }}
+OPENAI_API_KEY={{ artex_secrets.openai_api_key }}
+{% if artex_secrets.secret_key is defined %}
+ARTEX_SECRET_KEY={{ artex_secrets.secret_key }}
+{% endif %}
+ARTEX_BIND_ADDR=127.0.0.1
+ARTEX_LLM_PROVIDER=openai
+ARTEX_LLM_MODEL=inference/latest
+ARTEX_LLM_BASE_URL=https://llm.yanello.net/v1
+ARTEX_LLM_PRIVATE_ENDPOINTS=llm.yanello.net:443
+ARTEX_SANDBOX=required
+ARTEX_LANDLOCK=enforce
+ARTEX_EGRESS_UPSTREAM_PROXY=
+ARTEX_TRUSTED_PROXIES=
+ARTEX_WORKER_MEMORY_MIB=2048
+ARTEX_DOCKER_SOCK=/var/run/docker.sock
