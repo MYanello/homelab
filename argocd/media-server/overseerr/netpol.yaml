@@ -47,9 +47,19 @@ spec:
         - ports:
             - port: "8989"
               protocol: TCP
+    - toEndpoints:
+        - matchLabels:
+            k8s:io.kubernetes.pod.namespace: tautulli
+            app: tautulli
+      toPorts:
+        - ports:
+            - port: "8181"
+              protocol: TCP
     - toEntities:
         - world
       toPorts:
         - ports:
             - port: "443"
+              protocol: TCP
+            - port: "587"
               protocol: TCP
