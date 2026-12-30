@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: oracle-snatch
-          image: harbor.yanello.net/library/oracle-snatch:0.2.4@sha256:5cc29f73eeea1708e3f484e4ccebaacf27d93bc0eb6222ee85d7e40cf27f853a
+          image: harbor.yanello.net/library/oracle-snatch:v0.3.0@sha256:c5700dd0ec9ab6296a9a0e0b9c922aefb3311666951f2b54a51a17fa7813e5c5
           imagePullPolicy: IfNotPresent
           envFrom:
             - configMapRef:
