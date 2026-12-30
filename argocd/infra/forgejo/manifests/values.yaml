@@ -10,6 +10,17 @@ gitea:
       autoDiscoverUrl: https://authentik.yanello.net/application/o/forgejo/.well-known/openid-configuration
       iconUrl: "https://goauthentik.io/img/icon.png"
       scopes: "email profile forgejo"
+  additionalConfigFromEnvs:
+    - name: FORGEJO__MAILER__USER
+      valueFrom:
+        secretKeyRef:
+          name: smtp-secrets
+          key: SMTP_USER
+    - name: FORGEJO__MAILER__PASSWD
+      valueFrom:
+        secretKeyRef:
+          name: smtp-secrets
+          key: SMTP_PASSWORD
   config:
     server:
       ROOT_URL: https://forgejo.yanello.net/
@@ -18,6 +29,15 @@ gitea:
       # SSH_DOMAIN: "forgejo-ssh.yanello.net"
       SSH_DOMAIN: "forgejo.yanello.net"
       SSH_PORT: "22"
+    service:
+      DISABLE_REGISTRATION: "true"
+      REGISTER_EMAIL_CONFIRM: "true"
+    mailer:
+      ENABLED: "true"
+      PROTOCOL: "smtp+starttls"
+      SMTP_ADDR: "smtp.gmail.com"
+      SMTP_PORT: "587"
+      FROM: "Forgejo <marcus.yanello@gmail.com>"
     actions:
       ENABLED: "true"
 
