@@ -33,6 +33,11 @@ gitea:
       DISABLE_REGISTRATION: "true"
       REGISTER_EMAIL_CONFIRM: "true"
       ENABLE_NOTIFY_MAIL: "true"
+      ENABLE_INTERNAL_SIGNIN: "false"
+      ENABLE_BASIC_AUTHENTICATION: "false"
+    security:
+      REVERSE_PROXY_LIMIT: "1"
+      REVERSE_PROXY_TRUSTED_PROXIES: "10.42.0.0/16"
     admin:
       DEFAULT_EMAIL_NOTIFICATIONS: "onmention"
       SEND_NOTIFICATION_EMAIL_ON_NEW_USER: "true"
