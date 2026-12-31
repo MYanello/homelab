@@ -22,7 +22,7 @@ spec:
         app: ai
     spec:
       containers:
-        - image: harbor.yanello.net/docker/clusterzx/paperless-ai:4.13.0@sha256:4c8c33dea533881ce3de90a1c11f5abf9409ba2f3f5b63f7be3002f1406a1408
+        - image: harbor.yanello.net/docker/clusterzx/paperless-ai:4.13.1@sha256:6f8af41aa7dfd05ada62101ea409d7ebaa222b058e8a51f5eeaa79aa0eb6b293
           imagePullPolicy: IfNotPresent
           name: ai
           env:
